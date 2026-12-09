@@ -1,0 +1,9 @@
+{
+  "name": "hosoo-ol-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Хос олох — 2 хүний тестийн сервер",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
