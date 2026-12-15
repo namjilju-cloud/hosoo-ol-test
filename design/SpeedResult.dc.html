@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Хурдан танилц — гарахад</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; background: #2E1F3D"></div>  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 30px 20px 20px; box-sizing: border-box; color: #FFFFFF"><span style="font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: #FFB3C6; text-align: center">ХУРДАН ТАНИЛЦ</span><h1 class="pop" style="margin: 0; font-size: 28px; font-weight: 900; text-align: center">Өнөөдрийн давхилт</h1><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div class="up" style="animation-delay: 0.1s; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 24px; font-weight: 900; color: #FFFFFF">{{met}}</span><span style="font-size: 12px; color: #CDB9D6; font-weight: 700">танилцсан</span></div><div class="up" style="animation-delay: 0.2s; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 24px; font-weight: 900; color: #FF5C8A">{{mn}}</span><span style="font-size: 12px; color: #CDB9D6; font-weight: 700">Match</span></div><div class="up" style="animation-delay: 0.3s; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 24px; font-weight: 900; color: #FFD98A">{{km}} км</span><span style="font-size: 12px; color: #CDB9D6; font-weight: 700">хамт давхисан</span></div></div><sc-if value="{{mn}}"><span style="font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: #FFB3C6; margin-top: 4px">MATCH</span></sc-if><sc-for list="{{matches}}" as="x"><div class="up" style="animation-delay: .35s; display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,92,138,0.5); border-radius: 18px; padding: 10px 12px"><span style="width: 48px; height: 48px; border-radius: 50%; background: {{x.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: {{x.fg}}">{{x.l}}</span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 900; font-size: 16px">{{x.nm}}</span><span style="font-size: 12px; color: #CDB9D6">Найз · чат нээлттэй</span></span><button onClick="{{x.go}}" style="height: 40px; padding: 0 12px; border-radius: 12px; background: #FF5C8A; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; font-weight: 900; font-size: 13px">Болзоонд урих</button></div></sc-for><div class="up" style="animation-delay: .5s; display: flex; flex-direction: column; gap: 12px; background: rgba(255,217,138,0.10); border: 1px solid rgba(255,217,138,0.45); border-radius: 18px; padding: 14px"><span style="display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 17px; color: #FFD98A"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>Танд {{likedN}} хүн зүрх илгээсэн</span><div style="display: flex; gap: 14px"><sc-for list="{{who}}" as="w" key="k" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 56px"><span class="{{w.cls}}" style="width: 48px; height: 48px; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #9E2244; filter: {{w.blur}}">{{w.l}}</span><span style="font-size: 12px; font-weight: 800">{{w.n}}</span></span></sc-for></div><sc-if value="{{nonprime}}"><span style="font-size: 13px; color: #F1E3C8; line-height: 1.45">Та тэдэнд зүрх дараагүй тул match болсонгүй. Хэн болохыг нь Prime-ээр харна.</span><a href="Prime.dc.html" style="height: 46px; border-radius: 14px; background: #FFD98A; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">Prime-ээр харах</a></sc-if><sc-if value="{{prime}}"><span style="font-size: 13px; color: #F1E3C8; line-height: 1.45">Найзаар нэмээд болзоонд урьж үзээрэй.</span><a href="AddAll.dc.html" style="height: 46px; border-radius: 14px; background: #FFD98A; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">Бүгдийг найзаар нэмэх</a></sc-if><button onClick="{{tog}}" style="border: 0; background: none; color: #CDB9D6; font-weight: 800; font-size: 12px; cursor: pointer; padding: 2px">{{togT}}</button></div><div style="margin-top: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #CDB9D6; line-height: 1.4"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFD98A; flex-shrink: 0"></span>Өнөөдрийн үнэгүй 3 хүн дууслаа. Prime-д хязгааргүй.</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a href="Again.dc.html" style="height: 50px; border-radius: 16px; background: #FFD98A; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">Дахин давхих</a><a href="Home.dc.html" style="height: 50px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">Нүүр</a></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { prime: false }; }
+renderVals() { const p = this.state.prime;
+  return { nonprime: !p, prime: p, tog: () => this.setState({ prime: !p }), togT: p ? '‹ Prime-гүй бол' : 'Prime-тэй бол яаж харагдах вэ ›',
+    who: [['Н', 'Номин'], ['О', 'Оюука'], ['А', 'Анужин']].map((w) => ({ k: w[1], l: p ? w[0] : '?', n: p ? w[1] : '', blur: p ? 'none' : 'blur(2px)', cls: p ? 'pop' : '' })) }; }
+}
+</script>
+</body>
+</html>

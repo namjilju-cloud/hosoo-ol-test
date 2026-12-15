@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Бүртгэл дууслаа</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  <dc-import name="HomeNew" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.6); display: flex; align-items: center; justify-content: center; padding: 22px; box-sizing: border-box">
+    <div role="dialog" aria-labelledby="dn" class="up" style="width: 100%; background: #FBF3F2; border-radius: 28px; padding: 28px 22px 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #2B1A22; text-align: center">
+      <span class="pop" style="width: 88px; height: 88px; border-radius: 50%; background: #EDD8DA; display: flex; align-items: center; justify-content: center">
+        <svg width="46" height="46" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>
+      </span>
+      <h1 id="dn" style="margin: 0; font-size: 24px; font-weight: 900">Тавтай морил, {{nm}}!</h1>
+      <span style="font-weight: 900; font-size: 40px; color: #D63A5E; line-height: 1">+{{shown}}</span>
+      <p style="margin: 0; font-size: 15px; color: #7A5C66; line-height: 1.45">бэлэг зүрх авлаа. Эхлээд тоглолтод орж анхны найзаа олоорой.</p>
+      <a href="Main.dc.html" style="width: 100%; height: 56px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; margin-top: 6px">Тоглож эхлэх</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { n: 0 }; }
+componentDidMount() {
+  const start = Date.now();
+  this.t = setInterval(() => {
+    const k = Math.min(1, (Date.now() - start) / 1200);
+    this.setState({ n: Math.round(2000 * (1 - Math.pow(1 - k, 3))) });
+    if (k >= 1) clearInterval(this.t);
+  }, 30);
+}
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+  return { shown: this.state.n.toLocaleString('en-US') };
+}
+}
+</script>
+</body>
+</html>

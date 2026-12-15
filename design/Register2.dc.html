@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Бүртгэл 2/3</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  <dc-import name="HomeNew" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55)"></div>
+  <div role="dialog" aria-labelledby="rg" class="up" style="position: absolute; left: 0; right: 0; bottom: 0; height: 640px; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 12px 22px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; color: #2B1A22">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <a href="Register1.dc.html" aria-label="Буцах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </a>
+      <div style="flex: 1; display: flex; gap: 6px" aria-label="Алхам 2/3">
+        <span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span>
+        <span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span>
+        <span style="flex: 1; height: 6px; border-radius: 999px; background: #EDD8DA"></span>
+      </div>
+      <span style="font-size: 13px; font-weight: 800; color: #7A5C66">2/3</span>
+    </div>
+    <h1 id="rg" style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.2">Юунд дуртай вэ?</h1>
+    <p style="margin: -6px 0 0; font-size: 14px; color: #7A5C66; line-height: 1.45">2-5 зүйл сонго. Ижил сонирхолтой хүнтэй тоглолтод сэдэв олоход тусална.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <sc-for list="{{chips}}" as="c" hint-placeholder-count="12">
+        <button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" style="height: 42px; padding: 0 14px; border-radius: 999px; border: {{c.border}}; background: {{c.bg}}; color: {{c.color}}; font-weight: 800; font-size: 14px; cursor: pointer">{{c.label}}</button>
+      </sc-for>
+    </div>
+    <span style="font-size: 13px; font-weight: 800; color: {{countColor}}">{{countText}}</span>
+    <a href="Register3.dc.html" style="margin-top: auto; height: 56px; border-radius: 18px; background: {{btnBg}}; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px">Үргэлжлүүлэх</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { on: ['Аялал', 'Хөгжим', 'Кофе'] }; }
+toggle(l) {
+  const on = this.state.on.includes(l) ? this.state.on.filter((x) => x !== l) : (this.state.on.length >= 5 ? this.state.on : this.state.on.concat([l]));
+  this.setState({ on: on });
+}
+renderVals() {
+  const all = ['Аялал', 'Хөгжим', 'Кофе', 'Кино', 'Спорт', 'Тоглоом', 'Ном', 'Хоол хийх', 'Байгаль', 'Бүжиг', 'Зураг', 'Амьтан'];
+  const on = this.state.on;
+  const chips = all.map((l) => {
+    const sel = on.includes(l);
+    return { label: l, on: sel ? 'true' : 'false', toggle: () => this.toggle(l),
+      bg: sel ? '#D63A5E' : '#FFFFFF', color: sel ? '#FFFFFF' : '#2B1A22', border: sel ? 'none' : '1px solid #E4CBD0' };
+  });
+  const ok = on.length >= 2;
+  return { chips: chips,
+    countText: ok ? on.length + '/5 сонгосон' : 'Дор хаяж 2 сонгоно уу',
+    countColor: ok ? '#2E7D5B' : '#B3263F',
+    btnBg: ok ? '#D63A5E' : '#C9AEB5' };
+}
+}
+</script>
+</body>
+</html>

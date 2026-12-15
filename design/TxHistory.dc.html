@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Гүйлгээний түүх</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<style>.rw + .rw{border-top:1px solid #EAD8DB} .scr{overflow-y:auto;scrollbar-width:none} .scr::-webkit-scrollbar{display:none}</style>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; box-sizing: border-box">
+    <div style="display: flex; align-items: center; gap: 12px"><a href="Back.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin: 0; font-size: 24px; font-weight: 900">Гүйлгээний түүх</h1></div>
+    <div style="display: flex; align-items: center; gap: 10px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; padding: 12px 14px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg><span style="flex: 1; font-weight: 700; color: #7A5C66">Үлдэгдэл</span><span style="font-weight: 900; font-size: 20px">{{hearts}}</span></div>
+    <div class="scr" style="flex: 1; min-height: 0"><sc-if value="{{n}}"><div style="display: flex; flex-direction: column; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 0 14px">
+      <sc-for list="{{rows}}" as="x"><div class="rw" style="display: flex; align-items: center; gap: 12px; min-height: 56px">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><span style="font-weight: 800; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.l}}</span><span style="font-size: 12px; color: #7A5C66">{{x.t}}</span></span>
+        <span style="font-weight: 900; font-size: 15px; color: {{x.c}}">{{x.a}}</span>
+      </div></sc-for>
+    </div></sc-if><sc-if value="{{none}}"><span style="font-size: 13px; color: #7A5C66">Гүйлгээ алга байна.</span></sc-if></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

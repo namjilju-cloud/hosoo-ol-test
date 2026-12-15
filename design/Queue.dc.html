@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Тоглох — өрөө бүрдүүлж байна</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1.2s linear infinite;transform-origin:center}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.blink{animation:blink 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 20px; box-sizing: border-box; text-align: center">
+    <div style="align-self: stretch; display: flex; align-items: center; gap: 12px"><a href="Leave.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><span style="font-weight: 900; font-size: 17px">{{mname}}</span></div>
+    <svg class="spin" width="96" height="96" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="2" stroke-linecap="round" style="margin-top: 30px"><circle cx="12" cy="12" r="9" stroke="#EDD8DA"/><path d="M12 3a9 9 0 0 1 9 9" stroke="#D63A5E"/></svg>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 900">Өрөө бүрдүүлж байна</h1>
+    <span style="font-size: 32px; font-weight: 900; color: #D63A5E">{{cnt}}</span>
+    <div style="display: flex; flex-direction: column; gap: 10px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 20px; padding: 16px; align-self: stretch">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 900; color: #1D4BB0">Эрэгтэй {{m}}/{{per}}</span><span style="font-size: 12px; font-weight: 800; color: #2E7D5B">{{mst}}</span></div>
+      <div style="display: flex; justify-content: space-between"><sc-for list="{{ms}}" as="x"><sc-if value="{{x.on}}"><span style="width: 48px; height: 48px; border-radius: 50%; background: #E4ECF7; border: 2px solid #2B63E0; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B63E0" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span></sc-if><sc-if value="{{!x.on}}"><span style="width: 48px; height: 48px; border-radius: 50%; background: #E4ECF7; border: 2px solid #2B63E0; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B63E0" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span></sc-if></sc-for></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 6px"><span style="font-weight: 900; color: #9E2244">Эмэгтэй {{f}}/{{per}}</span><span class="blink" style="font-size: 12px; font-weight: 800; color: #9C5B12">{{fst}}</span></div>
+      <div style="display: flex; justify-content: space-between"><sc-for list="{{fs}}" as="x"><sc-if value="{{x.on}}"><span style="width: 48px; height: 48px; border-radius: 50%; background: #FAD4DC; border: 2px solid #D63A5E; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D63A5E" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span></sc-if><sc-if value="{{!x.on}}"><span style="width: 48px; height: 48px; border-radius: 50%; background: #FBF3F2; border: 2px dashed #D9C3C8; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D9C3C8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg></span></sc-if></sc-for></div>
+    </div>
+    <span style="font-size: 14px; color: #7A5C66">{{hint}}</span>
+    <div style="margin-top: auto; align-self: stretch; display: flex; flex-direction: column; gap: 10px">
+      <a href="Lobby.dc.html" style="height: 56px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; font-size: 17px;">Хүлээлгийн өрөөнд орох</a>
+      <a href="Leave.dc.html" style="height: 52px; border-radius: 18px; border: 1px solid #E4CBD0; background: #FBF3F2; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; box-sizing: border-box;">Цуцлах</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

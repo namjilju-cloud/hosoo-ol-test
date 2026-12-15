@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Засвар</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 90px 28px 28px; box-sizing: border-box; text-align: center"><span class="bob" style="width: 112px; height: 112px; border-radius: 36px; background: #FBF3F2; border: 1px solid #E4CBD0; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D63A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3z"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/><path d="M5 5l4 4M3 7l2-2"/></svg></span><h1 style="margin: 0; font-size: 26px; font-weight: 900">Шинэчлэл хийж байна</h1><span style="font-size: 15px; color: #7A5C66; line-height: 1.55">Илүү хөгжилтэй болгож байна. Тоглоом <b style="color: #2B1A22">{{at}}</b> цагт нээгдэнэ.</span><span style="font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums">{{left}}</span><div style="width: 100%; display: flex; align-items: center; gap: 12px; background: #FFF6DA; border: 1px solid #F2D58A; border-radius: 16px; padding: 12px 14px; box-sizing: border-box; text-align: left"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg><span style="font-size: 14px; color: #6B4E00; line-height: 1.4">Хүлээлгэсний төлөө нээгдэхэд <b>+100 зүрх</b> бэлэглэнэ</span></div><button onClick="{{tog}}" aria-pressed="{{on}}" style="margin-top: auto; width: 100%; height: 56px; border-radius: 18px; background: {{nBg}}; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; font-size: 17px; border: 0; cursor: pointer">{{nT}}</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { n: false }; }
+renderVals() { const n = this.state.n; return { tog: () => this.setState({ n: !n }), on: n ? 'true' : 'false', nBg: n ? '#2E9E6B' : '#D63A5E', nT: n ? 'Нээгдэхэд мэдэгдэнэ' : 'Нээгдэхэд надад мэдэгдэх' }; }
+}
+</script>
+</body>
+</html>

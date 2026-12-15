@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Гомдол мэдэгдэх</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55)"></div>
+  <div role="dialog" aria-labelledby="rp" class="up" style="position: absolute; left: 0; right: 0; bottom: 0; height: 790px; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 12px 20px 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h1 id="rp" style="margin: 0; flex: 1; font-size: 21px; font-weight: 900">Гомдол мэдэгдэх</h1>
+      <a href="Back.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; padding: 10px 12px">
+      <span style="width: 44px; height: 44px; border-radius: 50%; background: {{bg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: {{fg}}">{{l}}</span>
+      <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25">
+        <span style="font-weight: 900; font-size: 15px">{{nm}}</span>
+        <span style="font-size: 13px; color: #7A5C66; font-weight: 700">ID #{{sid}}</span>
+      </span>
+    </div>
+    <span style="font-size: 13px; font-weight: 800; color: #7A5C66">Шалтгаан</span>
+    <div role="radiogroup" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; padding: 0 12px">
+      <sc-for list="{{reasons}}" as="r" hint-placeholder-count="6">
+        <button role="radio" aria-checked="{{r.on}}" onClick="{{r.pick}}" style="display: flex; align-items: center; gap: 12px; min-height: 46px; border: none; border-bottom: {{r.line}}; background: transparent; padding: 0; cursor: pointer; text-align: left; color: #2B1A22; font-size: 15px; font-weight: 700">
+          <span style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 50%; border: {{r.ring}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{r.dot}}"></span></span>
+          {{r.label}}
+        </button>
+      </sc-for>
+    </div>
+    <label for="rd" style="font-size: 13px; font-weight: 800; color: #7A5C66">Юу болсныг товч бичнэ үү (заавал биш)</label>
+    <textarea id="rd" rows="2" maxlength="300" style="border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; padding: 10px 12px; font-size: 15px; color: #2B1A22; resize: none"></textarea>
+    <button onClick="{{toggleBlock}}" role="checkbox" aria-checked="{{blockOn}}" style="display: flex; align-items: center; gap: 10px; border: none; background: transparent; padding: 0; cursor: pointer; font-size: 15px; font-weight: 800; color: #2B1A22; min-height: 32px">
+      <span style="width: 22px; height: 22px; border-radius: 6px; background: {{boxBg}}; border: {{boxBorder}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      Мөн блоклох
+    </button>
+    <span style="font-size: 12px; color: #7A5C66; line-height: 1.45">Сүүлийн 5 хоногийн чат шалгалтад хадгалагдана. {{nm}} хэн мэдэгдсэнийг мэдэхгүй.</span>
+    <a href="Send.dc.html" style="margin-top: auto; height: 54px; border-radius: 18px; background: {{btnBg}}; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px">Илгээх</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { sel: null, block: true }; }
+renderVals() {
+  const list = ['Дарамт, доромжлол', 'Бэлгийн шинжтэй агуулга', 'Хуурамч профайл', 'Насанд хүрээгүй байж магадгүй', 'Луйвар, мөнгө эсвэл зүрх гуйсан', 'Бусад'];
+  const sel = this.state.sel;
+  return {
+    reasons: list.map((l, i) => ({ label: l, on: sel === i ? 'true' : 'false', pick: () => this.setState({ sel: i }),
+      ring: sel === i ? '2px solid #D63A5E' : '2px solid #CDB3BA', dot: sel === i ? '#D63A5E' : 'transparent',
+      line: i < list.length - 1 ? '1px solid #EAD8DB' : 'none' })),
+    blockOn: this.state.block ? 'true' : 'false',
+    toggleBlock: () => this.setState({ block: !this.state.block }),
+    boxBg: this.state.block ? '#D63A5E' : '#FFFFFF',
+    boxBorder: this.state.block ? 'none' : '2px solid #CDB3BA',
+    btnBg: sel === null ? '#C9AEB5' : '#D63A5E',
+    nextHref: sel === null ? '#' : 'ReportDone.dc.html',
+  };
+}
+}
+</script>
+</body>
+</html>

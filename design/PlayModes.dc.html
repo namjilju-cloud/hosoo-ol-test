@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Тоглох — горим сонгох</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 20px; box-sizing: border-box">
+    <div style="display: flex; align-items: center; gap: 12px"><a href="Main.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin: 0; font-size: 24px; font-weight: 900">Тоглох</h1></div>
+    <a href="Queue.dc.html" style="display: flex; gap: 14px; align-items: center; background: #D63A5E; border: none; border-radius: 22px; padding: 16px; text-decoration: none; color: #FFFFFF; box-shadow: 0 3px 0 #A82B49">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFFFFF"/></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 900; font-size: 18px">Хосоо ол</span><span style="font-size: 11px; font-weight: 900; border-radius: 999px; padding: 3px 8px; background: #FFD98A; color: #2B1A22">Гол горим</span></span>
+        <span style="font-size: 13px; font-weight: 800; color: #FFE3EA">5 эрэгтэй · 5 эмэгтэй · 20 мин</span>
+        <span style="font-size: 13px; color: #FFE3EA; line-height: 1.35">Хамтдаа мини тоглоом тоглож, 5 раунд, финалд хосоо сонгоно.</span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #FFE3EA"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EE0A0"></span>{{online}} онлайн · {{rooms}} өрөө тоглож байна</span>
+      </span>
+    </a>
+    <a href="TurboQueue.dc.html" style="display: flex; gap: 14px; align-items: center; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 22px; padding: 16px; text-decoration: none; color: #2B1A22; box-shadow: 0 3px 0 #E4CBD0">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: #EDD8DA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C42F55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 900; font-size: 18px">Турбо</span><span style="font-size: 11px; font-weight: 900; border-radius: 999px; padding: 3px 8px; background: #2B1A22; color: #FFD98A">Хурдан</span></span>
+        <span style="font-size: 13px; font-weight: 800; color: #7A5C66">4–8 хүн · ~7 мин</span>
+        <span style="font-size: 13px; color: #7A5C66; line-height: 1.35">3 раунд, санамсаргүй хос, мини тоглоом. Шагналгүй.</span>
+        
+      </span>
+    </a>
+    <a href="SpeedSolo.dc.html" style="display: flex; gap: 14px; align-items: center; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 22px; padding: 16px; text-decoration: none; color: #2B1A22; box-shadow: 0 3px 0 #E4CBD0">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: #EDD8DA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C42F55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 900; font-size: 18px">Хурдан танилц</span></span>
+        <span style="font-size: 13px; font-weight: 800; color: #7A5C66">Морьтой давхиж 1 минут ярилцана</span>
+        <span style="font-size: 13px; color: #7A5C66; line-height: 1.35">Өдөр бүр үнэгүй · Prime-д хязгааргүй</span>
+        
+      </span>
+    </a>
+    <a href="PrivateRoom.dc.html" style="display: flex; gap: 14px; align-items: center; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 22px; padding: 16px; text-decoration: none; color: #2B1A22; box-shadow: 0 3px 0 #E4CBD0">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: #EDD8DA; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C42F55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px; min-width: 0">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 900; font-size: 18px">Хаалттай өрөө</span></span>
+        <span style="font-size: 13px; font-weight: 800; color: #7A5C66">Найзуудтайгаа · кодоор</span>
+        <span style="font-size: 13px; color: #7A5C66; line-height: 1.35">Үдэшлэгийн горим: 4–10 хүн, хүйс хамаагүй.</span>
+        
+      </span>
+    </a>
+    <span style="font-size: 12px; color: #7A5C66; text-align: center; margin-top: auto">Бүх горим байнга нээлттэй.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

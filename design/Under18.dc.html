@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>18 нас хүрээгүй</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 110px 28px 28px; box-sizing: border-box; text-align: center"><span class="pop" style="width: 112px; height: 112px; border-radius: 36px; background: #FBF3F2; border: 1px solid #E4CBD0; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 900; color: #C42F55">18+</span><h1 style="margin: 0; font-size: 26px; font-weight: 900">Уучлаарай</h1><span style="font-size: 15px; color: #7A5C66; line-height: 1.55">Энэ тоглоом зөвхөн 18 нас хүрсэн хүмүүст зориулагдсан. 18 нас хүрээд эргэн ирээрэй!</span><span style="font-size: 13px; color: #7A5C66; background: #FBF3F2; border-radius: 14px; padding: 10px 14px; line-height: 1.5">Төрсөн өдрөө буруу оруулсан бол дахин оруулах боломжгүй. Тусламж хэрэгтэй бол бидэнтэй холбогдоорой</span><a href="Close.dc.html" style="margin-top: auto; width: 100%; height: 54px; border-radius: 18px; border: 1px solid #E4CBD0; background: #FBF3F2; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; box-sizing: border-box">Хаах</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

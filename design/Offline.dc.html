@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Интернэт тасарлаа</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes sp{to{transform:rotate(360deg)}}.spin{animation:sp .9s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}.bob{animation:bob 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 90px 28px 28px; box-sizing: border-box; text-align: center"><span class="bob" style="width: 112px; height: 112px; border-radius: 36px; background: #FBF3F2; border: 1px solid #E4CBD0; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D63A5E" stroke-width="2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="#D63A5E"/><path d="M3 3l18 18"/></svg></span><h1 style="margin: 0; font-size: 26px; font-weight: 900">Интернэт тасарлаа</h1><span style="font-size: 15px; color: #7A5C66; line-height: 1.55">Сүлжээгээ шалгаарай. Тоглолтын дундуур байсан бол <b style="color: #2B1A22">30 секунд</b> таны суудлыг хадгална.</span><span style="display: flex; align-items: center; gap: 10px; font-weight: 800; color: #7A5C66"><span class="spin" style="width: 22px; height: 22px; border-radius: 50%; border: 3px solid #EDD8DA; border-top-color: #D63A5E; box-sizing: border-box"></span>Дахин холбогдож байна… {{t}}</span><a href="Retry.dc.html" style="margin-top: auto; width: 100%; height: 56px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; font-size: 17px; border: 0; cursor: pointer">Дахин оролдох</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

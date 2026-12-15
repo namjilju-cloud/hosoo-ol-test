@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Раунд 3 — эрэгтэйчүүд сонгоно</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes inL{0%{transform:translateX(-120px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translateX(120px);opacity:0}100%{transform:none;opacity:1}}
+.inL{animation:inL .6s cubic-bezier(.2,.8,.3,1) both}.inR{animation:inR .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:138}}
+.ring{animation:ring 5s linear forwards}
+@keyframes fly{0%{transform:translateY(-120px) scale(.4);opacity:0}60%{transform:translateY(6px) scale(1.15);opacity:1}100%{transform:none}}
+.flyin{animation:fly .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes snap{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.snap{animation:snap .4s ease .5s}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.beat{animation:beat .6s ease 2}
+@keyframes turn{0%,100%{box-shadow:0 0 0 0 rgba(214,58,94,.45)}50%{box-shadow:0 0 0 8px rgba(214,58,94,0)}}
+.turn{animation:turn 1.1s ease-out infinite}
+.pt{position:absolute;left:50%;top:50%;margin:-7px 0 0 -7px}
+@keyframes b0{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(-40px,-34px) scale(1);opacity:0}}.p0{animation:b0 .9s ease-out forwards}@keyframes b1{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(40px,-34px) scale(1);opacity:0}}.p1{animation:b1 .9s ease-out forwards}@keyframes b2{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(-52px,6px) scale(1);opacity:0}}.p2{animation:b2 .9s ease-out forwards}@keyframes b3{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(52px,6px) scale(1);opacity:0}}.p3{animation:b3 .9s ease-out forwards}@keyframes b4{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(-30px,40px) scale(1);opacity:0}}.p4{animation:b4 .9s ease-out forwards}@keyframes b5{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(30px,40px) scale(1);opacity:0}}.p5{animation:b5 .9s ease-out forwards}@keyframes b6{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(0px,-50px) scale(1);opacity:0}}.p6{animation:b6 .9s ease-out forwards}@keyframes b7{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(0px,48px) scale(1);opacity:0}}.p7{animation:b7 .9s ease-out forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; box-sizing: border-box">
+    <div style="display: flex; gap: 6px"><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #EDD8DA"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #EDD8DA"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #2B1A22"></span></div>
+    <span style="font-size: 13px; font-weight: 800; color: #7A5C66; text-align: center">РАУНД 3 / 5 · ЭРЭГТЭЙЧҮҮД СОНГОНО</span>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 900; text-align: center; color: {{headColor}}">{{headline}}</h1>
+    <div style="display: flex; flex-direction: column; gap: 6px; background: {{poolBg}}; border: {{poolBorder}}; border-radius: 18px; padding: 10px 8px; transition: background .3s"><span style="font-size: 12px; font-weight: 900; color: #C42F55; text-align: center">{{poolHint}}</span><div style="display: flex; justify-content: center; gap: 6px">
+      <sc-for list="{{pool}}" as="m" hint-placeholder-count="5">
+        <button onClick="{{m.pick}}" aria-label="{{m.n}} сонгох" disabled="{{m.disabled}}" style="display: flex; flex-direction: column; align-items: center; gap: 3px; width: 60px; padding: 4px 0; border: none; border-radius: 14px; background: {{m.bg}}; cursor: {{m.cursor}}; opacity: {{m.op}}; transition: opacity .4s, transform .12s">
+          <span style="width: 42px; height: 42px; border-radius: 50%; background: #FAD4DC; border: 2px solid {{m.ring}}; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #9E2244; box-sizing: border-box">{{m.l}}</span>
+          <span style="font-size: 11px; font-weight: 800; color: #2B1A22">{{m.n}}</span>
+        </button>
+      </sc-for>
+    </div></div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div class="{{r.rowCls}}" style="display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 12px; border-radius: 18px; background: {{r.bg}}; border: {{r.border}}; box-sizing: border-box">
+          <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #D5E3FA; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1D4BB0">{{r.wl}}</span>
+          <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><span style="font-weight: 900; font-size: 15px">{{r.w}}</span><span style="font-size: 12px; font-weight: 800; color: {{r.statusColor}}">{{r.status}}</span></span>
+          <span class="{{r.heartCls}}" style="display: flex; opacity: {{r.heartOp}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg></span>
+          <span style="position: relative; width: 48px; height: 48px; flex-shrink: 0">
+            <span style="position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #D9B9C1; box-sizing: border-box"></span>
+            <sc-if value="{{r.filled}}" hint-placeholder-val="{{ false }}">
+              <span class="flyin" style="position: absolute; inset: 0; border-radius: 50%; background: {{r.mbg}}; border: 3px solid {{r.mring}}; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #9E2244; box-sizing: border-box">{{r.ml}}</span>
+            </sc-if>
+            <sc-if value="{{r.burst}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"><svg class="pt p0" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p1" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg><svg class="pt p2" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p3" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg><svg class="pt p4" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p5" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg><svg class="pt p6" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p7" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg></span></sc-if>
+            <sc-if value="{{r.ticking}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #D63A5E">{{r.secs}}</span>
+            </sc-if>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <a href="SecretPick.dc.html" class="up" style="margin-top: 4px; height: 52px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px">{{doneText}}</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { picks: {}, k: 0, secs: 5, justDone: -1 }; }
+componentDidMount() { this.t = setInterval(() => this.tick(), 1000); }
+componentWillUnmount() { clearInterval(this.t); }
+order() { return [['Болд', 'Б'], ['Тэмүүжин', 'Т'], ['Ганбат', 'Г'], ['Батаа', 'Б'], ['Энхбат', 'Э']]; }
+pool() { return [['Сараа', 'С'], ['Номин', 'Н'], ['Оюука', 'О'], ['Анужин', 'А'], ['Энхжин', 'Э']]; }
+free() { const t = Object.values(this.state.picks); return this.pool().map((m) => m[0]).filter((n) => !t.includes(n)); }
+choose(x) {
+  const st = this.state, m = this.order()[st.k][0];
+  const picks = Object.assign({}, st.picks); picks[m] = x;
+  this.setState({ picks: picks, justDone: st.k, k: st.k + 1, secs: 5 });
+}
+tick() {
+  const st = this.state;
+  if (st.k >= 5) return;
+  if (st.k === 0) { if (st.secs > 1) this.setState({ secs: st.secs - 1 }); else this.choose(this.free()[0]); return; }
+  if (st.secs > 3) { this.setState({ secs: st.secs - 1 }); return; }
+  const pref = { 'Тэмүүжин': ['Номин', 'Сараа', 'Оюука'], 'Ганбат': ['Сараа', 'Энхжин', 'Оюука'], 'Батаа': ['Оюука', 'Анужин', 'Энхжин'], 'Энхбат': ['Анужин', 'Энхжин', 'Оюука'] };
+  const m = this.order()[st.k][0], f = this.free();
+  this.choose(pref[m].find((n) => f.includes(n)) || f[0]);
+}
+renderVals() {
+  const st = this.state, O = this.order(), myTurn = st.k === 0;
+  const rows = O.map((o, i) => {
+    const pick = st.picks[o[0]], done = !!pick, now = i === st.k, mine = o[0] === 'Болд';
+    const pl = pick ? this.pool().find((m) => m[0] === pick)[1] : '';
+    return { w: mine ? 'Та' : o[0], wl: o[1], ml: pl, filled: done, burst: i === st.justDone && done, ticking: now,
+      secs: st.secs,
+      status: done ? pick + '-г сонголоо' : (now ? (mine ? 'Таны ээлж — дээрээс сонго' : 'Сонгож байна…') : (i + 1) + '-т сонгоно'),
+      statusColor: done ? '#2E7D5B' : (now ? '#C42F55' : '#7A5C66'),
+      heartOp: done ? '1' : '0.15', heartCls: i === st.justDone && done ? 'beat' : '',
+      mbg: mine && done ? '#FFE3EA' : '#FAD4DC', mring: mine && done ? '#D63A5E' : '#FF8FAD',
+      bg: mine ? '#E4ECF7' : (now ? '#FFFFFF' : '#FBF3F2'),
+      border: now || (mine && done) ? '2px solid #D63A5E' : '1px solid #E4CBD0',
+      rowCls: now ? 'turn' : (i === st.justDone ? 'snap' : '') };
+  });
+  const taken = Object.values(st.picks);
+  const pool = this.pool().map((m) => {
+    const t = taken.includes(m[0]), can = myTurn && !t;
+    return { n: m[0], l: m[1], op: t ? '0.25' : '1', ring: can ? '#D63A5E' : '#FF8FAD',
+      disabled: !can, cursor: can ? 'pointer' : 'default', bg: can ? '#FFFFFF' : 'transparent',
+      pick: () => { if (this.state.k === 0 && !Object.values(this.state.picks).includes(m[0])) this.choose(m[0]); } };
+  });
+  const mine = st.picks['Болд'];
+  return { rows: rows, pool: pool, done: st.k >= 5,
+    poolBg: myTurn ? '#FFE3EA' : '#FBF3F2', poolBorder: myTurn ? '2px solid #D63A5E' : '1px solid #E4CBD0',
+    poolHint: myTurn ? 'Та Раунд 1-д ялсан тул түрүүлж сонгоно · ' + st.secs : (mine ? 'Та ' + mine + '-г сонголоо' : ''),
+    headline: myTurn ? 'Хэнийг сонгох вэ?' : (mine ? mine + ' таны хос боллоо!' : 'Эрэгтэйчүүд сонгож байна'),
+    headColor: myTurn || mine ? '#D63A5E' : '#2B1A22',
+    doneText: mine ? mine + '-тай «Харанхуй ой» тоглох' : 'Үргэлжлүүлэх' };
+}
+}
+</script>
+</body>
+</html>

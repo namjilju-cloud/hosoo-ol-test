@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Раунд 2 — эмэгтэйчүүд сонгоно</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes inL{0%{transform:translateX(-120px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translateX(120px);opacity:0}100%{transform:none;opacity:1}}
+.inL{animation:inL .6s cubic-bezier(.2,.8,.3,1) both}.inR{animation:inR .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:138}}
+.ring{animation:ring 5s linear forwards}
+@keyframes fly{0%{transform:translateY(-120px) scale(.4);opacity:0}60%{transform:translateY(6px) scale(1.15);opacity:1}100%{transform:none}}
+.flyin{animation:fly .6s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes snap{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.snap{animation:snap .4s ease .5s}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.beat{animation:beat .6s ease 2}
+@keyframes turn{0%,100%{box-shadow:0 0 0 0 rgba(214,58,94,.45)}50%{box-shadow:0 0 0 8px rgba(214,58,94,0)}}
+.turn{animation:turn 1.1s ease-out infinite}
+.pt{position:absolute;left:50%;top:50%;margin:-7px 0 0 -7px}
+@keyframes b0{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(-40px,-34px) scale(1);opacity:0}}.p0{animation:b0 .9s ease-out forwards}@keyframes b1{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(40px,-34px) scale(1);opacity:0}}.p1{animation:b1 .9s ease-out forwards}@keyframes b2{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(-52px,6px) scale(1);opacity:0}}.p2{animation:b2 .9s ease-out forwards}@keyframes b3{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(52px,6px) scale(1);opacity:0}}.p3{animation:b3 .9s ease-out forwards}@keyframes b4{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(-30px,40px) scale(1);opacity:0}}.p4{animation:b4 .9s ease-out forwards}@keyframes b5{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(30px,40px) scale(1);opacity:0}}.p5{animation:b5 .9s ease-out forwards}@keyframes b6{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(0px,-50px) scale(1);opacity:0}}.p6{animation:b6 .9s ease-out forwards}@keyframes b7{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(0px,48px) scale(1);opacity:0}}.p7{animation:b7 .9s ease-out forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; box-sizing: border-box">
+    <div style="display: flex; gap: 6px"><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #EDD8DA"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #EDD8DA"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #EDD8DA"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #2B1A22"></span></div>
+    <span style="font-size: 13px; font-weight: 800; color: #7A5C66; text-align: center">РАУНД 2 / 5 · ЭМЭГТЭЙЧҮҮД СОНГОНО</span>
+    <h1 style="margin: 0; font-size: 22px; font-weight: 900; text-align: center; color: {{headColor}}">{{headline}}</h1>
+    <div style="display: flex; justify-content: center; gap: 8px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 10px 8px">
+      <sc-for list="{{pool}}" as="m" hint-placeholder-count="5">
+        <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; width: 58px; opacity: {{m.op}}; transition: opacity .4s">
+          <span style="width: 42px; height: 42px; border-radius: 50%; background: #D5E3FA; border: 2px solid {{m.ring}}; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1D4BB0; box-sizing: border-box">{{m.l}}</span>
+          <span style="font-size: 11px; font-weight: 800; color: #2B1A22">{{m.n}}</span>
+        </span>
+      </sc-for>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div class="{{r.rowCls}}" style="display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 0 12px; border-radius: 18px; background: {{r.bg}}; border: {{r.border}}; box-sizing: border-box">
+          <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #9E2244">{{r.wl}}</span>
+          <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25; min-width: 0"><span style="font-weight: 900; font-size: 15px">{{r.w}}</span><span style="font-size: 12px; font-weight: 800; color: {{r.statusColor}}">{{r.status}}</span></span>
+          <span class="{{r.heartCls}}" style="display: flex; opacity: {{r.heartOp}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg></span>
+          <span style="position: relative; width: 48px; height: 48px; flex-shrink: 0">
+            <span style="position: absolute; inset: 0; border-radius: 50%; border: 2px dashed #D9B9C1; box-sizing: border-box"></span>
+            <sc-if value="{{r.filled}}" hint-placeholder-val="{{ false }}">
+              <span class="flyin" style="position: absolute; inset: 0; border-radius: 50%; background: {{r.mbg}}; border: 3px solid {{r.mring}}; display: flex; align-items: center; justify-content: center; font-weight: 900; color: #1D4BB0; box-sizing: border-box">{{r.ml}}</span>
+            </sc-if>
+            <sc-if value="{{r.burst}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"><svg class="pt p0" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p1" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg><svg class="pt p2" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p3" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg><svg class="pt p4" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p5" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg><svg class="pt p6" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FF5C8A"/></svg><svg class="pt p7" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg></span></sc-if>
+            <sc-if value="{{r.ticking}}" hint-placeholder-val="{{ false }}">
+              <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #D63A5E">{{r.secs}}</span>
+            </sc-if>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+      <a href="Round3Pick.dc.html" class="up" style="margin-top: 4px; height: 52px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px">Сараатай «Нууц код» тоглох</a>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { k: 0, secs: 5, justDone: -1 }; }
+componentDidMount() {
+  this.t = setInterval(() => {
+    const st = this.state;
+    if (st.k >= 5) return;
+    if (st.secs > 3) { this.setState({ secs: st.secs - 1 }); return; }
+    this.setState({ justDone: st.k, k: st.k + 1, secs: 5 });
+  }, 800);
+}
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+  const P = [['Номин', 'Н', 'Тэмүүжин', 'Т'], ['Сараа', 'С', 'Болд', 'Б'], ['Оюука', 'О', 'Ганбат', 'Г'], ['Анужин', 'А', 'Батаа', 'Б'], ['Энхжин', 'Э', 'Энхбат', 'Э']];
+  const k = this.state.k, jd = this.state.justDone;
+  const rows = P.map((p, i) => {
+    const done = i < k, now = i === k, me = done && p[2] === 'Болд';
+    return { w: p[0], wl: p[1], ml: p[3], filled: done, burst: i === jd, ticking: now,
+      secs: this.state.secs,
+      status: done ? (me ? p[2] + ' — ТАНЫГ сонголоо!' : p[2] + '-г сонголоо') : (now ? 'Сонгож байна…' : (i + 1) + '-т сонгоно'),
+      statusColor: me ? '#D63A5E' : (done ? '#2E7D5B' : (now ? '#C42F55' : '#7A5C66')),
+      heartOp: done ? '1' : '0.15', heartCls: i === jd ? 'beat' : '',
+      mbg: me ? '#FFE3EA' : '#D5E3FA', mring: me ? '#D63A5E' : '#4C9BFF',
+      bg: me ? '#FFE3EA' : (now ? '#FFFFFF' : '#FBF3F2'),
+      border: me ? '2px solid #D63A5E' : (now ? '2px solid #D63A5E' : '1px solid #E4CBD0'),
+      rowCls: now ? 'turn' : (i === jd ? 'snap' : '') };
+  });
+  const taken = P.slice(0, k).map((p) => p[2]);
+  const men = [['Болд', 'Б'], ['Тэмүүжин', 'Т'], ['Ганбат', 'Г'], ['Батаа', 'Б'], ['Энхбат', 'Э']];
+  const pool = men.map((m) => ({ n: m[0] === 'Болд' ? 'Та' : m[0], l: m[1], op: taken.includes(m[0]) ? '0.25' : '1', ring: m[0] === 'Болд' ? '#D63A5E' : '#4C9BFF' }));
+  const chosen = k >= 2;
+  return { rows: rows, pool: pool, done: k >= 5,
+    headline: chosen ? 'Сараа таныг сонголоо!' : 'Таныг хэн сонгох бол…',
+    headColor: chosen ? '#D63A5E' : '#2B1A22' };
+}
+}
+</script>
+</body>
+</html>

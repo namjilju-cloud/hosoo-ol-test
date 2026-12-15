@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Шинэ хэрэглэгчийн угтах цонх</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  <dc-import name="HomeNew" hint-size="390px,844px"></dc-import>
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
+    <div role="dialog" aria-labelledby="wtitle" style="width: 100%; background: #FBF3F2; border-radius: 28px; padding: 28px 22px 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #2B1A22; text-align: center">
+      <div style="width: 84px; height: 84px; border-radius: 50%; background: #EDD8DA; display: flex; align-items: center; justify-content: center">
+        <svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#D63A5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg>
+      </div>
+      <h1 id="wtitle" style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.2">Тавтай морил!</h1>
+      <p style="margin: 0; font-size: 15px; color: #7A5C66; line-height: 1.45">Бүртгүүлбэл <b style="color: #2B1A22">1,000 зүрх</b> бэлэглэнэ. Ахиц, найзууд чинь хадгалагдана.</p>
+      <div style="display: flex; align-items: center; gap: 8px; background: #F4E6E6; border-radius: 999px; padding: 8px 16px">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>
+        <span style="font-weight: 900; font-size: 20px">+1,000</span>
+      </div>
+      <a href="LoginPhone.dc.html" style="width: 100%; height: 56px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px; margin-top: 4px">Бүртгүүлээд 1,000 зүрх авах</a>
+      <a href="LoginPhone.dc.html" style="align-self: center; font-size: 14px; font-weight: 900; text-decoration: none">Бүртгэлтэй юу? Нэвтрэх</a>
+      <span style="font-size: 12px; color: #7A5C66; line-height: 1.4">Утасны дугаар + 4 оронтой PIN-ээр нэвтэрнэ. Зүрх, найзууд чинь хаанаас ч орсон хадгалагдана. 18+ · Тест хувилбар</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

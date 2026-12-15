@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Тохиргоо</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 20px; box-sizing: border-box">
+    <div style="display: flex; align-items: center; gap: 12px; padding-bottom: 4px"><a href="Back.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin: 0; font-size: 24px; font-weight: 900">Тохиргоо</h1></div>
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #7A5C66; padding: 4px 4px 0">МЭДЭГДЭЛ</span>
+    <div style="display: flex; flex-direction: column; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 0 14px">
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Болзооны урилга</span><span style="font-size: 12px; color: #7A5C66; font-weight: 700">30 сек л хүчинтэй тул асаалттай байлгаарай</span></span>
+        <span role="switch" onClick="{{t_inv}}" aria-checked="{{a_inv}}" style="width: 46px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{b_inv}}; display: flex; align-items: center; justify-content: {{j_inv}}; padding: 3px; box-sizing: border-box; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Шинэ мессеж</span></span>
+        <span role="switch" onClick="{{t_msg}}" aria-checked="{{a_msg}}" style="width: 46px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{b_msg}}; display: flex; align-items: center; justify-content: {{j_msg}}; padding: 3px; box-sizing: border-box; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Найз болсон, match</span></span>
+        <span role="switch" onClick="{{t_fr}}" aria-checked="{{a_fr}}" style="width: 46px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{b_fr}}; display: flex; align-items: center; justify-content: {{j_fr}}; padding: 3px; box-sizing: border-box; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </div>
+    </div>
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #7A5C66; padding: 4px 4px 0">НУУЦЛАЛ</span>
+    <div style="display: flex; flex-direction: column; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 0 14px">
+      <a href="Blocked.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Блоклосон хүмүүс</span><span style="font-size: 12px; color: #7A5C66; font-weight: 700">{{blocked}}</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Онлайн байгаагаа харуулах</span></span>
+        <span role="switch" onClick="{{t_online}}" aria-checked="{{a_online}}" style="width: 46px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{b_online}}; display: flex; align-items: center; justify-content: {{j_online}}; padding: 3px; box-sizing: border-box; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-top: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Чансаанд харагдах</span></span>
+        <span role="switch" onClick="{{t_rank}}" aria-checked="{{a_rank}}" style="width: 46px; height: 28px; flex-shrink: 0; border-radius: 999px; background: {{b_rank}}; display: flex; align-items: center; justify-content: {{j_rank}}; padding: 3px; box-sizing: border-box; cursor: pointer"><span style="width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF"></span></span>
+      </div>
+    </div>
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: #7A5C66; padding: 4px 4px 0">БҮРТГЭЛ</span>
+    <div style="display: flex; flex-direction: column; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 0 14px">
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Утас</span><span style="font-size: 12px; color: #7A5C66; font-weight: 700">{{phone}}</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="Prime.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Prime</span><span style="font-size: 12px; color: #7A5C66; font-weight: 700">Удахгүй (QPay холбогдсоны дараа)</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="VerifyIntro.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Баталгаажуулах</span><span style="font-size: 12px; color: #7A5C66; font-weight: 700">Удахгүй</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="TxHistory.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Гүйлгээний түүх</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="Legal.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Үйлчилгээний нөхцөл, нууцлал</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="Logout.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; border-bottom: 1px solid #EAD8DB; text-decoration: none; color: #2B1A22">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Гарах</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+      <a href="DeleteAccount.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 38px; padding: 5px 0; text-decoration: none; color: #B3263F">
+        <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">Бүртгэл устгах</span></span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
