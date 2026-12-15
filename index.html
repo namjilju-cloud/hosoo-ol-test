@@ -2,12 +2,17 @@
 <html lang="mn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Хос олох — тест</title>
-<meta name="description" content="Хамт тоглож, ярьж байж танилцдаг хос олох тоглоомын тест хувилбар.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Хос олох</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#D63A5E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="Гадаад төрхөөр биш, хамт тоглож, ярьж байж танилцдаг хос олох тоглоом. Тест хувилбар.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
+
 
 /* VOICE: найрсаг, тоглоомлог, монгол гэр бүлийн дулаан
    IDEA: гэрийн дотор хоёр хүн нэг ширээний ард тоглож байгаа мэт
@@ -76,180 +81,27 @@ h1{font-size:34px;line-height:1.05;margin:6px 0 0;font-weight:900;text-wrap:bala
 .gift,.mini{height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:900;font-size:12px;padding:0 8px}.mini{color:var(--ink)}
 .chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:900;color:#fff}.chk.on{background:var(--acc);border-color:var(--acc)}
 
+
+html,body{height:100%}
+body{margin:0;background:#E9D3D6;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
+#stage{width:390px;height:844px;transform:scale(var(--k,1));transform-origin:top center;position:relative;background:#F4E6E6;overflow:hidden;flex:none;margin-top:0;box-shadow:0 10px 40px rgba(43,26,34,.18)}
+body.wide #stage{width:1280px;height:800px}
+#screen{position:absolute;inset:0}
+#ov{position:absolute;inset:0;z-index:5;pointer-events:none}
+#panel{position:absolute;inset:0;overflow-y:auto;display:none;flex-direction:column;gap:12px;padding:16px;box-sizing:border-box;background:#F4E6E6}
+#toast{position:absolute;left:50%;bottom:28px;transform:translate(-50%,20px);background:#2B1A22;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;max-width:320px;text-align:center;z-index:10}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px}.tb{height:40px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:900}.tb.on{background:#2B1A22;color:#fff}
+.mini{height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:900;font-size:12px;padding:0 8px}
+.chk{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);background:var(--card);font-weight:900;color:#fff}.chk.on{background:var(--acc);border-color:var(--acc)}
 </style>
 </head>
 <body>
-<div class="wrap" id="app">
-  <div class="top"><span class="dot" id="dot"></span><span style="flex:1"><small>ТЕСТ ХУВИЛБАР</small><b>Хос олох</b></span><span class="pill" style="color:#2B1A22" id="who">—</span></div>
-  <div id="view" style="display:flex;flex-direction:column;gap:12px"></div>
-</div>
+<div id="stage"><div id="screen"></div><div id="ov"></div><div id="panel"></div><div id="toast"></div></div>
 <script src="games.js"></script>
-<script>
-{
-const $ = s => document.querySelector(s);
-const store = { get(k) { try { return JSON.parse(localStorage.getItem('hos.' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('hos.' + k, JSON.stringify(v)); } catch {} } };
-let uid = store.get('uid');
-if (!uid || !/^[a-z0-9]{8,32}$/.test(uid)) { uid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join('') + 'x'; store.set('uid', uid); }
-let S = null, recvAt = 0, conn = false, swallow = 0, pickG = null;
-const srvNow = () => S ? S.now + (Date.now() - recvAt) : Date.now();
-const secs = t => Math.max(0, Math.ceil((t - srvNow()) / 1000));
-const mmss = ms => { ms = Math.max(0, ms); return Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0'); };
-const post = x => fetch('/a?id=' + uid, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(x) }).catch(() => {});
-const color = g => g === 'f' ? '#C8323C' : '#3F6FC9';
-const av = (nm, g, extra = '') => `<span class="av" style="background:${color(g)};${extra}">${esc((nm || '?')[0])}</span>`;
-
-function hello() { const me = store.get('me'); if (me) post({ t: 'hello', nm: me.nm, g: me.g, save: store.get('save'), key: store.get('akey') || undefined }); }
-let tab = 'play', adminSel = new Set();
-const hearts = n => '♡ ' + Number(n || 0).toLocaleString('en-US');
-function connect() {
-  const es = new EventSource('/s?id=' + uid);
-  es.onopen = () => { conn = true; hello(); render(); };
-  es.onerror = () => { conn = false; render(); };
-  es.onmessage = ev => { try { S = JSON.parse(ev.data); recvAt = Date.now(); } catch { return; } if (S.me && S.me.nm) { const m = S.me; store.set('save', { hearts: m.hearts, keys: m.keys, freeDates: m.freeDates, stats: m.stats, lastDaily: m.lastDaily }); } render(); };
-}
-
-// ---------- pieces ----------
-const chatBox = (list, ph = 'Мессеж…') => `<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="chat" id="chat">${list.map(m => m.uid === '' ? `<div class="note" style="text-align:center">${esc(m.m)}</div>` : `<div class="msg ${m.me ? 'me' : ''}"><i>${esc(m.nm)}</i>${esc(m.m)}</div>`).join('') || '<span class="note">Мэндчилгээ бичээрэй</span>'}</div><form id="cf" class="row"><input id="ci" maxlength="140" placeholder="${ph}" autocomplete="off" style="flex:3"><button class="btn p" style="flex:1">Илгээх</button></form></div>`;
-const players = (ps, showScore) => ['m', 'f'].map(g => `<div class="lbl">${g === 'm' ? 'Эрэгтэй' : 'Эмэгтэй'}</div><div class="ppl">${ps.filter(p => p.g === g).sort((a, b) => showScore ? b.sc - a.sc : 0).map((p, i) => `<div class="pp" style="cursor:default;${p.gone ? 'opacity:.45' : ''}">${showScore ? `<b style="width:18px;color:var(--mute)">${i + 1}</b>` : ''}${av(p.nm, p.g)}<span style="flex:1">${esc(p.nm)}${p.uid === S.me.uid ? ' <span class="pill">та</span>' : ''}${p.bot ? ' <span class="pill">бот</span>' : ''}</span>${showScore ? `<b>${p.sc.toLocaleString('en-US')}</b>` : (p.ready ? '<span class="pill" style="color:#2E7D5B">бэлэн</span>' : '')}${!showScore && p.uid !== S.me.uid ? `<button class="gift" data-gift="${esc(p.uid)}" data-amt="100" title="100 зүрх бэлэглэх">♡100</button>` : ''}</div>`).join('')}</div>`).join('');
-const top = (sub, title, right = '') => `<div class="hud"><span style="flex:1"><span style="font-size:11px;color:#FFD98A;font-weight:800">${sub}</span><br><b>${title}</b></span>${right}</div>`;
-const leaveBtn = (t = 'Гарах') => `<button class="btn" id="leave" style="height:44px">${t}</button>`;
-
-// ---------- scenes ----------
-function vJoin() {
-  const me = store.get('me') || {};
-  return `<div class="card" style="display:flex;flex-direction:column;gap:12px"><h1>Тоглож байж танил</h1><p class="note" style="margin:0">Гадаад төрхөөр биш, хамт тоглож, ярьж байж хүнийг таньдаг газар. Тест хувилбар: нэр, хүйсээ сонгоод орно.</p>
-  <label class="lbl" for="nm">Таны нэр</label><input id="nm" maxlength="20" placeholder="Жишээ нь: Болд" value="${esc(me.nm || '')}">
-  <span class="lbl">Хүйс</span><div class="seg"><button class="btn ${pickG === 'm' ? 'on' : ''}" data-g="m">Эрэгтэй</button><button class="btn ${pickG === 'f' ? 'on' : ''}" data-g="f">Эмэгтэй</button></div>
-  <button class="btn p" id="enter">Орох</button></div>`;
-}
-function vHome() {
-  const nav = `<div class="tabs">${[['play', 'Тоглох'], ['hearts', 'Зүрх'], ['me', 'Профайл'], ...(S.me.admin ? [['admin', 'Админ']] : [])].map(([k, t]) => `<button class="tb ${tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}</div>`;
-  if (tab === 'hearts') return nav + vHearts();
-  if (tab === 'me') return nav + vMe();
-  if (tab === 'admin' && S.me.admin) return nav + vAdmin();
-  return nav + vPlay();
-}
-function vPlay() {
-  const mode = (id, title, lines, tag) => `<button class="gm mode" data-mode="${id}"><span style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px">${title}</b><span class="pill">${tag}</span></span><span>${lines}</span></button>`;
-  return `<div class="card" style="display:flex;align-items:center;gap:12px">${av(S.me.nm, S.me.g, 'width:46px;height:46px;font-size:20px')}<span style="flex:1"><b style="font-size:18px">${esc(S.me.nm)}</b><br><span class="note">Онлайн: ${S.online} хүн</span></span><button class="btn" id="rename" style="height:40px;font-size:13px">Солих</button></div>
-  <div style="display:flex;flex-direction:column;gap:10px">${mode('main', 'Хосоо ол', '5 эр, 5 эм · 5 раунд мини тоглоом · эцэст нь нууцаар сонгож Match болно · ~12 мин', '5 × 5')}${mode('turbo', 'Турбо', '4–8 хүн · 3 раунд · санамсаргүй хос · шагналгүй, хурдан · ~5 мин', 'Хурдан')}
-  <div class="gm" style="opacity:.55"><b style="font-size:20px">Хурдан танилц</b><span>Морьтой давхиж ганцаарчлан танилцах · удахгүй</span></div></div>
-  <p class="note" style="margin:0">Тест: ${Math.round(20)} секундэд хүн бүрдэхгүй бол бот суудлыг нь дүүргэнэ. Хүн бүхэн хүнтэй хос болохыг түрүүнд эрэмбэлнэ.</p>`;
-}
-function vQueue() {
-  const q = S.queue; const dots = (n, g) => Array.from({ length: q.per }, (_, i) => `<span class="slot" style="background:${i < n ? color(g) : 'transparent'};border-color:${color(g)}"></span>`).join('');
-  return top('ХҮЛЭЭЛГИЙН ӨРӨӨ', esc(q.name), `<span class="t">${mmss(q.waited + (Date.now() - recvAt))}</span>`) +
-  `<div class="card" style="display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center"><div class="spin"></div><b style="font-size:18px">Хүмүүсийг хайж байна…</b>
-  <div class="lbl">Эрэгтэй ${q.m}/${q.per}</div><div class="slots">${dots(q.m, 'm')}</div><div class="lbl">Эмэгтэй ${q.f}/${q.per}</div><div class="slots">${dots(q.f, 'f')}</div>
-  <div class="note">${q.botIn > 0 ? `Хүн дутвал ${Math.ceil((q.botIn - (Date.now() - recvAt)) / 1000)} секундын дараа бот нэмэгдэнэ` : 'Өрөө бүрдүүлж байна…'}</div></div>` + leaveBtn('Цуцлах');
-}
-function standings(ps) { return `<div class="seg"><div class="card">${players(ps.filter(p => p.g === 'm'), true)}</div><div class="card">${players(ps.filter(p => p.g === 'f'), true)}</div></div>`; }
-function vRoom() {
-  const r = S.room, cd = secs(r.end); const me = r.players.find(p => p.uid === S.me.uid);
-  const head = (sub, title) => top(`${esc(r.name).toUpperCase()} · ${sub}`, title, `<span class="t">${cd}</span>`);
-  if (r.phase === 'lobby') return head('ЛОББИ', 'Танилцаж байна') + `<div class="card">${players(r.players, false)}</div>` + chatBox(r.chat) +
-    `<div class="row">${leaveBtn()}<button class="btn p" id="ready" ${me && me.ready ? 'disabled' : ''}>${me && me.ready ? 'Бэлэн' : 'Бэлэн боллоо'}</button></div><p class="note" style="margin:0;text-align:center">Бүгд бэлэн болбол эсвэл ${cd} секундын дараа эхэлнэ</p>`;
-  const g = r.game && G[r.game.id];
-  if (r.phase === 'intro') { const p = r.game.pair; const role = !p ? '' : p.solo ? 'Хамтрагч тань бот тул хоёр талыг нь та тоглоно' : p.see === S.me.uid ? 'Та: ' + esc(g.see) : 'Та: ' + esc(g.doo);
-    return head(`РАУНД ${r.round}/${r.rounds}`, 'Дараагийн тоглоом') + `<div class="card pop" style="text-align:center;display:flex;flex-direction:column;gap:10px"><div class="lbl">3 секундын заавар</div><div class="big">${esc(g.name)}</div><div class="note">${esc(g.sub)}</div>
-    ${p ? `<div class="card" style="background:var(--soft)">Таны хос: <b>${esc(p.partner)}</b><div class="note">${role}</div></div>` : ''}<div class="big">${cd}</div></div>`; }
-  if (r.phase === 'play') {
-    const p = r.game.pair; if (!p) return head(`РАУНД ${r.round}/${r.rounds}`, esc(g.name)) + '<div class="card note">Та энэ раундад оролцохгүй байна.</div>';
-    const left = Math.max(0, p.left - (Date.now() - recvAt)); const nowH = srvNow();
-    const pct = Math.round(Math.min(1, g.got(p.s) / g.total(p.s)) * 100);
-    const seeV = `<div class="area" data-r="s">${g.viewSee(p.s, left, nowH)}</div>`, doV = `<div class="area" data-r="d">${g.viewDo(p.s, left, nowH)}</div>`;
-    const mine = p.solo ? `<div class="panel"><h3>ХАРДАГ ТАЛ</h3>${seeV}</div><div class="panel"><h3>ХИЙДЭГ ТАЛ</h3>${doV}</div>` : (p.see === S.me.uid ? `<span class="role">${g.both ? 'Хоёулаа зэрэг тоглоно' : 'Та харна → ' + esc(p.partner) + '-д хэлээрэй'}</span>${seeV}` : `<span class="role">${g.both ? 'Хоёулаа зэрэг тоглоно' : 'Та хийнэ · ' + esc(p.partner) + ' зааж өгнө'}</span>${doV}`);
-    return top(`РАУНД ${r.round}/${r.rounds} · ${esc(p.partner)}-тай`, esc(g.name), `<span style="text-align:right;font-size:12px;color:#CDB9D6">${pct}%<br><b style="color:#fff">${score(r.game.id, p.s, left).toLocaleString('en-US')}</b></span><span class="t">${mmss(left)}</span>`) +
-      (p.score && p.left !== undefined && pct >= 100 ? `<div class="card pop" style="text-align:center"><b>Дууслаа! ${p.score.toLocaleString('en-US')} оноо</b><div class="note">Бусад хосыг хүлээж байна…</div></div>` : mine);
-  }
-  if (r.phase === 'result') { const b = r.game.board.slice().sort((a, c) => c.score - a.score);
-    return head(`РАУНД ${r.round}/${r.rounds} ДУУСЛАА`, esc(g.name)) + `<div class="card"><div class="lbl">Хосуудын оноо</div>${b.map((x, i) => `<div class="pp" style="cursor:default"><b style="width:18px">${i + 1}</b><span style="flex:1">${esc(x.m)} · ${esc(x.f)}</span><b>${x.score.toLocaleString('en-US')}</b></div>`).join('')}</div>` + standings(r.players) + chatBox(r.chat); }
-  if (r.phase === 'final') return head('ЭЦСИЙН ДҮН', 'Тоглоом дууслаа') + `<div class="card pop" style="text-align:center"><b style="font-size:18px">Эрэгтэйчүүдээс: ${esc(top1(r, 'm'))} · Эмэгтэйчүүдээс: ${esc(top1(r, 'f'))}</b><div class="note">${r.mode === 'turbo' ? 'Турбод шагнал байхгүй' : 'Түрүүлсэн хүмүүс титэм авна'}</div></div>` + standings(r.players) + chatBox(r.chat);
-  if (r.phase === 'pick') return head('НУУЦ СОНГОЛТ', 'Хэн таалагдсан бэ?') + `<p class="note" style="margin:0">Хэнийг сонгосныг тань хэн ч харахгүй. Хоёулаа бие биенээ сонговол Match болж, болзооны гэрт орно.</p><div class="ppl">${r.options.map(o => `<button class="pp ${r.myPick === o.uid ? 'sel' : ''}" data-pick="${esc(o.uid)}">${av(o.nm, S.me.g === 'm' ? 'f' : 'm')}<span style="flex:1">${esc(o.nm)}${o.bot ? ' <span class="pill">бот</span>' : ''}</span>${r.myPick === o.uid ? '<span class="pill">сонгосон</span>' : ''}</button>`).join('')}<button class="pp ${r.myPick === null && r.myPick !== undefined ? '' : ''}" data-pick="">Хэнийг ч сонгохгүй</button></div>`;
-  if (r.phase === 'reveal') return head('ҮР ДҮН', r.match ? 'Match боллоо!' : 'Энэ удаад…') + `<div class="card pop" style="text-align:center;display:flex;flex-direction:column;gap:10px">${r.match ? `<div class="big" style="color:var(--acc)">♡</div><b style="font-size:22px">${esc(r.match)} та хоёр бие биенээ сонголоо!</b><div class="note">${esc(r.dateInfo || '')}</div>` : `<b style="font-size:20px">Энэ удаа Match болсонгүй</b><div class="note">Дараагийн тоглолтод амжилт!</div>`}<div class="note">${r.matchCount} хос болзоонд орлоо</div></div>`;
-  return '';
-}
-
-function vHearts() {
-  const m = S.me; const row = (a, b) => `<div class="pp" style="cursor:default"><span style="flex:1">${a}</span><b>${b}</b></div>`;
-  return `<div class="card" style="text-align:center;display:flex;flex-direction:column;gap:8px"><div class="lbl">Таны зүрх</div><div class="big" style="color:var(--acc)">${hearts(m.hearts)}</div><div class="note">Түлхүүр: ${m.keys} · Үнэгүй болзоо: ${m.freeDates}</div>
-  <button class="btn p" id="daily" ${m.daily ? '' : 'disabled'}>${m.daily ? 'Өдрийн бэлэг авах +100' : 'Өнөөдрийн бэлгээ авсан'}</button><button class="btn" disabled>Зүрх авах (QPay удахгүй)</button></div>
-  <div class="card"><div class="lbl">Үнэ</div>${row('Болзоо 5 мин', '♡ 1,000')}${row('Болзоо сунгах +5 мин', '♡ 500')}${row('Бэлэг', '♡ 100 / 1,000')}${row('Хосоо ол дуусгах', '+50')}${row('Түрүүлэх (эр, эм тус бүр)', 'түлхүүр = үнэгүй болзоо')}${row('Шинэ хүн', '3 үнэгүй болзоо')}</div>
-  <p class="note" style="margin:0">Тест: шинэ хүн бүр 1,000 зүрхтэй эхэлнэ. QPay холбогдоход бүх тестийн зүрх тэглэгдэнэ.</p>`;
-}
-function vMe() {
-  const m = S.me, st = m.stats || {};
-  return `<div class="card" style="display:flex;align-items:center;gap:12px">${av(m.nm, m.g, 'width:56px;height:56px;font-size:24px')}<span style="flex:1"><b style="font-size:20px">${esc(m.nm)}</b><br><span class="note">${m.g === 'f' ? 'Эмэгтэй' : 'Эрэгтэй'}</span></span><button class="btn" id="rename" style="height:40px;font-size:13px">Солих</button></div>
-  <div class="games">${[['Тоглолт', st.games], ['Түрүүлсэн', st.wins], ['Match', st.matches], ['Болзоо', st.dates]].map(([a, b]) => `<div class="gm" style="text-align:center"><b style="font-size:26px">${b || 0}</b><span>${a}</span></div>`).join('')}</div>
-  <details class="card"><summary class="lbl" style="cursor:pointer">Админ</summary><div class="row" style="margin-top:8px"><input id="akey" type="password" placeholder="Админ түлхүүр" autocomplete="off" style="flex:2"><button class="btn" id="akeyset" style="flex:1">Нэвтрэх</button></div>${m.admin ? '<div class="note">Та админ байна. Дээр «Админ» таб гарсан.</div>' : ''}</details>`;
-}
-function vAdmin() {
-  const A = S.admin; if (!A) return '<div class="card">Ачааллаж байна…</div>';
-  const u = A.users;
-  return `<div class="card"><b>Тойм</b><div class="note">Онлайн ${u.filter(x => x.on).length} / нийт ${u.length} · өрөө ${A.rooms.length} · болзоо ${A.dates} · дараалал: ${A.queues.main} + ${A.queues.turbo} · бот ${A.botWait / 1000} сек</div></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:8px"><b>Тест өрөө эхлүүлэх</b><div class="note">Хүмүүсээ сонгоод (нүүр эсвэл дараалалд байгаа), дутууг бот дүүргэнэ.</div>
-  <div class="row"><button class="btn p" data-aop="start" data-m="main" ${adminSel.size ? '' : 'disabled'}>Хосоо ол (${adminSel.size})</button><button class="btn p" data-aop="start" data-m="turbo" ${adminSel.size ? '' : 'disabled'}>Турбо (${adminSel.size})</button></div></div>
-  <div class="card" style="display:flex;flex-direction:column;gap:6px"><b>Хэрэглэгчид</b>${u.map(x => `<div class="pp" style="cursor:default;flex-wrap:wrap;${x.on ? '' : 'opacity:.5'}"><button class="chk ${adminSel.has(x.uid) ? 'on' : ''}" data-asel="${esc(x.uid)}" aria-label="Сонгох">${adminSel.has(x.uid) ? '✓' : ''}</button>${av(x.nm, x.g)}<span style="flex:1;min-width:120px">${esc(x.nm)}${x.admin ? ' <span class="pill">админ</span>' : ''}<br><span class="note">${x.on ? esc(x.scene) : 'офлайн'} · ${hearts(x.hearts)} · ${x.games} тоглолт</span></span><span class="row" style="gap:4px"><button class="mini" data-aop="give" data-uid="${esc(x.uid)}" data-amt="1000">+1k</button><button class="mini" data-aop="key" data-uid="${esc(x.uid)}">Түлхүүр</button><button class="mini" data-aop="kick" data-uid="${esc(x.uid)}">Гаргах</button></span></div>`).join('') || '<span class="note">Хэн ч алга</span>'}</div>
-  <div class="card" style="display:flex;flex-direction:column;gap:6px"><b>Өрөөнүүд</b>${A.rooms.map(r => `<div class="pp" style="cursor:default"><span style="flex:1">${r.mode === 'main' ? 'Хосоо ол' : 'Турбо'} · ${esc(r.phase)} · ${r.round}/${r.rounds} ${esc(r.game)}<br><span class="note">${esc(r.players)}</span></span><button class="mini" data-aop="end" data-id="${esc(r.id)}">Хаах</button></div>`).join('') || '<span class="note">Өрөө алга</span>'}<div class="note">* = бот</div></div>`;
-}
-const top1 = (r, g) => { const p = r.players.filter(x => x.g === g).sort((a, b) => b.sc - a.sc)[0]; return p ? p.nm : '—'; };
-function vDate() {
-  const d = S.date; return top('БОЛЗООНЫ ГЭР', esc(d.with) + '-тай', `<span class="t">${mmss(d.end - srvNow())}</span>`) +
-  `<div class="ger"><svg viewBox="0 0 320 120" aria-hidden="true"><path d="M20 70q140-70 280 0z" fill="#F7F1E6" stroke="#D9CDBB" stroke-width="3"/><rect x="26" y="70" width="268" height="42" fill="#F1E6D2"/><rect x="146" y="76" width="28" height="36" rx="3" fill="#C8323C"/><circle cx="160" cy="44" r="7" fill="#FFD98A"/></svg></div>` +
-  (d.gone ? '<div class="card note" style="text-align:center">Хамтрагч тань гарсан байна.</div>' : '') + chatBox(d.chat, esc(d.with) + '-д бичих…') +
-  `<div class="row"><button class="btn" data-gift="${esc(d.withId)}" data-amt="100">♡ 100 бэлэг</button><button class="btn" data-gift="${esc(d.withId)}" data-amt="1000">Хадаг ♡ 1,000</button><button class="btn p" id="extend">+5 мин (♡ 500)</button></div>` + leaveBtn('Болзооноос гарах');
-}
-
-// ---------- render ----------
-let lastHTML = '';
-function render() {
-  $('#dot').className = 'dot' + (conn ? ' on' : '');
-  $('#who').textContent = S && S.me.nm ? hearts(S.me.hearts) : 'Зочин';
-  let html;
-  if (!S) html = '<div class="card">Холбогдож байна…</div>';
-  else if (!S.me.nm || !S.me.g) html = vJoin();
-  else if (S.scene === 'queue' && S.queue) html = vQueue();
-  else if (S.scene === 'room' && S.room) html = vRoom();
-  else if (S.scene === 'date' && S.date) html = vDate();
-  else html = vHome();
-  if (html === lastHTML) return; lastHTML = html;
-  const ci = $('#ci'), draft = ci ? ci.value : '', foc = document.activeElement && document.activeElement.id; const nmEl = $('#nm'), nmD = nmEl ? nmEl.value : null;
-  const ch = $('#chat'); const atBottom = !ch || ch.scrollHeight - ch.scrollTop - ch.clientHeight < 40;
-  $('#view').innerHTML = html;
-  if ($('#ci')) { $('#ci').value = draft; if (foc === 'ci') $('#ci').focus(); }
-  if ($('#nm') && nmD !== null) { $('#nm').value = nmD; if (foc === 'nm') $('#nm').focus(); }
-  const c = $('#chat'); if (c && atBottom) c.scrollTop = c.scrollHeight;
-}
-setInterval(render, 250);
-
-// ---------- input ----------
-document.addEventListener('pointerdown', e => {
-  const t = e.target.closest('[data-a]'); if (!t) return; e.preventDefault(); swallow = Date.now() + 400;
-  const rr = t.closest('[data-r]'); post({ t: 'act', a: t.dataset.a, v: t.dataset.v === undefined ? null : Number(t.dataset.v), r: rr ? rr.dataset.r : 'd' });
-});
-document.addEventListener('click', e => {
-  if (e.isTrusted && Date.now() < swallow) return;
-  const t = e.target.closest('button'); if (!t || t.dataset.a) return;
-  if (t.dataset.g) { pickG = t.dataset.g; document.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b === t)); return; }
-  if (t.id === 'enter') { const nm = ($('#nm').value || '').trim().slice(0, 20); if (!nm || !pickG) { $('#nm').focus(); return; } store.set('me', { nm, g: pickG }); hello(); return; }
-  if (t.id === 'rename') { pickG = S.me.g; S.me.nm = ''; lastHTML = ''; render(); return; }
-  if (t.dataset.mode) { post({ t: 'queue', mode: t.dataset.mode }); return; }
-  if (t.dataset.tab) { tab = t.dataset.tab; lastHTML = ''; render(); return; }
-  if (t.id === 'daily') { post({ t: 'daily' }); return; }
-  if (t.dataset.gift) { post({ t: 'gift', to: t.dataset.gift, amt: Number(t.dataset.amt) }); return; }
-  if (t.id === 'extend') { post({ t: 'extend' }); return; }
-  if (t.id === 'akeyset') { const k = ($('#akey').value || '').trim(); store.set('akey', k); hello(); return; }
-  if (t.dataset.asel) { const id = t.dataset.asel; adminSel.has(id) ? adminSel.delete(id) : adminSel.add(id); lastHTML = ''; render(); return; }
-  if (t.dataset.aop) { const op = t.dataset.aop; const x = { t: 'admin', op, uid: t.dataset.uid, id: t.dataset.id, amt: Number(t.dataset.amt), mode: t.dataset.m }; if (op === 'start') { x.uids = [...adminSel]; adminSel.clear(); } post(x); return; }
-  if (t.id === 'leave') { post({ t: 'leave' }); return; }
-  if (t.id === 'ready') { post({ t: 'ready' }); return; }
-  if (t.dataset.pick !== undefined) { post({ t: 'pick', who: t.dataset.pick || null }); return; }
-});
-document.addEventListener('submit', e => { if (e.target.id !== 'cf') return; e.preventDefault(); const i = $('#ci'); const m = (i.value || '').trim(); if (!m) return; post({ t: 'chat', m }); i.value = ''; });
-
-render(); connect();
-}
-
-</script>
+<script src="charkit.js"></script>
+<script src="mg.js"></script>
+<script src="dcrt.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

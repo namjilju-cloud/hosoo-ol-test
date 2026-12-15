@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзооны урилга ирсэн</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+@keyframes shrink{from{width:100%}to{width:0}}
+.bar{animation:shrink 30s linear forwards}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(214,58,94,.45)}100%{box-shadow:0 0 0 14px rgba(214,58,94,0)}}
+.pulse{animation:pulse 1.4s ease-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.25)}40%{transform:scale(1)}}
+.beat{animation:beat 1.4s ease-in-out infinite;transform-origin:center}
+@keyframes popin{0%{transform:scale(.85) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
+.popin{animation:popin .35s cubic-bezier(.2,.9,.3,1.2) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
+    <div role="dialog" aria-labelledby="rtitle" class="popin" style="width: 100%; background: #FBF3F2; border-radius: 28px; padding: 26px 22px 18px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 12px; color: #2B1A22; text-align: center">
+      <span style="width: 88px; height: 88px; border-radius: 50%; background: {{bg}}; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 34px; color: {{fg}}">{{l}}</span>
+      <h1 id="rtitle" style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.25">{{title}}</h1>
+      <p style="margin: 0; font-size: 14px; color: #7A5C66">{{sub}}</p>
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 6px">
+        <div style="width: 100%; height: 8px; border-radius: 999px; background: #EDD8DA; overflow: hidden">
+          <div style="width: {{pct}}%; transition: width 1s linear; height: 100%; background: #D63A5E; border-radius: 999px"></div>
+        </div>
+        <span style="font-size: 12px; color: #7A5C66; font-weight: 700">{{secs}} секунд үлдлээ</span>
+      </div>
+      <a href="Accept.dc.html" class="pulse" style="width: 100%; height: 56px; border-radius: 18px; border: none; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 17px; cursor: pointer; text-decoration: none; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px">
+        <svg class="beat" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFFFFF"/></svg>
+        Зөвшөөрөх
+      </a>
+      <div style="width: 100%; display: flex; gap: 10px">
+        <a href="Busy.dc.html" style="flex: 1; height: 50px; border-radius: 16px; background: #FBF3F2; border: 1px solid #E4CBD0; color: #2B1A22; font-weight: 800; font-size: 15px; cursor: pointer; text-decoration: none; box-sizing: border-box">Одоо завгүй</a>
+        <a href="Decline.dc.html" style="flex: 1; height: 50px; border-radius: 16px; background: #FBF3F2; border: 1px solid #E4CBD0; color: #7A5C66; font-weight: 800; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box">Татгалзах</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { secs: 30 }; }
+componentDidMount() { this.t = setInterval(() => this.setState((s) => ({ secs: Math.max(0, s.secs - 1) })), 1000); }
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+return { secs: this.state.secs };
+}
+}
+</script>
+</body>
+</html>

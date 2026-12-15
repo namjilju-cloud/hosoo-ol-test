@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Чат — Болд</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<style>.rw + .rw{border-top:1px solid #EAD8DB} .scr{overflow-y:auto;scrollbar-width:none} .scr::-webkit-scrollbar{display:none}</style>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4E6E6; color: #2B1A22; display: flex; flex-direction: column; font-family: 'Nunito', system-ui, sans-serif">
+
+  <div style="display: flex; align-items: center; gap: 10px; padding: 16px 16px 12px; background: #FBF3F2; border-bottom: 1px solid #E4CBD0">
+    <a href="Back.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; box-sizing: border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <span onClick="{{prof}}" style="width: 40px; height: 40px; border-radius: 50%; background: {{bg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: {{fg}}; cursor: pointer">{{l}}</span>
+    <span style="flex: 1; display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-weight: 800; font-size: 16px">{{nm}}</span>
+      <span style="font-size: 12px; color: {{sc}}; font-weight: 700">{{st}}</span>
+    </span>
+    <a href="Invite.dc.html" aria-label="Болзоонд урих" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: #EDD8DA; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; box-sizing: border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>
+    </a>
+    <button onClick="{{prof}}" aria-label="Цэс: профайл, block, report" style="width: 44px; height: 44px; border-radius: 50%; border: none; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="#2B1A22"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+    </button>
+  </div>
+
+  <sc-if value="{{warn}}"><div style="display: flex; align-items: flex-start; gap: 10px; margin: 12px 16px 0; background: #FFF6DA; border: 1px solid #F1DFA6; border-radius: 14px; padding: 10px 12px">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5414" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 2px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <span style="flex: 1; font-size: 13px; line-height: 1.4; color: #5C3F0E">Хувийн мэдээллээ (утас, хаяг, данс) танихгүй хүнд бүү өгөөрэй.</span>
+    <button onClick="{{hideWarn}}" style="border: none; background: transparent; color: #7A5414; font-weight: 800; font-size: 13px; cursor: pointer; padding: 2px 0; min-height: 24px">Нуух</button>
+  </div></sc-if>
+
+  <div class="scr" data-stick style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px">
+    <sc-if value="{{noMsg}}"><span style="align-self: center; margin-top: 30px; font-size: 14px; color: #7A5C66; text-align: center; line-height: 1.5">{{hello}}</span></sc-if>
+    <sc-for list="{{msgs}}" as="x"><sc-if value="{{x.day}}"><span style="align-self: center; font-size: 12px; font-weight: 700; color: #7A5C66; margin-top: 6px">{{x.day}}</span></sc-if><div style="align-self: {{x.al}}; max-width: 260px; background: {{x.bg}}; color: {{x.c}}; border: {{x.bd}}; border-radius: {{x.rad}}; padding: 10px 14px; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere">{{x.m}}</div></sc-for>
+    <sc-if value="{{inv}}"><div style="align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: 8px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 20px; padding: 16px 16px 14px; text-align: center; margin-top: 6px">
+      <span style="width: 44px; height: 44px; border-radius: 50%; background: #EDD8DA; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg></span>
+      <span style="font-weight: 800; font-size: 15px">{{invT}}</span>
+      <span style="font-size: 12px; color: #7A5C66">{{invS}}</span>
+      <button onClick="{{accept}}" style="width: 100%; height: 46px; border-radius: 14px; border: none; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 15px; cursor: pointer; margin-top: 2px; font-family: inherit">Одоо болзох</button>
+    </div></sc-if>
+  </div>
+
+  <span style="align-self: center; font-size: 11px; font-weight: 700; color: #7A5C66; padding-bottom: 6px">Мессежүүд 5 хоногийн дараа автоматаар устана</span>
+
+  <div style="display: flex; align-items: center; gap: 8px; padding: 10px 16px 20px; background: #FBF3F2; border-top: 1px solid #E4CBD0">
+    <button onClick="{{heart}}" aria-label="Эможи" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: none; background: #F4E6E6; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>
+    </button>
+    <button onClick="{{gift}}" aria-label="Бэлэг илгээх" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: none; background: #F4E6E6; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C42F55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg>
+    </button>
+    <label for="cmsg" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Мессеж</label>
+    <input id="cmsg" autocomplete="off" maxlength="300" placeholder="Мессеж бичих…" style="flex: 1; min-width: 0; height: 46px; border-radius: 999px; border: 1px solid #E4CBD0; background: #F4E6E6; padding: 0 16px; font-size: 15px; color: #2B1A22">
+    <button onClick="{{send}}" aria-label="Илгээх" style="width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: none; background: #D63A5E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

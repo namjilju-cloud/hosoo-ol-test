@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Хүлээлгийн өрөө — жижиг профайл</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; left: 160px; top: 380px; width: 60px; height: 20px; border-radius: 50%; border: 3px solid #FFD98A; transform: translateX(-50%); box-sizing: border-box"></div>
+  <div role="dialog" aria-labelledby="lp" class="up" style="position: absolute; left: 12px; right: 12px; bottom: 86px; background: rgba(251,243,242,0.97); border-radius: 24px; box-shadow: 0 6px 20px rgba(43,26,34,0.2); padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; color: #2B1A22">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: {{fg}}">{{l}}</span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0">
+        <span id="lp" style="font-weight: 900; font-size: 17px">{{title}}</span>
+        <span style="display: flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 900"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v8" stroke="#2E7D5B" stroke-width="2" stroke-linecap="round"/><path d="M12 13c-3 0-5-2-5-5 0-2 2-4 5-5 3 1 5 3 5 5 0 3-2 5-5 5z" fill="#D63A5E"/></svg>{{games}} <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7CC8FF"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#2F7FC1" stroke-width="1.2" stroke-linejoin="round"/></svg>{{dates}}</span>
+      </span>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{tags}}" as="t"><span style="height: 26px; padding: 0 10px; border-radius: 999px; background: #EDD8DA; color: #9E2244; font-weight: 800; font-size: 12px; display: flex; align-items: center">{{t}}</span></sc-for></div>
+    <div style="display: flex; align-items: center; gap: 8px; background: #F4E6E6; border-radius: 12px; padding: 8px 10px; font-size: 12px; color: #7A5C66; font-weight: 700"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Танилцуулга, MBTI нь тоглолтод хос болсны дараа нээгдэнэ</div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <a href="Wave.dc.html" style="height: 44px; border-radius: 14px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px">Даллах</a>
+      <button onClick="{{freq}}" style="height: 44px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; font-weight: 800; font-size: 14px; cursor: pointer">{{frT}}</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <a href="Gift.dc.html" style="height: 44px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 800; font-size: 14px; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>Зүрх бэлэглэх</a>
+      <a href="Report.dc.html" style="height: 44px; border-radius: 14px; color: #7A5C66; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">Гомдол мэдэгдэх</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

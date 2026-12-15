@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Финал — нийт оноо</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes fillbar{from{width:0}to{width:100%}}
+.fillbar{animation:fillbar 5s linear forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 20px 18px; box-sizing: border-box">
+    <div style="display: flex; gap: 6px"><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span><span style="flex: 1; height: 6px; border-radius: 999px; background: #D63A5E"></span></div>
+    <span style="font-size: 13px; font-weight: 900; color: #C42F55; text-align: center; letter-spacing: 0.08em">ФИНАЛ · НИЙТ ОНОО</span>
+    <div class="pop" style="display: flex; align-items: center; gap: 12px; background: #2B1A22; color: #FFFFFF; border-radius: 18px; padding: 12px 14px">
+      <span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 16px; background: #FFF0C2; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z" fill="#E0A100"/></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-weight: 900; font-size: 16px">{{headline}}</span>
+        <span style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #FFD98A; font-weight: 800"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFD98A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2-2M18.5 18.5l2-2"/></svg>{{keyText}}</span>
+        <span style="font-size: 12px; color: #CDB9D6">{{subline}}</span>
+      </span>
+      <a href="Nop.dc.html" aria-label="7 хоногийн титэм" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    </div>
+    <div style="display: flex; gap: 10px"><div class="pop" style="animation-delay: 0.1s; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #FFF6DA; border: 2px solid #F2C94C; border-radius: 18px; padding: 10px 8px"><span style="font-size: 11px; font-weight: 900; color: #1D4BB0; letter-spacing: 0.04em">ЭРЭГТЭЙЧҮҮДЭЭС</span><span style="position: relative; width: 48px; height: 48px; border-radius: 50%; background: #D5E3FA; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #1D4BB0; margin-top: 8px"><span style="position: absolute; top: -16px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z" fill="#E0A100"/></svg></span>{{wml}}</span><span style="font-weight: 900; font-size: 15px">{{wm}}</span><span style="font-size: 11px; font-weight: 900; color: #8A6300; background: #FFF0C2; border-radius: 999px; padding: 2px 8px">{{wmNote}}</span></div><div class="pop" style="animation-delay: 0.2s; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; background: #FFF6DA; border: 2px solid #F2C94C; border-radius: 18px; padding: 10px 8px"><span style="font-size: 11px; font-weight: 900; color: #9E2244; letter-spacing: 0.04em">ЭМЭГТЭЙЧҮҮДЭЭС</span><span style="position: relative; width: 48px; height: 48px; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #9E2244; margin-top: 8px"><span style="position: absolute; top: -16px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z" fill="#E0A100"/></svg></span>{{wfl}}</span><span style="font-weight: 900; font-size: 15px">{{wf}}</span><span style="font-size: 11px; font-weight: 900; color: #8A6300; background: #FFF0C2; border-radius: 999px; padding: 2px 8px">{{wfNote}}</span></div></div>
+    <div style="display: flex; gap: 8px"><div style="flex: 1; display: flex; flex-direction: column; border: 1px solid #E4CBD0; border-radius: 16px; overflow: hidden; background: #FFFFFF"><span style="font-size: 12px; font-weight: 900; color: #1D4BB0; padding: 8px 10px; background: #FBF3F2; border-bottom: 1px solid #EAD8DB; letter-spacing: 0.04em">ЭРЭГТЭЙ</span><sc-for list="{{men}}" as="x"><sc-if value="{{x.top}}"><div class="up" style="animation-delay: 0.30s; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-bottom: 1px solid #EAD8DB; background: #FFF6DA"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z" fill="#E0A100"/></svg><span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #D5E3FA; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #1D4BB0">{{x.l}}</span><span style="flex: 1; font-weight: 900; font-size: 13px">{{x.nm}}</span><span style="font-weight: 900; font-size: 13px">{{x.sc}}</span></div></sc-if><sc-if value="{{!x.top}}"><div class="up" style="animation-delay: 0.36s; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-bottom: 1px solid #EAD8DB; background: #FFFFFF"><span style="width: 16px; font-weight: 900; color: #7A5C66; font-size: 12px; text-align: center">{{x.rank}}</span><span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #D5E3FA; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #1D4BB0">{{x.l}}</span><span style="flex: 1; font-weight: 800; font-size: 13px">{{x.nm}}</span><span style="font-weight: 900; font-size: 13px">{{x.sc}}</span></div></sc-if></sc-for></div><div style="flex: 1; display: flex; flex-direction: column; border: 1px solid #E4CBD0; border-radius: 16px; overflow: hidden; background: #FFFFFF"><span style="font-size: 12px; font-weight: 900; color: #9E2244; padding: 8px 10px; background: #FBF3F2; border-bottom: 1px solid #EAD8DB; letter-spacing: 0.04em">ЭМЭГТЭЙ</span><sc-for list="{{women}}" as="x"><sc-if value="{{x.top}}"><div class="up" style="animation-delay: 0.30s; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-bottom: 1px solid #EAD8DB; background: #FFF6DA"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z" fill="#E0A100"/></svg><span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #9E2244">{{x.l}}</span><span style="flex: 1; font-weight: 900; font-size: 13px">{{x.nm}}</span><span style="font-weight: 900; font-size: 13px">{{x.sc}}</span></div></sc-if><sc-if value="{{!x.top}}"><div class="up" style="animation-delay: 0.36s; display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 10px; border-bottom: 1px solid #EAD8DB; background: #FFFFFF"><span style="width: 16px; font-weight: 900; color: #7A5C66; font-size: 12px; text-align: center">{{x.rank}}</span><span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 11px; color: #9E2244">{{x.l}}</span><span style="flex: 1; font-weight: 800; font-size: 13px">{{x.nm}}</span><span style="font-weight: 900; font-size: 13px">{{x.sc}}</span></div></sc-if></sc-for></div></div>
+    <div style="display: flex; flex-direction: column; gap: 6px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; padding: 12px 14px; font-size: 13px; line-height: 1.5">
+      <span><b>Эрэгтэйчүүдээс 1, эмэгтэйчүүдээс 1</b> түрүүлэгч <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18L19 7l-4 4-3-6-3 6-4-4z" fill="#E0A100"/></svg> титэм + <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#B8860B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4.5"/><path d="M11.2 11.2 20 20M16 16l2-2M18.5 18.5l2-2"/></svg> <b>гэрийн түлхүүр</b> авна: болзоо <b>үнэгүй</b>.</span>
+      <span>Одоо <b>{{cnt}} хүн бүгд</b> 1 хүнийг нууцаар сонгоно. Бие биеэ сонговол <b style="color: #C42F55">Match!</b></span>
+    </div>
+    <a href="Nop.dc.html" style="margin-top: auto; position: relative; overflow: hidden; height: 52px; border-radius: 18px; background: #C9AEB5; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px"><span class="fillbar" style="position: absolute; left: 0; top: 0; bottom: 0; background: #D63A5E"></span><span style="position: relative">{{btn}}</span></a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

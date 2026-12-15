@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзоо — зүрх цэнэглэх</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 374px; top: 0; background: rgba(20, 12, 24, 0.25)"></div>
+  <div role="dialog" aria-labelledby="sh" style="position: absolute; left: 0; right: 0; bottom: 0; height: 470px; background: #FBF3F2; border-radius: 24px 24px 0 0; padding: 10px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22; box-shadow: 0 -6px 24px rgba(43,26,34,0.18)">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #DDBFC6"></span>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h1 id="sh" style="margin: 0; flex: 1; font-size: 19px; font-weight: 900">Зүрх нэмэх</h1>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; background: #FFF6DA; border: 1px solid #F1DFA6; border-radius: 14px; padding: 10px 12px; font-size: 14px; color: #5C3F0E; line-height: 1.4">
+      <span style="flex: 1">Танд <b>{{bal}}</b> зүрх байна.</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 2px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; padding: 10px 4px; cursor: pointer"><span style="font-weight: 900; font-size: 16px; color: #2B1A22">1,000</span><span style="font-size: 12px; font-weight: 800; color: #C42F55">1,000₮</span></button>
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 2px; background: #FFFFFF; border: 2px solid #D63A5E; border-radius: 16px; padding: 10px 4px; cursor: pointer"><span style="font-weight: 900; font-size: 16px; color: #2B1A22">5,750</span><span style="font-size: 12px; font-weight: 800; color: #C42F55">5,000₮</span></button>
+      <button style="display: flex; flex-direction: column; align-items: center; gap: 2px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; padding: 10px 4px; cursor: pointer"><span style="font-weight: 900; font-size: 16px; color: #2B1A22">12,000</span><span style="font-size: 12px; font-weight: 800; color: #C42F55">10,000₮</span></button>
+    </div>
+    <span style="font-weight: 800; font-size: 13px; letter-spacing: 0.06em; color: #7A5C66">QPAY · БАНКАА СОНГОНО УУ</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <a href="Pay.dc.html" style="height: 46px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; font-weight: 800; font-size: 14px; cursor: pointer; text-decoration: none; box-sizing: border-box">Хаан банк</a>
+      <button style="height: 46px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; font-weight: 800; font-size: 14px; cursor: pointer">Голомт банк</button>
+      <button style="height: 46px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; font-weight: 800; font-size: 14px; cursor: pointer">Худалдаа хөгжил</button>
+      <button style="height: 46px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; font-weight: 800; font-size: 14px; cursor: pointer">Хас банк</button>
+    </div>
+    <span style="font-size: 13px; color: #2E7D5B; font-weight: 800; text-align: center; line-height: 1.4">Болзоо үргэлжилсээр байна. Төлбөр хийх хооронд цаг 1 минутаар хүлээнэ.</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

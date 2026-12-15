@@ -140,7 +140,7 @@ const GER = ['Хана', 'Хаалга', 'Багана', 'Тооно', 'Унь',
 G.ger = seqGame({ name: 'Гэр барих', sub: 'Зөв дарааллаар бос', dur: 90000, see: 'Барих дарааллыг хэлнэ', doo: 'Хэсгүүдийг дарааллаар тавина', unit: 'Гэр', lens: [7], perm: true, keep: true, opts: GER, icon: i => `<b style="font-size:20px">${i + 1}</b>` });
 const BEAD = ['#C8323C', '#3F6FC9', '#F2C14E', '#2E8B6A', '#FFFFFF', '#E7A6C0'], BEADN = ['Улаан', 'Хөх', 'Шар', 'Ногоон', 'Цагаан', 'Ягаан'];
 G.beads = seqGame({ name: 'Сувс хэлхэх', sub: 'Хээг яг давт', dur: 90000, see: 'Хээг өнгөөр нь хэлнэ', doo: 'Сувсыг дарааллаар хэлхэнэ', unit: 'Зүүлт', lens: [6, 8], keep: true, opts: BEADN, icon: i => dot(BEAD[i]) });
-const SHF = ['Морь', 'Тэмээ', 'Хонь', 'Ямаа'];
+const SHF = ['Морь', 'Тэмээ', 'Шагай', 'Уул'];
 G.qshagai = seqGame({ name: 'Хурдан шагай', sub: 'Турбо · хослолыг хурдан дар', dur: 60000, see: 'Шагайн хослолыг хэлнэ', doo: '4 талаас зөвийг дарна', unit: 'Хослол', lens: [3, 3, 4, 4, 5], cols: 2, opts: SHF, icon: i => `<b style="font-size:22px">${['М', 'Т', 'Х', 'Я'][i]}</b>` });
 G.horse = syncGame({ name: 'Хос морь', sub: 'Хоёулаа нэг хэмнэлээр', dur: 70000, see: 'Хамт дарна: «Одоо!»', doo: 'Хамт дарна', unit: 'Давхисан', goal: 25, win: 500, hint: 'Хоёулаа хагас секундын дотор дарвал морь давхина', btn: r => r === 's' ? 'Сараагийн морь — дар' : 'Миний морь — дар' });
 G.eagle = syncGame({ name: 'Бөхийн дэвээ', sub: 'Турбо · яг зэрэг дэв', dur: 60000, see: 'Хамт дарна', doo: 'Хамт дарна', unit: 'Дэвсэн', goal: 18, win: 300, hint: '0.3 секундын дотор зэрэг дарвал дэвнэ', btn: () => 'Дэвэх' });
@@ -273,4 +273,38 @@ G.dress = {
 const MAIN = ['code', 'dark', 'buuz', 'ger', 'draw', 'diff', 'herd', 'horse', 'flick', 'trip', 'caravan', 'airag', 'raft', 'kite', 'stars', 'mirror', 'beads', 'fiddle', 'dress'];
 const TURBO = ['qshagai', 'aaruul', 'gate', 'fire', 'tea', 'sheep', 'camel', 'arrow', 'cart', 'eagle'];
 const ORDER = [...MAIN, ...TURBO];
+// ---- дизайнтай таарсан тоглоомууд (MG*/TB*) ----
+const BUUZ = ['Үхэр', 'Хонь', 'Тахиа', 'Байцаа', 'Төмс', 'Сонгино', 'Сармис', 'Ногоогүй'];
+G.buuz = {
+  name: 'Бууз чимхэх', sub: 'Захиалгыг хурдан чимх', dur: 90000, see: 'Захиалгыг харж хэлнэ', doo: 'Орцыг аяганд хийж чимхэнэ',
+  init() { return { i: 0, ok: 0, err: 0, bowl: [], msg: '', ord: Array.from({ length: 8 }, (_, k) => shuffle([...Array(8).keys()]).slice(0, k < 3 ? 2 : 3).sort((a, b) => a - b)) }; },
+  total: () => 8, got: s => s.ok, done: s => s.i >= 8,
+  act(s, a, v) { if (s.i >= 8) return; if (a === 'a' && v >= 0 && v < 8 && s.bowl.length < 3 && !s.bowl.includes(v)) { s.bowl.push(v); s.msg = ''; }
+    if (a === 'c') s.bowl = [];
+    if (a === 'p' && s.bowl.length) { const ok = s.bowl.slice().sort((x, y) => x - y).join() === s.ord[s.i].join(); if (ok) { s.ok++; s.i++; s.msg = 'Бууз бэлэн!'; } else { s.err++; s.msg = 'Захиалга таарсангүй'; } s.bowl = []; } },
+  viewSee(s) { return LBL('Захиалга: ' + (s.ord[Math.min(s.i, 7)] || []).map(i => BUUZ[i]).join(', ')); }, viewDo(s) { return LBL('Аяга: ' + s.bowl.map(i => BUUZ[i]).join(', ')); }
+};
+const GERK = [['Хаалга', ['Улаан', 'Цэнхэр', 'Ногоон']], ['Тал', ['Зүүн', 'Баруун']], ['Туурга', ['Цагаан', 'Хээтэй']], ['Тооно', ['Модон', 'Алтан']], ['Бүс', ['Улаан', 'Цэнхэр']]];
+G.ger = {
+  name: 'Гэр барих', sub: 'Захиалгын дагуу гэр бос', dur: 90000, see: 'Ямар гэр барихыг хэлнэ', doo: 'Гэрийн хэсгүүдийг сонгоно',
+  init() { return { i: 0, ok: 0, err: 0, cur: [0, 0, 0, 0, 0], res: '', t: Array.from({ length: 4 }, () => GERK.map(k => rnd(0, k[1].length - 1))) }; },
+  total: () => 4, got: s => s.ok, done: s => s.i >= 4,
+  act(s, a, v) { if (s.i >= 4) return; if (a === 'set') { const k = Math.floor(v / 10), x = v % 10; if (GERK[k] && x < GERK[k][1].length) { s.cur[k] = x; s.res = ''; } }
+    if (a === 'chk') { if (s.cur.join() === s.t[s.i].join()) { s.ok++; s.i++; s.res = 'ok'; s.cur = [0, 0, 0, 0, 0]; } else { s.err++; s.res = 'bad'; } } },
+  viewSee(s) { return LBL((s.t[Math.min(s.i, 3)] || []).map((x, k) => GERK[k][0] + ': ' + GERK[k][1][x]).join(' · ')); }, viewDo(s) { return LBL('Гэр ' + (s.i + 1) + '/4'); }
+};
+const DARKP = [[40, 330], [60, 300], [80, 270], [110, 250], [140, 240], [170, 228], [195, 205], [205, 180], [210, 150], [225, 125], [250, 105], [275, 85], [295, 62]];
+const DARKW = [[312, 7000, 1], [252, 9000, -1], [202, 11000, 1], [142, 6000, -1], [92, 8500, 1]];
+const darkWolfX = (j, t) => { const [, T, d] = DARKW[j], f = (t % T) / T; return (d > 0 ? -60 + 440 * f : 380 - 440 * f) + 17; };
+G.dark = {
+  name: 'Харанхуй тал', sub: 'Чоноос зайлж гэртээ хүр', dur: 80000, see: 'Чоныг харж «Яв!/Зогс!» гэнэ', doo: 'Яв/Зогс дарна, чоныг харахгүй',
+  init(now) { return { t0: now, pos: 0, go: false, nx: now, caught: 0, hit: 0 }; },
+  total: () => DARKP.length - 1, got: s => s.pos, done: s => s.pos >= DARKP.length - 1,
+  act(s, a, v, now) { if (a === 'g' && !s.go) { s.go = true; s.nx = now + 700; } if (a === 's') s.go = false; },
+  tick(s, now) { let ch = false; if (s.go && now >= s.nx && s.pos < DARKP.length - 1) { s.pos++; s.nx = now + 700; ch = true; }
+    const p = DARKP[s.pos], t = now - s.t0;
+    if (s.pos > 0 && s.pos < DARKP.length - 1 && now - s.hit > 1500 && DARKW.some(([y], j) => Math.abs(y - p[1]) < 24 && Math.abs(darkWolfX(j, t) - p[0]) < 26)) { s.caught++; s.pos = Math.max(0, s.pos - 3); s.go = false; s.hit = now; ch = true; }
+    return ch; },
+  viewSee(s) { return LBL('Алхсан ' + s.pos + '/12 · баригдсан ' + s.caught); }, viewDo(s) { return LBL('Алхсан ' + s.pos + '/12'); }
+};
 const score = (g, s, left) => { const pct = Math.min(1, G[g].got(s) / G[g].total(s)); return Math.round(pct * 1000) + (G[g].done(s) ? Math.floor(left / 100) : 0); };

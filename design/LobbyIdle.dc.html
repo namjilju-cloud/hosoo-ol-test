@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Та энд байна уу?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes rr{to{stroke-dashoffset:352}}.rr{animation:rr 15s linear both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55)"></div>
+  <div class="up" role="dialog" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 20px 20px 24px; display: flex; flex-direction: column; gap: 14px; text-align: center"><span style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #E4CBD0"></span><div style="position: relative; width: 130px; height: 130px; align-self: center"><svg width="130" height="130" viewBox="0 0 130 130" aria-hidden="true" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="65" cy="65" r="56" fill="none" stroke="#EDD8DA" stroke-width="8"/><circle class="rr" cx="65" cy="65" r="56" fill="none" stroke="#D63A5E" stroke-width="8" stroke-linecap="round" stroke-dasharray="352"/></svg><span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><span style="font-weight: 900; font-size: 34px">0:{{secs}}</span></span></div><h2 style="margin: 0; font-size: 24px; font-weight: 900">Та энд байна уу?</h2><span style="font-size: 15px; color: #7A5C66; line-height: 1.5">2 минут хөдөлсөнгүй. 15 секундэд хариу өгөхгүй бол өрөөнөөс гаргаж, өөр хүн оруулна.</span><a href="Here.dc.html" style="height: 56px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 900; font-size: 17px; border: 0; cursor: pointer">Энд байна!</a><span style="font-size: 12px; color: #7A5C66">Тоглолт эхлээгүй тул шийтгэлгүй.</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

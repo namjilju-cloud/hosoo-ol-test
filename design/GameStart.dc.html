@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Тоглолт эхэлж байна</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes num{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.6);opacity:0}}
+.num{animation:num 1s ease-out both}
+@keyframes num2{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}80%{opacity:1}100%{transform:scale(.6);opacity:0}}
+.num2{animation:num2 1s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; background: #2E1F3D; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 64px 18px 40px; box-sizing: border-box; text-align: center">
+    <span style="font-size: 13px; font-weight: 900; letter-spacing: 0.1em; color: #FFD98A">{{cnt}} БҮРДЛЭЭ</span>
+    <h1 style="margin: 0; font-size: 30px; font-weight: 900">Тоглолт эхэлж байна</h1>
+    <div style="display: flex; justify-content: center; gap: 4px"><sc-for list="{{men}}" as="p"><span class="pop" style="animation-delay: 0.0s; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px"><span style="width: 54px; height: 54px; border-radius: 50%; background: #D5E3FA; border: 3px solid #4C9BFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #1D4BB0">{{p.l}}</span><span style="font-size: 11px; font-weight: 800; color: #E8D6EE">{{p.nm}}</span></span></sc-for></div>
+    <div style="height: 150px; display: flex; align-items: center; justify-content: center">
+      <span class="{{numCls}}" style="font-size: 120px; font-weight: 900; color: #FF5C8A; line-height: 1">{{n}}</span>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 4px"><sc-for list="{{women}}" as="p"><span class="pop" style="animation-delay: 0.5s; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 62px"><span style="width: 54px; height: 54px; border-radius: 50%; background: #FAD4DC; border: 3px solid #FF5C8A; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #9E2244">{{p.l}}</span><span style="font-size: 11px; font-weight: 800; color: #E8D6EE">{{p.nm}}</span></span></sc-for></div>
+    <p style="margin: 0; font-size: 14px; color: #CDB9D6; line-height: 1.5">{{rounds}} раунд · {{mins}} минут орчим<br>Финалд хосоо сонгоно</p>
+    
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { k: 0 }; }
+componentDidMount() { this.t = setInterval(() => this.setState((s) => ({ k: (s.k + 1) % 5 })), 1000); }
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+  const seq = ['3', '2', '1', 'Эхэллээ!', ''];
+  const k = this.state.k;
+  return { n: seq[k], numCls: k % 2 ? 'num' : 'num2' };
+}
+}
+</script>
+</body>
+</html>

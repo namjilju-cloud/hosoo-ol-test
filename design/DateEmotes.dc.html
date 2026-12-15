@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзоо — хөдөлгөөн</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 444px; top: 0; background: rgba(20, 12, 24, 0.25)"></div>
+  <div role="dialog" aria-labelledby="sh" style="position: absolute; left: 0; right: 0; bottom: 0; height: 400px; background: #FBF3F2; border-radius: 24px 24px 0 0; padding: 10px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22; box-shadow: 0 -6px 24px rgba(43,26,34,0.18)">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #DDBFC6"></span>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h1 id="sh" style="margin: 0; flex: 1; font-size: 19px; font-weight: 900">Хөдөлгөөн</h1>
+      <a href="TopUp.dc.html" style="height: 36px; padding: 0 6px 0 12px; border-radius: 999px; background: #F4E6E6; border: 1px solid #E4CBD0; display: flex; align-items: center; gap: 6px; text-decoration: none; color: #2B1A22; font-weight: 900; font-size: 14px; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>{{bal}}<span style="width: 26px; height: 26px; border-radius: 50%; background: #D63A5E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; line-height: 1">+</span></a>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <button onClick="{{e0}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 1"><path d="M7 11V5a1.5 1.5 0 0 1 3 0v5M10 10V3.5a1.5 1.5 0 0 1 3 0V10M13 10V5a1.5 1.5 0 0 1 3 0v6M16 11V8a1.5 1.5 0 0 1 3 0v5a8 8 0 0 1-8 8 7 7 0 0 1-6-4l-2-4a1.5 1.5 0 0 1 2.5-1.5L7 14"/></svg><span style="opacity: 1">Даллах</span></button>
+      <button onClick="{{e1}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 1"><circle cx="12" cy="12" r="9"/><path d="M7.5 13h9a4.5 4.5 0 0 1-9 0zM8.5 9l1.5 1M15.5 9 14 10"/></svg><span style="opacity: 1">Инээх</span></button>
+      <button onClick="{{e2}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 1"><circle cx="12" cy="12" r="9"/><path d="M9 15c1.5 1 4.5 1 6 0M9 10h.01M15 10h.01M6.5 13h2M15.5 13h2"/></svg><span style="opacity: 1">Ичих</span></button>
+      <button onClick="{{e3}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 1"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M8 10h2.5M15 9.5h.01"/></svg><span style="opacity: 1">Нүд ирмэх</span></button>
+      <button onClick="{{e4}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><span style="position: absolute; top: 6px; right: 6px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 900; color: #9E2244; background: #EDD8DA; border-radius: 999px; padding: 2px 6px"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9E2244" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>200</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M11 14.5c1-.6 2 .6 1 1.2 1 .6 0 1.8-1 1.2"/></svg><span style="opacity: 0.75">Үнсэлт</span></button>
+      <button onClick="{{e5}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><span style="position: absolute; top: 6px; right: 6px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 900; color: #9E2244; background: #EDD8DA; border-radius: 999px; padding: 2px 6px"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9E2244" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>300</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="6" r="2.5"/><path d="M4 20v-5a4 4 0 0 1 8 0M12 15a4 4 0 0 1 8 0v5M7 14l5 3 5-3"/></svg><span style="opacity: 0.75">Тэврэх</span></button>
+      <button onClick="{{e6}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><span style="position: absolute; top: 6px; right: 6px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 900; color: #9E2244; background: #EDD8DA; border-radius: 999px; padding: 2px 6px"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9E2244" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>500</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75"><circle cx="13" cy="4" r="2"/><path d="M13 6l-2 6 3 3v6M11 12l-4 2M14 8l4-2M11 15l-3 6"/></svg><span style="opacity: 0.75">Бүжиглэх</span></button>
+      <button onClick="{{e7}}" style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 84px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; color: #2B1A22; font-weight: 800; font-size: 12px"><span style="position: absolute; top: 6px; right: 6px; display: flex; align-items: center; gap: 2px; font-size: 11px; font-weight: 900; color: #9E2244; background: #EDD8DA; border-radius: 999px; padding: 2px 6px"><svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#9E2244" stroke-width="3" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>300</span><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.75"><path d="M12 14v8M12 14c-3 0-5-2-5-5 0-2 2-4 5-5 3 1 5 3 5 5 0 3-2 5-5 5zM12 19c-2 0-3-1-3-2"/></svg><span style="opacity: 0.75">Цэцэг өргөх</span></button>
+    </div>
+    <span style="font-size: 12px; color: #7A5C66; text-align: center">Түгжээтэй хөдөлгөөн дээр дарвал зүрхээрээ шууд нээнэ</span>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Найзууд</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<style>.rw + .rw{border-top:1px solid #EAD8DB} .scr{overflow-y:auto;scrollbar-width:none} .scr::-webkit-scrollbar{display:none}</style><div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4E6E6; color: #2B1A22; display: flex; flex-direction: column; padding: 20px; gap: 14px; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="Back.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; cursor: pointer; text-decoration: none; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 900">Найзууд</h1>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 10px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 20px; padding: 14px">
+    <span style="font-weight: 800; font-size: 15px">Найз нэмэх</span>
+    <div style="display: flex; gap: 8px">
+      <label for="fid" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Найзын ID</label>
+      <input id="fid" placeholder="#K7M2Q" autocomplete="off" style="flex: 1; min-width: 0; height: 46px; border-radius: 12px; border: 1px solid #E4CBD0; padding: 0 14px; font-size: 16px; color: #2B1A22; background: #FFFFFF; text-transform: uppercase">
+      <button onClick="{{find}}" style="height: 46px; padding: 0 18px; border-radius: 12px; border: none; background: #2B1A22; color: #FFFFFF; font-weight: 800; font-size: 15px; cursor: pointer">Нэмэх</button>
+    </div>
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <span style="font-size: 13px; color: #7A5C66">Миний ID: <b style="color: #2B1A22">#{{sid}}</b></span>
+      <button onClick="{{copy}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #E4CBD0; background: #FBF3F2; color: #2B1A22; font-weight: 800; font-size: 13px; cursor: pointer">Хуулах</button>
+    </div>
+  </div>
+  <div role="tablist" style="display: flex; gap: 6px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 14px; padding: 4px">
+    <button role="tab" onClick="{{tabAll}}" aria-selected="true" style="flex: 1; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; min-height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: #D63A5E; color: #FFFFFF;">Бүх найзууд · {{fn}}</button>
+    <button role="tab" onClick="{{tabReq}}" aria-selected="false" style="flex: 1; border: none; border-radius: 10px; font-weight: 800; font-size: 14px; min-height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; background: #EDD8DA; color: #2B1A22;">Хүсэлт <sc-if value="{{rq}}"><span style="min-width: 22px; height: 22px; border-radius: 999px; background: #D63A5E; color: #FFFFFF; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 6px; box-sizing: border-box">{{rq}}</span></sc-if></button>
+  </div>
+  <div class="scr" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-weight: 800; font-size: 13px; color: #7A5C66; letter-spacing: 0.06em">НАЙЗУУД · {{onN}} ОНЛАЙН</span>
+    <sc-if value="{{onN}}"><div style="display: flex; flex-direction: column; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 2px 12px"><sc-for list="{{on}}" as="x"><div class="rw" style="display: flex; align-items: center; gap: 12px; padding: 10px 0"><span onClick="{{x.prof}}" style="position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: {{x.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: {{x.fg}}; cursor: pointer; box-sizing: border-box">{{x.l}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">{{x.nm}}</span><span style="font-size: 12px; color: {{x.sc}}; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.st}}</span></span><button onClick="{{x.go}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: {{x.bbg}}; color: {{x.bc}}; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap">{{x.btn}}</button></div></sc-for></div></sc-if>
+    <sc-if value="{{noOn}}"><span style="padding: 14px 2px; font-size: 13px; color: #7A5C66; line-height: 1.5">Одоо онлайн найз алга.</span></sc-if>
+    <sc-if value="{{offN}}"><span style="font-weight: 800; font-size: 13px; color: #7A5C66; letter-spacing: 0.06em">ОФФЛАЙН · {{offN}}</span><div style="display: flex; flex-direction: column; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 18px; padding: 2px 12px"><sc-for list="{{off}}" as="x"><div class="rw" style="display: flex; align-items: center; gap: 12px; padding: 10px 0"><span onClick="{{x.prof}}" style="position: relative; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: {{x.bg}}; display: flex; align-items: center; justify-content: center; font-weight: 800; color: {{x.fg}}; cursor: pointer; box-sizing: border-box">{{x.l}}</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 800; font-size: 15px">{{x.nm}}</span><span style="font-size: 12px; color: {{x.sc}}; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{x.st}}</span></span><button onClick="{{x.go}}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: none; background: {{x.bbg}}; color: {{x.bc}}; font-weight: 800; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap">{{x.btn}}</button></div></sc-for></div></sc-if>
+    <sc-if value="{{none}}"><span style="padding: 14px 2px; font-size: 13px; color: #7A5C66; line-height: 1.5">Найз алга байна. Тоглолтын төгсгөлд «+ Найз» дарах, эсвэл найзынхаа ID-г дээр бичээд нэмээрэй.</span></sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

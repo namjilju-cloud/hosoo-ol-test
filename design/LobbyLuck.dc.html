@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Азаа үзэх — шагай</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes shake{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(-25deg) translateY(-14px)}50%{transform:rotate(20deg) translateY(-4px)}75%{transform:rotate(-12deg) translateY(-10px)}100%{transform:rotate(0) translateY(0)}}
+.shake{animation:shake .35s ease-in-out infinite}
+.opt{transition:transform .12s ease}.opt:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.25)"></div>
+  <div role="dialog" aria-labelledby="lk" class="up" style="position: absolute; left: 0; right: 0; bottom: 0; height: 600px; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 10px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #DDBFC6"></span>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="flex: 1; display: flex; flex-direction: column"><h1 id="lk" style="margin: 0; font-size: 20px; font-weight: 900">Азаа үзэх · Шагай</h1><span style="font-size: 12px; font-weight: 700; color: #7A5C66">Юу буухыг таа. Таавал +1 аз</span></span>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 14px; background: #2B1A22; color: #FFFFFF; border-radius: 18px; padding: 12px 16px; min-height: 76px; box-sizing: border-box">
+      <span class="{{shagaiCls}}" style="width: 56px; height: 56px; border-radius: 16px; background: {{faceBg}}; display: flex; align-items: center; justify-content: center; "><sc-if value="{{f0}}"><svg width="48" height="48" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><path d="M17.5 9v16" stroke="#A88452" stroke-width="2" stroke-linecap="round"/><circle cx="17.5" cy="17" r="2.2" fill="#A88452"/></svg></sc-if><sc-if value="{{f1}}"><svg width="48" height="48" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><path d="M10 21q3.75-8 7.5 0q3.75-8 7.5 0" fill="none" stroke="#A88452" stroke-width="2" stroke-linecap="round"/></svg></sc-if><sc-if value="{{f2}}"><svg width="48" height="48" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><ellipse cx="17.5" cy="15" rx="6" ry="3.5" fill="#FFFFFF" opacity="0.8"/><path d="M11 20q6.5 5 13 0" fill="none" stroke="#A88452" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if><sc-if value="{{f3}}"><svg width="48" height="48" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><ellipse cx="17.5" cy="17.5" rx="5.5" ry="4.5" fill="#C9AE80"/><ellipse cx="17.5" cy="18.5" rx="3" ry="2.2" fill="#A88452"/></svg></sc-if></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-weight: 900; font-size: 17px">{{headline}}</span>
+        <span style="font-size: 13px; color: #E8D6EE">{{subline}}</span>
+      </span>
+      <span style="font-weight: 900; font-size: 26px; color: #FFD98A">{{secs}}</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <sc-for list="{{opts}}" as="o" hint-placeholder-count="4">
+        <button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; height: 88px; border-radius: 16px; border: {{o.border}}; background: {{o.bg}}; cursor: pointer; justify-content: center; box-sizing: border-box">
+          <span style="width: 42px; height: 42px; border-radius: 12px; background: {{o.color}}; display: flex; align-items: center; justify-content: center"><sc-if value="{{o.s0}}"><svg width="36" height="36" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><path d="M17.5 9v16" stroke="#A88452" stroke-width="2" stroke-linecap="round"/><circle cx="17.5" cy="17" r="2.2" fill="#A88452"/></svg></sc-if><sc-if value="{{o.s1}}"><svg width="36" height="36" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><path d="M10 21q3.75-8 7.5 0q3.75-8 7.5 0" fill="none" stroke="#A88452" stroke-width="2" stroke-linecap="round"/></svg></sc-if><sc-if value="{{o.s2}}"><svg width="36" height="36" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><ellipse cx="17.5" cy="15" rx="6" ry="3.5" fill="#FFFFFF" opacity="0.8"/><path d="M11 20q6.5 5 13 0" fill="none" stroke="#A88452" stroke-width="1.8" stroke-linecap="round"/></svg></sc-if><sc-if value="{{o.s3}}"><svg width="36" height="36" viewBox="0 0 35 35" aria-hidden="true"><path d="M7 11c0-5 4-6 7-4 2-2 5-2 6-1 4-1 8 1 8 6 2 3 2 9 0 12 0 5-4 7-8 6-2 1-5 1-7-1-3 2-7 1-7-4-2-4-2-10 1-14z" fill="#F3E6CC" stroke="#A88452" stroke-width="1.6"/><ellipse cx="17.5" cy="17.5" rx="5.5" ry="4.5" fill="#C9AE80"/><ellipse cx="17.5" cy="18.5" rx="3" ry="2.2" fill="#A88452"/></svg></sc-if></span>
+          <span style="font-weight: 900; font-size: 14px; color: #2B1A22">{{o.name}}</span>
+        </button>
+      </sc-for>
+    </div>
+
+    <span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #7A5C66">ТОГЛОЖ БУЙ ХҮМҮҮС · {{count}}</span>
+    <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; padding: 0 12px">
+      <sc-for list="{{players}}" as="p" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 42px; border-bottom: {{p.line}}">
+          <span style="width: 22px; font-weight: 900; font-size: 13px; color: #7A5C66">{{p.rank}}</span>
+          <span style="flex: 1; font-weight: 800; font-size: 14px">{{p.name}}</span>
+          <span style="font-size: 12px; font-weight: 800; color: {{p.guessColor}}; background: {{p.guessBg}}; border-radius: 999px; padding: 3px 9px">{{p.guess}}</span>
+          <span style="width: 44px; text-align: right; font-weight: 900; font-size: 14px">{{p.score}} аз</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+  super(p);
+  this.faces = [
+    { name: 'Морь', short: 'М', color: '#F7C9A9' },
+    { name: 'Тэмээ', short: 'Т', color: '#F1E3C8' },
+    { name: 'Хонь', short: 'Х', color: '#DCE6F2' },
+    { name: 'Ямаа', short: 'Я', color: '#E3F3EA' },
+  ];
+  this.state = { secs: 10, phase: 'guess', mine: null, face: 0, result: null,
+    others: this.randOthers(),
+    scores: { 'Та': 1, 'Номин': 4, 'Сараа': 2, 'Тэмүүжин': 1, 'Ганбат': 0 } };
+}
+randOthers() { const r = () => Math.floor(Math.random() * 4); return { 'Номин': r(), 'Сараа': r(), 'Тэмүүжин': r(), 'Ганбат': r() }; }
+componentDidMount() { this.t = setInterval(() => this.tick(), 1000); }
+componentWillUnmount() { clearInterval(this.t); clearInterval(this.roll); }
+tick() {
+  const st = this.state;
+  if (st.phase === 'guess') {
+    if (st.secs > 1) { this.setState({ secs: st.secs - 1 }); return; }
+    this.setState({ secs: 0, phase: 'roll' });
+    this.roll = setInterval(() => this.setState({ face: Math.floor(Math.random() * 4) }), 90);
+    setTimeout(() => {
+      clearInterval(this.roll);
+      const res = Math.floor(Math.random() * 4);
+      const sc = Object.assign({}, this.state.scores);
+      if (this.state.mine === res) sc['Та'] += 1;
+      Object.keys(this.state.others).forEach((n) => { if (this.state.others[n] === res) sc[n] += 1; });
+      this.setState({ phase: 'result', result: res, face: res, scores: sc, secs: 3 });
+    }, 1300);
+  } else if (st.phase === 'result') {
+    if (st.secs > 1) { this.setState({ secs: st.secs - 1 }); return; }
+    this.setState({ phase: 'guess', secs: 10, mine: null, result: null, others: this.randOthers() });
+  }
+}
+renderVals() {
+  const st = this.state, F = this.faces;
+  const showOthers = st.mine !== null || st.phase !== 'guess';
+  const names = ['Та', 'Номин', 'Сараа', 'Тэмүүжин', 'Ганбат'];
+  const sorted = names.slice().sort((a, b) => st.scores[b] - st.scores[a]);
+  const guessOf = (n) => n === 'Та' ? st.mine : st.others[n];
+  const players = sorted.map((n, i) => {
+    const g = guessOf(n);
+    const hit = st.phase === 'result' && g === st.result;
+    const miss = st.phase === 'result' && g !== null && g !== st.result;
+    const label = g === null ? 'Бодож байна' : (showOthers || n === 'Та' ? F[g].name : 'Сонгосон');
+    return { rank: i === 0 ? '1' : String(i + 1), name: (i === 0 ? 'Хамгийн азтай · ' : '') + n, score: st.scores[n],
+      guess: hit ? label + ' +1' : label,
+      guessColor: hit ? '#FFFFFF' : (miss ? '#7A5C66' : '#2B1A22'),
+      guessBg: hit ? '#2E9E6B' : (g === null ? '#F4E6E6' : '#EDD8DA'),
+      line: i < names.length - 1 ? '1px solid #EAD8DB' : 'none' };
+  });
+  const opts = F.map((f, i) => {
+    const on = st.mine === i;
+    return { name: f.name, short: f.short, color: f.color, on: on ? 'true' : 'false', s0: i === 0, s1: i === 1, s2: i === 2, s3: i === 3,
+      pick: () => { if (this.state.phase === 'guess') this.setState({ mine: i }); },
+      bg: on ? '#FFE3EA' : '#FFFFFF', border: on ? '2px solid #D63A5E' : '1px solid #E4CBD0' };
+  });
+  let headline, subline;
+  if (st.phase === 'guess') { headline = st.mine === null ? 'Юу буух вэ?' : 'Таны таамаг: ' + F[st.mine].name; subline = 'Шагай хаяхад'; }
+  else if (st.phase === 'roll') { headline = 'Шагай хаяж байна…'; subline = 'Аз хэнд тусах бол'; }
+  else { headline = F[st.result].name + ' буулаа!'; subline = st.mine === st.result ? 'Та таалаа! +1 аз' : 'Дараагийн удаа'; }
+  const f = F[st.face];
+  return { opts: opts, players: players, count: names.length, secs: st.phase === 'roll' ? '' : st.secs,
+    headline: headline, subline: subline, faceShort: f.short, faceBg: f.color, f0: st.face === 0, f1: st.face === 1, f2: st.face === 2, f3: st.face === 3,
+    shagaiCls: st.phase === 'roll' ? 'shake' : 'pop' };
+}
+}
+</script>
+</body>
+</html>

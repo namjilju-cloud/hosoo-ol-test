@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзоо — тоглоом</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 404px; top: 0; background: rgba(20, 12, 24, 0.25)"></div>
+  <div role="dialog" aria-labelledby="sh" style="position: absolute; left: 0; right: 0; bottom: 0; height: 440px; background: #FBF3F2; border-radius: 24px 24px 0 0; padding: 10px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22; box-shadow: 0 -6px 24px rgba(43,26,34,0.18)">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #DDBFC6"></span>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h1 id="sh" style="margin: 0; flex: 1; font-size: 19px; font-weight: 900">Хамтдаа тоглох</h1>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 18px; padding: 14px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="flex: 1; font-weight: 900; font-size: 17px">2 үнэн, 1 худал</span>
+        <span style="font-size: 12px; font-weight: 800; color: #2E7D5B; background: #E3F3EA; border-radius: 999px; padding: 3px 9px">Үнэгүй</span>
+      </div>
+      <span style="font-size: 14px; color: #7A5C66; line-height: 1.4">Өөрийнхөө тухай 3 зүйл бич, нэг нь худал. {{nm}} аль нь худал болохыг таана.</span>
+      <a href="Truth.dc.html" style="text-decoration: none; display: flex; align-items: center; justify-content: center; height: 42px; border-radius: 14px; border: none; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 15px; cursor: pointer">{{nm}}-д санал болгох</a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 18px; padding: 14px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <span style="flex: 1; font-weight: 900; font-size: 17px">Хэн нь илүү…?</span>
+        <span style="font-size: 12px; font-weight: 800; color: #2E7D5B; background: #E3F3EA; border-radius: 999px; padding: 3px 9px">Үнэгүй</span>
+      </div>
+      <span style="font-size: 14px; color: #7A5C66; line-height: 1.4">«Хэн нь илүү атаархдаг вэ?» гэх мэт асуулт гарна. Хоёулаа нэг нэрийг сонговол оноо авна.</span>
+      <a href="Who.dc.html" style="text-decoration: none; display: flex; align-items: center; justify-content: center; height: 42px; border-radius: 14px; border: none; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 15px; cursor: pointer">{{nm}}-д санал болгох</a>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

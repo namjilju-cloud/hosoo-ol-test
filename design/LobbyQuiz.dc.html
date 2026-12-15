@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Ухаанаа үзэх</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+.opt{transition:transform .12s ease}.opt:active{transform:scale(.97)}
+@keyframes bar{from{width:100%}to{width:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.25)"></div>
+  <div role="dialog" aria-labelledby="qz" class="up" style="position: absolute; left: 0; right: 0; bottom: 0; height: 620px; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 10px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #DDBFC6"></span>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span style="flex: 1; display: flex; flex-direction: column"><h1 id="qz" style="margin: 0; font-size: 20px; font-weight: 900">Ухаанаа үзэх</h1><span style="font-size: 12px; font-weight: 700; color: #7A5C66">30 секунд тутам шинэ асуулт · зөв бол +1</span></span>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px; background: #2B1A22; color: #FFFFFF; border-radius: 18px; padding: 14px 16px">
+      <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 12px; font-weight: 800; color: #FFD98A">АСУУЛТ {{qn}}</span><span style="font-weight: 900; font-size: 18px; color: #FFD98A">{{secs}}</span></div>
+      <span style="font-weight: 900; font-size: 18px; line-height: 1.35">{{question}}</span>
+      <div style="height: 6px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden"><div style="height: 100%; width: {{pct}}%; background: #FFD98A; border-radius: 999px; transition: width 1s linear"></div></div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+        <button class="opt" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="display: flex; align-items: center; gap: 12px; min-height: 50px; border-radius: 14px; border: {{o.border}}; background: {{o.bg}}; padding: 0 14px; cursor: pointer; text-align: left; box-sizing: border-box">
+          <span style="width: 26px; height: 26px; border-radius: 50%; background: {{o.letterBg}}; color: {{o.letterColor}}; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px">{{o.letter}}</span>
+          <span style="flex: 1; font-weight: 800; font-size: 15px; color: #2B1A22">{{o.text}}</span>
+          <span style="font-weight: 900; font-size: 13px; color: {{o.tagColor}}">{{o.tag}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <span style="font-size: 13px; font-weight: 800; color: #7A5C66; text-align: center">{{status}}</span>
+    <div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 16px; padding: 0 12px">
+      <sc-for list="{{players}}" as="p" hint-placeholder-count="4">
+        <div style="display: flex; align-items: center; gap: 10px; min-height: 38px; border-bottom: {{p.line}}">
+          <span style="width: 18px; font-weight: 900; font-size: 13px; color: #7A5C66">{{p.rank}}</span>
+          <span style="flex: 1; font-weight: 800; font-size: 14px">{{p.name}}</span>
+          <span style="font-weight: 900; font-size: 14px">{{p.score}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) {
+  super(p);
+  this.qs = [
+    { q: 'Монголын хамгийн өндөр оргил аль нь вэ?', a: ['Хүйтэн оргил', 'Отгонтэнгэр', 'Сутай хайрхан'], c: 0 },
+    { q: 'Солонго хэдэн өнгөтэй вэ?', a: ['6', '7', '8'], c: 1 },
+    { q: 'Хөвсгөл нуур аль аймагт байдаг вэ?', a: ['Завхан', 'Архангай', 'Хөвсгөл'], c: 2 },
+    { q: 'Нэг жилд хэдэн долоо хоног байдаг вэ?', a: ['48', '50', '52'], c: 2 },
+    { q: 'Аль гариг нарнаас хамгийн ойр вэ?', a: ['Буд', 'Сугар', 'Ангараг'], c: 0 },
+  ];
+  this.state = { i: 0, secs: 30, mine: null, reveal: false, scores: { 'Та': 1, 'Сараа': 3, 'Тэмүүжин': 2, 'Оюука': 1 } };
+}
+componentDidMount() { this.t = setInterval(() => this.tick(), 1000); }
+componentWillUnmount() { clearInterval(this.t); }
+tick() {
+  const st = this.state;
+  if (!st.reveal) {
+    if (st.secs > 1) { this.setState({ secs: st.secs - 1 }); return; }
+    const q = this.qs[st.i];
+    const sc = Object.assign({}, st.scores);
+    if (st.mine === q.c) sc['Та'] += 1;
+    if (Math.random() < 0.6) sc['Сараа'] += 1;
+    if (Math.random() < 0.4) sc['Тэмүүжин'] += 1;
+    this.setState({ reveal: true, secs: 4, scores: sc });
+  } else {
+    if (st.secs > 1) { this.setState({ secs: st.secs - 1 }); return; }
+    this.setState({ reveal: false, secs: 30, mine: null, i: (st.i + 1) % this.qs.length });
+  }
+}
+renderVals() {
+  const st = this.state, q = this.qs[st.i], L = ['А', 'Б', 'В'];
+  const opts = q.a.map((t, k) => {
+    const on = st.mine === k, right = st.reveal && k === q.c, wrong = st.reveal && on && k !== q.c;
+    return { text: t, letter: L[k], on: on ? 'true' : 'false',
+      pick: () => { if (!this.state.reveal && this.state.mine === null) this.setState({ mine: k }); },
+      bg: right ? '#E3F3EA' : (wrong ? '#FBE3E6' : (on ? '#FFE3EA' : '#FFFFFF')),
+      border: right ? '2px solid #2E9E6B' : (wrong ? '2px solid #B3263F' : (on ? '2px solid #D63A5E' : '1px solid #E4CBD0')),
+      letterBg: right ? '#2E9E6B' : (on ? '#D63A5E' : '#EDD8DA'), letterColor: right || on ? '#FFFFFF' : '#9E2244',
+      tag: right ? 'Зөв' : (wrong ? 'Буруу' : ''), tagColor: right ? '#2E7D5B' : '#B3263F' };
+  });
+  const names = Object.keys(st.scores).sort((a, b) => st.scores[b] - st.scores[a]);
+  const players = names.map((n, i) => ({ rank: String(i + 1), name: (i === 0 ? 'Хамгийн ухаантай · ' : '') + n, score: st.scores[n],
+    line: i < names.length - 1 ? '1px solid #EAD8DB' : 'none' }));
+  let status;
+  if (st.reveal) status = st.mine === q.c ? 'Зөв! +1 оноо' : (st.mine === null ? 'Хариулж амжсангүй' : 'Дараагийн асуултад амжилт');
+  else status = st.mine === null ? '4 хүнээс 2 нь хариулсан' : 'Хариулт илгээгдлээ · бусдыг хүлээж байна';
+  return { qn: (st.i + 1) + '/' + this.qs.length, secs: st.secs, question: q.q, pct: st.reveal ? 0 : Math.round(st.secs / 30 * 100),
+    opts: opts, players: players, status: status };
+}
+}
+</script>
+</body>
+</html>

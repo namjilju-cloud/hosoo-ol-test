@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзоонд урьсан — хүлээж байна</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+@keyframes ring{from{stroke-dashoffset:0}to{stroke-dashoffset:326.7}}
+.ring{animation:ring 30s linear forwards}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.breathe{animation:breathe 1.6s ease-in-out infinite}
+@keyframes popin{0%{transform:scale(.85) translateY(20px);opacity:0}100%{transform:none;opacity:1}}
+.popin{animation:popin .35s cubic-bezier(.2,.9,.3,1.2) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
+    <div role="dialog" aria-labelledby="ititle" class="popin" style="position: relative; width: 100%; background: #FBF3F2; border-radius: 28px; padding: 28px 22px 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #2B1A22; text-align: center">
+      <a href="Close.dc.html" aria-label="Хаах, урилга хүлээгдсээр байна" style="position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+      <a href="Nop.dc.html" aria-label="Урилга" style="position: relative; width: 112px; height: 112px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+        <svg width="112" height="112" viewBox="0 0 112 112" aria-hidden="true" style="position: absolute; inset: 0">
+          <circle cx="56" cy="56" r="52" fill="none" stroke="#EDD8DA" stroke-width="6"/>
+          <circle cx="56" cy="56" r="52" fill="none" stroke="#D63A5E" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 56 56)" class="ring"/>
+        </svg>
+        <span class="breathe" style="width: 84px; height: 84px; border-radius: 50%; background: {{bg}}; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 32px; color: {{fg}}">{{l}}</span>
+      </a>
+      <h1 id="ititle" style="margin: 0; font-size: 22px; font-weight: 900; line-height: 1.25">{{title}}</h1>
+      <span style="font-weight: 900; font-size: 34px; color: #D63A5E; line-height: 1">{{secs}}<span style="font-size: 18px">с</span></span>
+      <p style="margin: 0; font-size: 14px; color: #7A5C66; line-height: 1.45">{{{cost}}}</p>
+      <span style="font-size: 12px; color: #7A5C66; font-weight: 700">Хаасан ч урилга хүлээгдсээр байна. «Болзоо» дэлгэцээс харна.</span>
+      <a href="Cancel.dc.html" style="width: 100%; height: 48px; border-radius: 16px; background: transparent; border: none; color: #B3263F; font-weight: 800; font-size: 15px; text-decoration: none; display: flex; align-items: center; justify-content: center">Урилгыг цуцлах</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { secs: 30 }; }
+componentDidMount() { this.t = setInterval(() => this.setState((s) => ({ secs: Math.max(0, s.secs - 1) })), 1000); }
+componentWillUnmount() { clearInterval(this.t); }
+renderVals() {
+return { secs: this.state.secs };
+}
+}
+</script>
+</body>
+</html>

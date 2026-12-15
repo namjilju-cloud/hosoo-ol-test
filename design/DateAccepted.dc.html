@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзоо эхэллээ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+@keyframes inL{0%{transform:translateX(-160px);opacity:0}70%{transform:translateX(8px);opacity:1}100%{transform:none}}
+@keyframes inR{0%{transform:translateX(160px);opacity:0}70%{transform:translateX(-8px);opacity:1}100%{transform:none}}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.35)}80%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes up{0%{transform:translateY(16px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes float{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-520px) rotate(25deg);opacity:0}}
+.inL{animation:inL .7s cubic-bezier(.2,.8,.3,1) both}
+.inR{animation:inR .7s cubic-bezier(.2,.8,.3,1) both}
+.pop{animation:pop .6s .55s cubic-bezier(.2,.9,.3,1.3) both}
+.up{animation:up .5s ease-out both}
+.fl{position:absolute;bottom:-30px;opacity:0;animation:float 3.2s ease-in infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fl{display:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #2E1F3D; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 32px 24px; box-sizing: border-box; font-family: 'Nunito', system-ui, sans-serif">
+  <svg class="fl" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="left: 40px; animation-delay: .2s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FF5C8A"/></svg>
+  <svg class="fl" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="left: 110px; animation-delay: 1.1s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg>
+  <svg class="fl" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="left: 300px; animation-delay: .6s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FF8FAD"/></svg>
+  <svg class="fl" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="left: 340px; animation-delay: 1.8s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FF5C8A"/></svg>
+  <svg class="fl" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="left: 220px; animation-delay: 2.4s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFB3C6"/></svg>
+
+  <div style="display: flex; align-items: center; gap: 0">
+    <span class="inL" style="width: 104px; height: 104px; border-radius: 50%; background: {{abg}}; border: 4px solid #2E1F3D; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 40px; color: {{afg}}; box-sizing: border-box">{{al}}</span>
+    <span class="pop" style="width: 64px; height: 64px; margin: 0 -14px; z-index: 1; border-radius: 50%; background: #D63A5E; display: flex; align-items: center; justify-content: center; border: 4px solid #2E1F3D; box-sizing: border-box">
+      <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFFFFF"/></svg>
+    </span>
+    <span class="inR" style="width: 104px; height: 104px; border-radius: 50%; background: {{bbg}}; border: 4px solid #2E1F3D; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 40px; color: {{bfg}}; box-sizing: border-box">{{bl}}</span>
+  </div>
+
+  <div class="up" style="animation-delay: .9s; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center">
+    <h1 style="margin: 0; font-size: 30px; font-weight: 900; line-height: 1.15">Болзоо эхэллээ!</h1>
+    <p style="margin: 0; font-size: 16px; color: #E8D6EE; line-height: 1.45">{{who}} · 5 минут</p>
+  </div>
+
+  <a href="Go.dc.html" class="up" style="animation-delay: 1.2s; width: 100%; height: 58px; border-radius: 18px; background: #FF5C8A; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 17px">Өрөөнд орох</a>
+  <span class="up" style="animation-delay: 1.4s; font-size: 13px; color: #CDB9D6; text-align: center; line-height: 1.5">Хувийн мэдээллээ (утас, хаяг, данс) бүү хуваалцаарай.<br>Эвгүй байвал хүний нэр дээр дарж гомдол мэдэгдэнэ.</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

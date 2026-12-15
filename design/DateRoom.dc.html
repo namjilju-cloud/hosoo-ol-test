@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзооны гэр</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input{font-family:inherit}
+@keyframes flick{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.78)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.1s ease-in-out infinite}
+@keyframes talk{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+.mouth{transform-box:fill-box;transform-origin:center;animation:talk .3s ease-in-out infinite}
+@keyframes waves{0%,100%{opacity:.15}50%{opacity:1}}
+.waves{animation:waves .9s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.4}}
+.bulb{animation:twinkle 2.4s ease-in-out infinite}.bulb.b2{animation-delay:1.2s}
+@keyframes rise{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}100%{transform:translateY(-300px) scale(1.15);opacity:0}}
+.fh{position:absolute;top:400px;opacity:0;animation:rise 2.8s cubic-bezier(.2,.7,.3,1) forwards}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.fh{display:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4E6E6; color: #2B1A22; display: flex; flex-direction: column; font-family: 'Nunito', system-ui, sans-serif">
+
+  <div style="position: relative; height: 450px; flex-shrink: 0; overflow: hidden; border-radius: 0 0 28px 28px">
+    <svg width="390" height="450" viewBox="0 0 390 450" aria-hidden="true" style="position: absolute; inset: 0">
+      <defs><clipPath id="wall"><rect x="0" y="154" width="390" height="218"/></clipPath><radialGradient id="fire" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFB347" stop-opacity="0.55"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>
+      <rect width="390" height="450" fill="#E9D3B0"/>
+      <line x1="195" y1="-20" x2="-60" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="-34" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="-8" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="18" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="44" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="70" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="96" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="122" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="148" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="174" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="200" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="226" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="252" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="278" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="304" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="330" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="356" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="382" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="408" y2="150" stroke="#B5452F" stroke-width="3"/><line x1="195" y1="-20" x2="434" y2="150" stroke="#B5452F" stroke-width="3"/>
+      <circle cx="195" cy="-6" r="56" fill="#2E3A66"/><circle cx="175" cy="10" r="1.3" fill="#FFE8C2"/><circle cx="210" cy="22" r="1.3" fill="#FFE8C2"/><circle cx="190" cy="34" r="1.3" fill="#FFE8C2"/><circle cx="222" cy="6" r="1.3" fill="#FFE8C2"/><circle cx="165" cy="28" r="1.3" fill="#FFE8C2"/>
+      <circle cx="195" cy="-6" r="56" fill="none" stroke="#C8602F" stroke-width="9"/>
+      <path d="M195 -62v112M139 -6h112M155 -46l80 80M235 -46l-80 80" stroke="#C8602F" stroke-width="4"/>
+      <path d="M150 48h90l60 402H90z" fill="#FFE8B0" opacity="0.16"/>
+      <rect x="0" y="154" width="390" height="218" fill="#F3E3C6"/>
+      <g clip-path="url(#wall)"><line x1="-110" y1="154" x2="0" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="0" y1="154" x2="-110" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="-82" y1="154" x2="28" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="28" y1="154" x2="-82" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="-54" y1="154" x2="56" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="56" y1="154" x2="-54" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="-26" y1="154" x2="84" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="84" y1="154" x2="-26" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="2" y1="154" x2="112" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="112" y1="154" x2="2" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="30" y1="154" x2="140" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="140" y1="154" x2="30" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="58" y1="154" x2="168" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="168" y1="154" x2="58" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="86" y1="154" x2="196" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="196" y1="154" x2="86" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="114" y1="154" x2="224" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="224" y1="154" x2="114" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="142" y1="154" x2="252" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="252" y1="154" x2="142" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="170" y1="154" x2="280" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="280" y1="154" x2="170" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="198" y1="154" x2="308" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="308" y1="154" x2="198" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="226" y1="154" x2="336" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="336" y1="154" x2="226" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="254" y1="154" x2="364" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="364" y1="154" x2="254" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="282" y1="154" x2="392" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="392" y1="154" x2="282" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="310" y1="154" x2="420" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="420" y1="154" x2="310" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="338" y1="154" x2="448" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="448" y1="154" x2="338" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="366" y1="154" x2="476" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="476" y1="154" x2="366" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="394" y1="154" x2="504" y2="372" stroke="#D7B47E" stroke-width="2"/><line x1="504" y1="154" x2="394" y2="372" stroke="#D7B47E" stroke-width="2"/></g>
+      <rect x="0" y="146" width="390" height="10" fill="#C8602F"/><rect x="0" y="149" width="390" height="3" fill="#E0A100"/>
+      <rect x="118" y="168" width="154" height="126" rx="6" fill="#9E2B2E"/>
+      <rect x="126" y="176" width="138" height="110" rx="4" fill="none" stroke="#E0A100" stroke-width="3"/>
+      <path d="M160 219l12 12-12 12-12-12z" fill="none" stroke="#E0A100" stroke-width="3"/><path d="M160 226l5 5-5 5-5-5z" fill="#E0A100"/><path d="M195 219l12 12-12 12-12-12z" fill="none" stroke="#E0A100" stroke-width="3"/><path d="M195 226l5 5-5 5-5-5z" fill="#E0A100"/><path d="M230 219l12 12-12 12-12-12z" fill="none" stroke="#E0A100" stroke-width="3"/><path d="M230 226l5 5-5 5-5-5z" fill="#E0A100"/>
+      <rect x="191" y="0" width="8" height="244" fill="#3A2E2E"/>
+      <circle cx="195" cy="262" r="58" fill="url(#fire)"/>
+      <rect x="166" y="238" width="58" height="40" rx="5" fill="#2F2626"/>
+      <rect x="182" y="250" width="26" height="16" rx="3" fill="#FF9A3D"/><ellipse class="flame" cx="195" cy="260" rx="6" ry="5" fill="#FFE08A"/>
+      <rect y="372" width="390" height="78" fill="#8A5A3A"/>
+      <rect x="30" y="384" width="330" height="60" rx="8" fill="#B33A3A"/>
+      <rect x="38" y="390" width="314" height="48" rx="5" fill="none" stroke="#E0A100" stroke-width="2.5"/>
+      <path d="M120 402l12 12-12 12-12-12z" fill="none" stroke="#F2C14E" stroke-width="3"/><path d="M120 409l5 5-5 5-5-5z" fill="#F2C14E"/><path d="M195 402l12 12-12 12-12-12z" fill="none" stroke="#F2C14E" stroke-width="3"/><path d="M195 409l5 5-5 5-5-5z" fill="#F2C14E"/><path d="M270 402l12 12-12 12-12-12z" fill="none" stroke="#F2C14E" stroke-width="3"/><path d="M270 409l5 5-5 5-5-5z" fill="#F2C14E"/>
+      <rect x="190" y="306" width="10" height="66" fill="#9E4A22"/>
+      <ellipse cx="195" cy="374" rx="30" ry="6" fill="#9E4A22"/>
+      <ellipse cx="195" cy="304" rx="64" ry="10" fill="#C8602F"/>
+      <path d="M150 304h24" stroke="#E0A100" stroke-width="2"/><path d="M216 304h24" stroke="#E0A100" stroke-width="2"/>
+      <path d="M150 292h16l-2 10h-12z" fill="#FFFFFF"/><path d="M224 292h16l-2 10h-12z" fill="#FFFFFF"/>
+      <path d="M186 302q-4-18 9-18t9 18z" fill="#C9CED6"/><path d="M204 292l8-4" stroke="#C9CED6" stroke-width="3" stroke-linecap="round"/><circle cx="195" cy="282" r="3" fill="#C9CED6"/>
+
+      <g>
+        <rect x="56" y="250" width="10" height="122" rx="4" fill="#C8602F"/>
+        <rect x="56" y="322" width="72" height="10" rx="4" fill="#C8602F"/>
+        <rect x="118" y="330" width="8" height="42" fill="#C8602F"/>
+        <rect x="76" y="244" width="40" height="84" rx="16" fill="#D63A5E"/>
+        <rect x="98" y="306" width="54" height="18" rx="9" fill="#3B2A44"/>
+        <rect x="136" y="306" width="16" height="62" rx="8" fill="#3B2A44"/>
+        <ellipse cx="150" cy="370" rx="13" ry="5" fill="#1E1420"/>
+        <rect x="102" y="258" width="54" height="14" rx="7" fill="#D63A5E" transform="rotate(22 102 265)"/>
+        <circle cx="100" cy="216" r="25" fill="#F5D0B5"/>
+        <path d="M75 212 Q76 186 101 186 Q124 187 125 208 Q112 198 98 202 Q84 202 75 212 Z" fill="#3B2A44"/>
+        <circle cx="113" cy="218" r="2.8" fill="#2B1A22"/>
+        <path d="M110 229 Q116 232 121 228" stroke="#2B1A22" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(390 0) scale(-1 1)">
+        <rect x="56" y="250" width="10" height="122" rx="4" fill="#C8602F"/>
+        <rect x="56" y="322" width="72" height="10" rx="4" fill="#C8602F"/>
+        <rect x="118" y="330" width="8" height="42" fill="#C8602F"/>
+        <rect x="74" y="200" width="44" height="76" rx="20" fill="#5A3A2E"/>
+        <path d="M78 246 L114 246 L124 330 L70 330 Z" fill="#8E7CC3"/>
+        <rect x="98" y="308" width="52" height="16" rx="8" fill="#F5D0B5"/>
+        <rect x="134" y="308" width="14" height="60" rx="7" fill="#F5D0B5"/>
+        <ellipse cx="146" cy="370" rx="12" ry="5" fill="#C42F55"/>
+        <rect x="102" y="258" width="52" height="12" rx="6" fill="#F5D0B5" transform="rotate(22 102 264)"/>
+        <g transform="rotate(-10 100 240)">
+        <circle cx="100" cy="216" r="24" fill="#F5D0B5"/>
+        <path d="M76 214 Q76 186 101 186 Q125 187 126 210 Q116 196 100 198 Q86 199 76 214 Z" fill="#5A3A2E"/>
+        <circle cx="112" cy="218" r="2.8" fill="#2B1A22"/>
+        <ellipse class="mouth" cx="115" cy="230" rx="4" ry="5" fill="#7A2335"/>
+        </g>
+        <path class="waves" d="M134 200 q6 8 0 16 M141 195 q10 13 0 26" stroke="#FFD98A" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <div style="position: absolute; left: 0; right: 0; top: 0; height: 140px; background: linear-gradient(rgba(43,26,34,0.62), rgba(43,26,34,0))"></div>
+
+    <svg class="fh" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="left: 150px; animation-delay: 0s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FF5C8A"/></svg>
+    <svg class="fh" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="left: 200px; animation-delay: 0.3s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFB3C6"/></svg>
+    <svg class="fh" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" style="left: 240px; animation-delay: 0.15s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>
+    <svg class="fh" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="left: 120px; animation-delay: 0.55s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFD98A"/></svg>
+    <svg class="fh" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style="left: 270px; animation-delay: 0.7s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FF8FAD"/></svg>
+    <svg class="fh" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="left: 185px; animation-delay: 0.9s"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FF5C8A"/></svg>
+    <div style="position: absolute; top: 16px; left: 16px; right: 16px; display: flex; align-items: center; gap: 8px">
+      <a href="Leave.dc.html" style="height: 44px; padding: 0 14px; border-radius: 999px; border: none; background: rgba(255,255,255,0.14); color: #FFFFFF; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        Гарах
+      </a>
+      <span style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px">
+        <span style="display: flex; align-items: center; gap: 6px; color: #FFFFFF; font-weight: 800; font-size: 14px; white-space: nowrap"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5EE0A0"></span>{{with}} · {{st}}</span>
+        <span style="font-weight: 900; font-size: 13px; color: #2B1A22; background: #FFD98A; border-radius: 999px; padding: 1px 10px">{{tl}}</span>
+      </span>
+      <a href="ExtendAsk.dc.html" style="height: 44px; padding: 0 14px; border-radius: 999px; background: #FFD98A; color: #2B1A22; font-weight: 900; font-size: 14px; display: flex; align-items: center; gap: 6px; text-decoration: none">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4M9 2h6"/></svg>
+        Цаг нэмэх
+      </a>
+    </div>
+
+    <sc-if value="{{bl}}"><div style="position: absolute; top: 78px; left: 16px; max-width: 160px; background: #FFFFFF; color: #2B1A22; border-radius: 14px 14px 14px 4px; padding: 8px 11px; font-size: 13px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{bl}}</div></sc-if>
+    <sc-if value="{{br}}"><div style="position: absolute; top: 78px; right: 16px; max-width: 160px; background: #FAD4DC; color: #2B1A22; border-radius: 14px 14px 4px 14px; padding: 8px 11px; font-size: 13px; font-weight: 700; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">{{br}}</div></sc-if>
+    <div style="position: absolute; top: 150px; left: 44px; display: flex; align-items: center; gap: 4px; background: rgba(0,0,0,0.35); color: #FFFFFF; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 800">{{mn}} <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="#FFD98A"/></svg>{{mr}} <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7CC8FF"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#2F7FC1" stroke-width="1.2" stroke-linejoin="round"/></svg>{{md}}</div>
+    <div style="position: absolute; top: 150px; right: 34px; display: flex; align-items: center; gap: 4px; background: rgba(0,0,0,0.35); color: #FFFFFF; border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 800">{{fn}} <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13c-3 0-5-2-5-5 0-2 2-4 5-5 3 1 5 3 5 5 0 3-2 5-5 5z" fill="#D63A5E"/><path d="M12 13v8" stroke="#2E7D5B" stroke-width="2"/></svg>{{fr}} <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7CC8FF"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#2F7FC1" stroke-width="1.2" stroke-linejoin="round"/></svg>{{fd}}</div>
+  </div>
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px 16px 18px; min-height: 0">
+    <div style="display: flex; flex-direction: column; gap: 4px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; padding: 10px 12px; font-size: 14px; line-height: 1.4" data-keep-scroll data-stick style="overflow-y: auto; max-height: 120px">
+<sc-for list="{{log}}" as="x"><span><b style="color: {{x.c}}">{{x.nm}}</b> {{x.m}}</span></sc-for>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 10px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; padding: 10px 12px">
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #9E2244">СЭДЭВ</span>
+        <span style="font-size: 14px; font-weight: 800; line-height: 1.3">{{topic}}</span>
+      </span>
+      <button aria-label="Өөр асуулт" onClick="{{nextTopic}}" style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: none; background: #EDD8DA; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C42F55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4"/></svg>
+      </button>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+      <a href="Gifts.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 62px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; text-decoration: none; box-sizing: border-box; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#C42F55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/></svg>Бэлэг</a>
+      <a href="Games.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 62px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; text-decoration: none; box-sizing: border-box; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 11h.01"/></svg>Тоглоом</a>
+      <a href="Emotes.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 62px; background: #FBF3F2; border: 1px solid #E4CBD0; border-radius: 16px; cursor: pointer; text-decoration: none; box-sizing: border-box; color: #2B1A22; font-weight: 800; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>Хөдөлгөөн</a>
+      <button onClick="{{mic}}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; height: 62px; background: #D63A5E; border: none; border-radius: 16px; cursor: pointer; color: #FFFFFF; font-weight: 800; font-size: 12px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Мик (удахгүй)</button>
+    </div>
+
+    <div style="flex: 1"></div>
+
+    <div style="display: flex; align-items: center; gap: 8px">
+      <label for="msg" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Мессеж</label>
+      <input id="msg" placeholder="Мессеж бичих…" style="flex: 1; min-width: 0; height: 48px; border-radius: 999px; border: 1px solid #E4CBD0; background: #FBF3F2; padding: 0 16px; font-size: 15px; color: #2B1A22">
+      <button onClick="{{send}}" aria-label="Илгээх" style="width: 48px; height: 48px; flex-shrink: 0; border-radius: 50%; border: none; background: #D63A5E; display: flex; align-items: center; justify-content: center; cursor: pointer">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

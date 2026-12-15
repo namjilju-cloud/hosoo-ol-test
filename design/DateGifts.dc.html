@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Болзоо — бэлэг</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+.gc{transition:transform .15s ease}.gc:active{transform:scale(.95)}
+@keyframes fly{0%{transform:translateY(0) scale(.6);opacity:0}25%{transform:translateY(-30px) scale(1.25);opacity:1}100%{transform:translateY(-420px) scale(.7);opacity:0}}
+.fly{animation:fly 1.4s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes toast{0%{transform:translateY(12px);opacity:0}15%,80%{transform:none;opacity:1}100%{opacity:0}}
+.toast{animation:toast 1.8s ease forwards}
+@keyframes tick{0%{transform:scale(1)}40%{transform:scale(1.25);color:#D63A5E}100%{transform:scale(1)}}
+.tick{display:inline-block;animation:tick .5s ease}@keyframes tick2{0%{transform:scale(1)}40%{transform:scale(1.25);color:#D63A5E}100%{transform:scale(1)}}.tick2{display:inline-block;animation:tick2 .5s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 444px; top: 0; background: rgba(20, 12, 24, 0.25)"></div>
+  <div role="dialog" aria-labelledby="sh" style="position: absolute; left: 0; right: 0; bottom: 0; height: 400px; background: #FBF3F2; border-radius: 24px 24px 0 0; padding: 10px 18px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22; box-shadow: 0 -6px 24px rgba(43,26,34,0.18)">
+    <span aria-hidden="true" style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #DDBFC6"></span>
+    <div style="display: flex; align-items: center; gap: 10px">
+      <h1 id="sh" style="margin: 0; flex: 1; font-size: 19px; font-weight: 900">{{nm}}-д бэлэг</h1>
+      <a href="TopUp.dc.html" style="height: 36px; padding: 0 6px 0 12px; border-radius: 999px; background: #F4E6E6; border: 1px solid #E4CBD0; display: flex; align-items: center; gap: 6px; text-decoration: none; color: #2B1A22; font-weight: 900; font-size: 14px; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg><span class="{{tickCls}}">{{balance}}</span><span style="width: 26px; height: 26px; border-radius: 50%; background: #D63A5E; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; line-height: 1">+</span></a>
+      <a href="Close.dc.html" aria-label="Хаах" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #E4CBD0; background: #F4E6E6; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <button class="gc" onClick="{{sendRose}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 20px; padding: 16px 10px 14px; cursor: pointer">
+        <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v9M12 18c-3 0-4-2-4-3 2 0 4 1 4 3z" stroke="#2E7D5B" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M12 13c-3 0-5-2-5-5 0-2 2-4 5-5 3 1 5 3 5 5 0 3-2 5-5 5z" fill="#D63A5E"/><path d="M10 7c1 1 3 1 4 0" stroke="#9E2244" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>
+        <span style="font-weight: 900; font-size: 17px; color: #2B1A22">Цэцэг</span>
+        <span style="font-size: 12px; color: #7A5C66; line-height: 1.35; text-align: center">Хөөрхөн, энгийн. Гарт нь цэцэг гарч ирнэ.</span>
+        <span style="margin-top: 4px; display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 14px; border-radius: 999px; background: #EDD8DA; color: #9E2244; font-weight: 900; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg>100</span>
+      </button>
+      <button class="gc" onClick="{{sendCrown}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; background: #FFFFFF; border: 2px solid #D63A5E; border-radius: 20px; padding: 16px 10px 14px; cursor: pointer">
+        <svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7CC8FF"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#2F7FC1" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <span style="font-weight: 900; font-size: 17px; color: #2B1A22">Алмаз</span>
+        <span style="font-size: 12px; color: #7A5C66; line-height: 1.35; text-align: center">Онцгой. Нэрийн хажууд бүгдэд харагдана.</span>
+        <span style="margin-top: 4px; display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 14px; border-radius: 999px; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 14px"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#FFFFFF"/></svg>5,000</span>
+      </button>
+    </div>
+    <a href="Heart.dc.html" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 14px; border-radius: 16px; border: 1px solid #E4CBD0; background: #FFFFFF; color: #2B1A22; text-decoration: none; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 900; font-size: 15px">Зүрх бэлэглэх</span><span style="font-size: 12px; color: #7A5C66">Хүссэн хэмжээгээрээ · 20% шимтгэл</span></span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+    <span style="font-size: 13px; color: #7A5C66; text-align: center; line-height: 1.4">{{nm}} энэ болзоонд: Цэцэг {{r}} · Алмаз {{d}}</span>
+  </div>
+  <sc-if value="{{showRose}}" hint-placeholder-val="{{ false }}">
+    <div class="fly" aria-hidden="true" style="position: absolute; left: 255px; top: 400px; pointer-events: none"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13v9" stroke="#2E7D5B" stroke-width="1.6" stroke-linecap="round"/><path d="M12 13c-3 0-5-2-5-5 0-2 2-4 5-5 3 1 5 3 5 5 0 3-2 5-5 5z" fill="#D63A5E"/></svg></div>
+  </sc-if>
+  <sc-if value="{{showCrown}}" hint-placeholder-val="{{ false }}">
+    <div class="fly" aria-hidden="true" style="position: absolute; left: 255px; top: 400px; pointer-events: none"><svg width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#7CC8FF"/><path d="M2 9h20M9 3 7 9l5 12 5-12-2-6" fill="none" stroke="#2F7FC1" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
+  </sc-if>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" class="toast" style="position: absolute; left: 50%; top: 380px; margin-left: -130px; width: 260px; background: #2B1A22; color: #FFFFFF; border-radius: 999px; padding: 10px 16px; font-size: 14px; font-weight: 800; text-align: center; pointer-events: none">{{toast}}</div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { balance: 2350, kind: null, nonce: 0, toast: '' }; }
+send(kind, price, label) {
+  clearTimeout(this.t);
+  this.t = setTimeout(() => this.setState({ kind: null, toast: '' }), 1800);
+  if (this.state.balance < price) { this.setState({ toast: 'Зүрх хүрэлцэхгүй байна', kind: null }); return; }
+  this.setState({ balance: this.state.balance - price, kind: kind, nonce: this.state.nonce + 1, toast: 'Сараад ' + label + ' илгээлээ!' });
+}
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+  const st = this.state;
+  return {
+    balance: st.balance.toLocaleString('en-US'),
+    tickCls: st.nonce ? (st.nonce % 2 ? 'tick' : 'tick2') : '',
+    nonce: st.nonce,
+    showRose: st.kind === 'rose',
+    showCrown: st.kind === 'crown',
+    toast: st.toast,
+    sendRose: () => this.send('rose', 100, 'цэцэг'),
+    sendCrown: () => this.send('crown', 5000, 'алмаз'),
+  };
+}
+}
+</script>
+</body>
+</html>

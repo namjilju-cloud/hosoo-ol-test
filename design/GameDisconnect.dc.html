@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Тоглогч тасарлаа</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes r30{to{stroke-dashoffset:327}}.ring30{animation:r30 30s linear both}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}.live{animation:live 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; background: #E9DCCB"></div>
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.6)"></div>
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+    <sc-if value="{{wait}}">
+      <div style="position: relative; width: 120px; height: 120px">
+        <svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="position: absolute; inset: 0; transform: rotate(-90deg)"><circle cx="60" cy="60" r="52" fill="none" stroke="#EDD8DA" stroke-width="8"/><circle class="ring30" style="animation-delay: {{rd}}" cx="60" cy="60" r="52" fill="none" stroke="#D63A5E" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="0"/></svg>
+        <span style="position: absolute; inset: 22px; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 28px; color: #9E2244; opacity: 0.6">{{l}}</span>
+        <span class="live" style="position: absolute; right: 6px; bottom: 6px; width: 34px; height: 34px; border-radius: 50%; background: #2B1A22; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1.2" fill="#FFFFFF"/><path d="M3 3l18 18"/></svg></span>
+      </div>
+      <h2 style="margin: 0; font-size: 22px; font-weight: 900">{{nm}}-ийн холболт тасарлаа</h2>
+      <span style="font-size: 15px; color: #7A5C66; line-height: 1.5">Орж ирэхийг <b style="color: #2B1A22">{{secs}} секунд</b> хүлээнэ.</span>
+      <div style="width: 100%; box-sizing: border-box; background: #F4E6E6; border-radius: 14px; padding: 10px 12px; font-size: 13px; color: #7A5C66; line-height: 1.5; text-align: left">Орж ирэхгүй бол түүний оноо, зүрх хасагдаж, тоглолт 9 хүнээр үргэлжилнэ. Таны оноо хэвээр.</div>
+    </sc-if>
+    <sc-if value="{{gone}}">
+      <span class="pop" style="width: 84px; height: 84px; border-radius: 50%; background: #F4E6E6; display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7A5C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg></span>
+      <h2 style="margin: 0; font-size: 22px; font-weight: 900">{{nm}} тоглолтоос гарлаа</h2>
+      <span style="font-size: 15px; color: #7A5C66; line-height: 1.5">Тоглолт {{left}} хүнээр үргэлжилнэ. Хос нь гарсан хүн дараагийн раунд санамсаргүй хостой болно.</span>
+      <a href="Close.dc.html" style="width: 100%; height: 54px; border-radius: 18px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px">Үргэлжлүүлэх</a>
+    </sc-if>
+    
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { gone: false }; }
+renderVals() {
+  const g = this.state.gone;
+  return { wait: !g, gone: g, toggle: () => this.setState({ gone: !g }), demo: g ? '‹ Буцаад хүлээх' : '30 сек өнгөрвөл ›' };
+}
+}
+</script>
+</body>
+</html>

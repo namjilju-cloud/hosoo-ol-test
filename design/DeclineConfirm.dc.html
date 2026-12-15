@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Татгалзахыг батлах</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div style="position: absolute; inset: 0; background: rgba(43, 26, 34, 0.55); display: flex; align-items: center; justify-content: center; padding: 28px; box-sizing: border-box">
+    <div role="alertdialog" aria-labelledby="dtitle" style="width: 100%; background: #FBF3F2; border-radius: 24px; padding: 24px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; color: #2B1A22; text-align: center">
+      <h1 id="dtitle" style="margin: 0; font-size: 20px; font-weight: 900; line-height: 1.3">Итгэлтэй байна уу?</h1>
+      <p style="margin: 0; font-size: 14px; color: #7A5C66; line-height: 1.45">{{txt}}</p>
+      <a href="Back.dc.html" style="height: 52px; border-radius: 16px; background: #D63A5E; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; margin-top: 4px">Буцах</a>
+      <a href="Yes.dc.html" style="height: 48px; border-radius: 16px; background: #FBF3F2; border: 1px solid #E4CBD0; color: #2B1A22; font-weight: 800; font-size: 15px; cursor: pointer; text-decoration: none; box-sizing: border-box">Тийм, татгалзах</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

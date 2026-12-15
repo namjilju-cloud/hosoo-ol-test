@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Бүртгэл устгах</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 20px; box-sizing: border-box">
+    <div style="display: flex; align-items: center; gap: 12px"><a href="Back.dc.html" aria-label="Буцах" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 1px solid #E4CBD0; background: #FBF3F2; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><h1 style="margin: 0; font-size: 24px; font-weight: 900">Бүртгэл устгах</h1></div>
+    <div style="background: #FBE3E6; border: 1px solid #EEB7C0; border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-weight: 900; font-size: 16px; color: #8E1C30">Устгавал дараах зүйлс алга болно</span>
+      <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #5C1A26; line-height: 1.6">
+        <li>{{hearts}} зүрх</li>
+        <li>Найзууд, чат, болзооны түүх</li>
+        <li>Авсан бэлэг, профайл</li>
+      </ul>
+    </div>
+    <p style="margin: 0; font-size: 14px; color: #7A5C66; line-height: 1.5">30 хоногийн дотор дахин нэвтэрвэл бүртгэл сэргэнэ. Үүний дараа бүх мэдээлэл бүрмөсөн устна.</p>
+    <label for="del" style="font-size: 13px; font-weight: 800; color: #7A5C66">Баталгаажуулахын тулд <b style="color: #2B1A22">УСТГАХ</b> гэж бичнэ үү</label>
+    <input id="del" value="{{typed}}" onChange="{{onType}}" placeholder="УСТГАХ" style="height: 50px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; padding: 0 14px; font-size: 16px; color: #2B1A22; box-sizing: border-box">
+    <a href="{{href}}" aria-disabled="{{disabled}}" style="margin-top: auto; height: 54px; border-radius: 18px; background: {{bg}}; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px">Бүртгэлээ устгах</a>
+    <a href="Back.dc.html" style="height: 52px; border-radius: 18px; border: 1px solid #E4CBD0; background: #FBF3F2; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; box-sizing: border-box;">Болих</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { typed: '' }; }
+renderVals() {
+  const ok = this.state.typed.trim().toUpperCase() === 'УСТГАХ';
+  return { typed: this.state.typed, onType: (e) => this.setState({ typed: e.target.value }),
+    bg: ok ? '#B3263F' : '#D9B9C1', href: ok ? 'Welcome.dc.html' : '#', disabled: ok ? 'false' : 'true' };
+}
+}
+</script>
+</body>
+</html>

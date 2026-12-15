@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Финал — таарсангүй</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(-420px) rotate(20deg);opacity:0}}
+.fl{position:absolute;bottom:400px;opacity:0;animation:rise 3.4s ease-in infinite}
+@keyframes inL{0%{transform:translateX(-120px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translateX(120px);opacity:0}100%{transform:none;opacity:1}}
+.inL{animation:inL .6s cubic-bezier(.2,.8,.3,1) both}.inR{animation:inR .6s cubic-bezier(.2,.8,.3,1) both}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.35}}
+.live{animation:live 1.2s ease-in-out infinite}
+.fb{transition:background .2s, color .2s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; background: #2E1F3D"></div>
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 14px; padding: 28px 20px 20px; box-sizing: border-box; color: #FFFFFF">
+    <div class="pop" style="align-self: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#CDB9D6"/></svg></div>
+    <div class="up" style="text-align: center; display: flex; flex-direction: column; gap: 6px">
+      <h1 style="margin: 0; font-size: 24px; font-weight: 900">Энэ удаа таарсангүй</h1>
+      <span style="font-size: 15px; color: #E8D6EE; line-height: 1.5">Дараагийн удаа! Өнөөдрийн хүмүүсийг найзаар нэмээд болзоонд урьж болно.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 14px"><span style="display: flex; gap: 6px"><span class="cnt" style="animation-delay: 0.60s; display: flex; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #D5E3FA; border: 2px solid #2E1F3D"></span><span style="width: 26px; height: 26px; margin-left: -8px; border-radius: 50%; background: #FAD4DC; border: 2px solid #2E1F3D"></span></span><span class="cnt" style="animation-delay: 0.75s; display: flex; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #D5E3FA; border: 2px solid #2E1F3D"></span><span style="width: 26px; height: 26px; margin-left: -8px; border-radius: 50%; background: #FAD4DC; border: 2px solid #2E1F3D"></span></span><span class="cnt" style="animation-delay: 0.90s; display: flex; align-items: center"><span style="width: 26px; height: 26px; border-radius: 50%; background: #D5E3FA; border: 2px solid #2E1F3D"></span><span style="width: 26px; height: 26px; margin-left: -8px; border-radius: 50%; background: #FAD4DC; border: 2px solid #2E1F3D"></span></span></span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="font-weight: 900; font-size: 15px">{{cnt}} хос болзоонд орлоо</span><span style="font-size: 12px; color: #CDB9D6">Энэ өрөөнөөс · нэр нууц</span></span></div>
+    <div class="up" style="animation-delay: .3s; display: flex; flex-direction: column; gap: 10px; background: rgba(255,217,138,0.10); border: 1px solid rgba(255,217,138,0.45); border-radius: 18px; padding: 14px"><div style="display: flex; align-items: center; gap: 12px"><span style="display: flex"><sc-for list="{{who}}" as="w" hint-placeholder-count="2"><span class="{{w.cls}}" style="width: 40px; height: 40px; margin-right: -10px; border-radius: 50%; background: #FAD4DC; border: 3px solid #2E1F3D; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: #9E2244; filter: {{w.blur}}">{{w.l}}</span></sc-for></span><span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3; padding-left: 10px"><span style="font-weight: 900; font-size: 17px; color: #FFD98A">{{whoHead}}</span><span style="font-size: 12px; color: #F1E3C8">{{whoText}}</span></span></div><sc-if value="{{locked}}"><button onClick="{{reveal}}" style="height: 46px; border-radius: 14px; border: 0; background: #FFD98A; color: #2B1A22; font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px">Хэн бэ? · <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg> 1,000 · Prime-д үнэгүй</button></sc-if><sc-if value="{{open}}"><span style="font-size: 12px; color: #F1E3C8; text-align: center">Тэднийг найзаар нэмээд болзоонд урьж үзээрэй</span></sc-if></div>
+    <sc-if value="{{!noPpl}}"><div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: #FFB3C6">ӨНӨӨДРИЙН ХҮМҮҮС · НАЙЗ БОЛОХ</span>
+      <div style="display: flex; gap: 6px; overflow-x: auto">
+        <sc-for list="{{ppl}}" as="p" hint-placeholder-count="5">
+          <button class="fb" onClick="{{p.tog}}" aria-pressed="{{p.on}}" style="flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; width: 64px; padding: 6px 0; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: {{p.bg}}; cursor: pointer">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: {{p.fill}}; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px; color: {{p.fg}}">{{p.l}}</span>
+            <span style="font-size: 10px; font-weight: 800; color: #FFFFFF">{{p.n}}</span>
+            <span style="font-size: 10px; font-weight: 900; color: {{p.tc}}">{{p.t}}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div></sc-if>
+    <div style="margin-top: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <a href="Again.dc.html" style="height: 50px; border-radius: 16px; background: #FFD98A; color: #2B1A22; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px">Дахин тоглох</a>
+      <a href="Home.dc.html" style="height: 50px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.3); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; box-sizing: border-box">Нүүр</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { on: {}, rev: false }; }
+renderVals() {
+  const L = [['Сараа', 'С', 0], ['Номин', 'Н', 0], ['Оюука', 'О', 0], ['Энхжин', 'Э', 0], ['Анужин', 'А', 0], ['Тэмүүжин', 'Т', 1], ['Ганбат', 'Г', 1]];
+  const rev = this.state.rev;
+  return { locked: !rev, open: rev, reveal: () => this.setState({ rev: true }),
+    who: [['Н', 'Номин'], ['А', 'Анужин']].map((w) => ({ l: rev ? w[0] : '?', cls: rev ? 'pop' : '', blur: rev ? 'none' : 'blur(1.5px)' })),
+    whoText: rev ? 'Номин, Анужин таныг сонгосон' : 'Та тэднийг сонгоогүй тул match болсонгүй',
+    ppl: L.map((p) => {
+    const on = !!this.state.on[p[0]];
+    return { n: p[0], l: p[1], on: on ? 'true' : 'false',
+      fill: p[2] ? '#D5E3FA' : '#FAD4DC', fg: p[2] ? '#1D4BB0' : '#9E2244',
+      bg: on ? 'rgba(94,224,160,0.18)' : 'rgba(255,255,255,0.05)', t: on ? 'Илгээсэн' : '+ Найз', tc: on ? '#7FD8A8' : '#FFD98A',
+      tog: () => { const o = Object.assign({}, this.state.on); o[p[0]] = !o[p[0]]; this.setState({ on: o }); } };
+  }) };
+}
+}
+</script>
+</body>
+</html>

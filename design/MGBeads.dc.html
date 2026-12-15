@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Мини тоглоом — Сувс хэлхэх</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.bad1,.bad2{animation:shk .3s ease 2}
+@keyframes okp{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}.ok1,.ok2{animation:okp .45s ease both}
+@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}.wv{animation:wv .6s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes wolf1{0%,100%{transform:translate(0,0)}50%{transform:translate(70px,10px)}}.w1{animation:wolf1 4s ease-in-out infinite}
+@keyframes wolf2{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,30px)}}.w2{animation:wolf2 5s ease-in-out infinite}
+@keyframes walk{0%{transform:translate(0,0)}100%{transform:translate(40px,-60px)}}.me{animation:walk 6s ease-in-out infinite alternate}
+@keyframes steam{0%{transform:translateY(0);opacity:.7}100%{transform:translateY(-20px);opacity:0}}.st{animation:steam 1.6s ease-out infinite}
+@keyframes tick{0%{transform:scale(1)}40%{transform:scale(1.2)}100%{transform:scale(1)}}.t1,.t2{animation:tick .4s ease both}
+.ch .fx{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .2s}
+.ch .fx > *{position:absolute}
+.eyes{animation:blink 3.8s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.mouthS,.mouthO,.mouthF,.eyesC,.blush,.eyes{transition:opacity .15s}
+/* idle */
+.a-idle .whole{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+/* walk */
+.a-walk .legL{animation:lA .6s ease-in-out infinite alternate}.a-walk .legR{animation:lB .6s ease-in-out infinite alternate}
+.a-walk .armL{animation:aA .6s ease-in-out infinite alternate}.a-walk .armR{animation:aB .6s ease-in-out infinite alternate}
+.a-walk .whole{animation:bob .3s ease-in-out infinite alternate}
+@keyframes lA{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}@keyframes lB{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes aA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}@keyframes aB{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+/* run */
+.a-run .legL{animation:lA2 .3s ease-in-out infinite alternate}.a-run .legR{animation:lB2 .3s ease-in-out infinite alternate}
+.a-run .armL{animation:aA2 .3s ease-in-out infinite alternate}.a-run .armR{animation:aA2 .3s ease-in-out infinite alternate-reverse}
+.a-run .whole{animation:runb .15s ease-in-out infinite alternate}.a-run .fx-dust{opacity:1}
+@keyframes lA2{from{transform:rotate(32deg)}to{transform:rotate(-32deg)}}@keyframes lB2{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes aA2{from{transform:rotate(-45deg)}to{transform:rotate(45deg)}}
+@keyframes runb{from{transform:rotate(6deg) translateY(0)}to{transform:rotate(6deg) translateY(-6px)}}
+.ds{width:16px;height:10px;border-radius:50%;background:rgba(190,170,150,.7);top:150px;animation:dust .6s ease-out infinite}
+@keyframes dust{0%{transform:translateX(0) scale(.5);opacity:.9}100%{transform:translateX(-26px) scale(1.4);opacity:0}}
+/* wave */
+.a-wave .armR{animation:wave .45s ease-in-out infinite alternate}.a-wave .fx-wave{opacity:1}
+.a-wave .whole{animation:breathe 2.4s ease-in-out infinite}
+@keyframes wave{from{transform:rotate(-125deg)}to{transform:rotate(-170deg)}}
+/* bow (мэндлэх) */
+.a-bow .upper{animation:bow 2s ease-in-out infinite}.a-bow .armL{transform:rotate(-28deg)}.a-bow .armR{transform:rotate(28deg)}
+.a-bow .eyes{opacity:0}.a-bow .eyesC{opacity:1}
+@keyframes bow{0%,15%,85%,100%{transform:translateY(0) scaleY(1)}40%,60%{transform:translateY(7px) scaleY(.9)}}
+/* talk */
+.a-talk .mouthO{animation:mo .3s steps(1) infinite}.a-talk .mouthS{animation:ms .3s steps(1) infinite}
+.a-talk .head{animation:tilt 1.6s ease-in-out infinite}.a-talk .fx-talk{opacity:1}
+@keyframes mo{0%{opacity:1}50%{opacity:0}}@keyframes ms{0%{opacity:0}50%{opacity:1}}
+@keyframes tilt{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.tw{animation:twp .6s ease-in-out infinite alternate}@keyframes twp{from{opacity:.3;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+/* sing */
+.a-sing .mouthO{animation:mo .5s steps(1) infinite}.a-sing .mouthS{animation:ms .5s steps(1) infinite}
+.a-sing .head{animation:sway 1.2s ease-in-out infinite}.a-sing .whole{animation:sway2 1.2s ease-in-out infinite}.a-sing .fx-notes{opacity:1}
+.a-sing .eyes{opacity:0}.a-sing .eyesC{opacity:1}
+@keyframes sway{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}@keyframes sway2{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.note{top:30px;animation:noteup 1.5s ease-out infinite}@keyframes noteup{0%{transform:translate(0,0) rotate(-10deg);opacity:0}20%{opacity:1}100%{transform:translate(14px,-46px) rotate(15deg);opacity:0}}
+/* laugh */
+.a-laugh .whole{animation:shake .14s linear infinite alternate}.a-laugh .eyes{opacity:0}.a-laugh .eyesC{opacity:1}
+.a-laugh .mouthS{opacity:0}.a-laugh .mouthO{opacity:1}.a-laugh .upper{animation:lhop .5s ease-in-out infinite}.a-laugh .fx-haha{opacity:1}
+@keyframes shake{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}@keyframes lhop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.haha{left:78px;top:6px;font-weight:900;font-size:14px;color:#D63A5E;animation:hah .8s ease-in-out infinite alternate}@keyframes hah{from{transform:scale(.85) rotate(-6deg)}to{transform:scale(1.15) rotate(6deg)}}
+/* shy */
+.a-shy .blush{animation:blushp 1s ease-in-out infinite alternate}.a-shy .armL{transform:rotate(-150deg)}.a-shy .armR{transform:rotate(150deg)}
+.a-shy .head{animation:shyh 2s ease-in-out infinite}.a-shy .eyes{opacity:0}.a-shy .eyesC{opacity:1}.a-shy .fx-shy{opacity:1}
+.a-shy .whole{animation:sway2 2s ease-in-out infinite}
+@keyframes blushp{from{opacity:.5}to{opacity:1}}@keyframes shyh{0%,100%{transform:rotate(8deg)}50%{transform:rotate(12deg) translateY(1px)}}
+.hs{top:14px;animation:hsu 1.4s ease-out infinite}@keyframes hsu{0%{transform:translateY(0) scale(.5);opacity:0}30%{opacity:1}100%{transform:translateY(-24px) scale(1.1);opacity:0}}
+/* clap */
+.a-clap .armL{animation:clL .22s ease-in-out infinite alternate}.a-clap .armR{animation:clR .22s ease-in-out infinite alternate}
+.a-clap .fx-sparks{opacity:1}.a-clap .whole{animation:bob .44s ease-in-out infinite alternate}.a-clap .eyes{opacity:0}.a-clap .eyesC{opacity:1}
+@keyframes clL{from{transform:rotate(-30deg)}to{transform:rotate(-58deg)}}@keyframes clR{from{transform:rotate(30deg)}to{transform:rotate(58deg)}}
+.spk{animation:spkp .22s ease-in-out infinite alternate}@keyframes spkp{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1.1)}}
+/* biyelgee */
+.a-dance .armL{animation:dL .5s ease-in-out infinite alternate}.a-dance .armR{animation:dR .5s ease-in-out infinite alternate}
+.a-dance .whole{animation:dsw 1s ease-in-out infinite}.a-dance .head{animation:sway 1s ease-in-out infinite}
+.a-dance .legL{animation:lA .5s ease-in-out infinite alternate}.a-dance .mouthS{opacity:0}.a-dance .mouthO{opacity:1}
+@keyframes dL{from{transform:rotate(70deg)}to{transform:rotate(115deg)}}@keyframes dR{from{transform:rotate(-115deg)}to{transform:rotate(-70deg)}}
+@keyframes dsw{0%,100%{transform:rotate(-5deg) translateY(0)}25%{transform:translateY(-4px)}50%{transform:rotate(5deg) translateY(0)}75%{transform:translateY(-4px)}}
+/* hearts */
+.a-hearts .armL{animation:thL 1.2s ease-in-out infinite}.a-hearts .armR{animation:thR 1.2s ease-in-out infinite}.a-hearts .fx-hearts{opacity:1}
+.a-hearts .eyes{opacity:0}.a-hearts .eyesC{opacity:1}.a-hearts .blush{opacity:.8}
+@keyframes thL{0%,100%{transform:rotate(-40deg)}30%,60%{transform:rotate(-155deg)}}@keyframes thR{0%,100%{transform:rotate(40deg)}30%,60%{transform:rotate(155deg)}}
+.hb{top:30px;animation:hbu 1.2s ease-out infinite}@keyframes hbu{0%{transform:translateY(20px) scale(.3);opacity:0}25%{opacity:1}100%{transform:translateY(-50px) scale(1.2);opacity:0}}
+/* win */
+.a-win .whole{animation:jump .7s cubic-bezier(.3,.6,.4,1) infinite}.a-win .armL{transform:rotate(160deg)}.a-win .armR{transform:rotate(-160deg)}
+.a-win .mouthS{opacity:0}.a-win .mouthO{opacity:1}.a-win .fx-confetti{opacity:1}.a-win .shadow{animation:shd .7s infinite}
+@keyframes jump{0%,100%{transform:translateY(0) scaleY(.95)}15%{transform:translateY(0) scaleY(1.04)}50%{transform:translateY(-26px)}85%{transform:translateY(0)}}
+@keyframes shd{0%,100%{transform:scale(1)}50%{transform:scale(.6)}}
+.cf{top:-10px;width:7px;height:11px;border-radius:2px;animation:cff 1.6s linear infinite}@keyframes cff{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(120px) rotate(320deg);opacity:0}}
+/* hop */
+.a-hop .whole{animation:hop .9s ease-in-out infinite}.a-hop .legL{animation:tuck .9s ease-in-out infinite}.a-hop .legR{animation:tuck2 .9s ease-in-out infinite}
+.a-hop .armL{animation:hopA .9s ease-in-out infinite}.a-hop .armR{animation:hopB .9s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}20%{transform:translateY(0) scale(.96,1.05)}50%{transform:translateY(-34px) scale(1)}80%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes tuck{0%,30%,70%,100%{transform:rotate(0)}50%{transform:rotate(-25deg)}}@keyframes tuck2{0%,30%,70%,100%{transform:rotate(0)}50%{transform:rotate(25deg)}}
+@keyframes hopA{0%,100%{transform:rotate(0)}50%{transform:rotate(60deg)}}@keyframes hopB{0%,100%{transform:rotate(0)}50%{transform:rotate(-60deg)}}
+/* sad */
+.a-sad .head{animation:sadh 3s ease-in-out infinite}.a-sad .mouthS{opacity:0}.a-sad .mouthF{opacity:1}.a-sad .eyes{transform:scaleY(.55);animation:none}
+.a-sad .fx-cloud{opacity:1}.a-sad .upper{transform:translateY(2px)}
+@keyframes sadh{0%,100%{transform:rotate(-3deg) translateY(2px)}50%{transform:rotate(3deg) translateY(3px)}}
+.rain{animation:rain .6s linear infinite}@keyframes rain{from{transform:translateY(-4px);opacity:1}to{transform:translateY(6px);opacity:0}}
+@media (prefers-reduced-motion: reduce){.ch *{animation-duration:0s!important;animation-iteration-count:1!important}}
+@keyframes wx1{0%{transform:translate(-60px,0)}100%{transform:translate(380px,0)}}
+@keyframes wx2{0%{transform:translate(380px,0)}100%{transform:translate(-60px,0)}}
+.wa{animation:wx1 7s linear infinite}.wb{animation:wx2 9s linear infinite}.wc{animation:wx1 11s linear infinite}.wd{animation:wx2 6s linear infinite}.we{animation:wx1 8.5s linear infinite}
+@keyframes blink2{0%,100%{opacity:1}50%{opacity:.3}}.bl{animation:blink2 .8s ease-in-out infinite}
+@keyframes bob2{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}.bob{animation:bob2 1.6s ease-in-out infinite}
+@keyframes sway3{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}.sway{animation:sway3 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes fall{0%{transform:translateY(-20px);opacity:0}15%{opacity:1}100%{transform:translateY(300px);opacity:1}}.nf{animation:fall 2.4s linear infinite}
+@keyframes flow{0%{transform:translateX(0)}100%{transform:translateX(-40px)}}.flow{animation:flow 1.2s linear infinite}
+@keyframes tw2{0%,100%{opacity:.4}50%{opacity:1}}.tw2{animation:tw2 1.8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  <div style="position: absolute; inset: 0; display: flex; flex-direction: column; gap: 10px; padding: 16px; box-sizing: border-box"><div style="display: flex; align-items: center; gap: 8px; background: #2B1A22; color: #FFFFFF; border-radius: 18px; padding: 10px 12px"><span style="display: flex; flex-direction: column; flex: 1; line-height: 1.2"><span style="font-size: 11px; font-weight: 800; color: #FFD98A">{{hRound}}</span><span style="font-weight: 900; font-size: 17px">Сувс хэлхэх</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.2"><span style="font-size: 11px; color: #CDB9D6">{{hProg}}</span><span style="font-weight: 900; font-size: 17px; font-variant-numeric: tabular-nums">{{hScore}}</span></span><span style="width: 1px; height: 30px; background: rgba(255,255,255,0.2)"></span><span style="font-weight: 900; font-size: 17px; color: #FFD98A; font-variant-numeric: tabular-nums">{{hTime}}</span></div><span style="align-self: center; font-size: 12px; font-weight: 900; color: #6B4E00; background: #FFF6DA; border: 1px solid #F2D58A; border-radius: 999px; padding: 3px 12px">{{hRole}}</span><div style="display: flex; align-items: flex-start; gap: 8px"><span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: {{pBg}}; display: flex; align-items: center; justify-content: center; font-weight: 900; color: {{pFg}}">{{pL}}</span><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 800; color: #7A5C66">{{pLine}}<span style="display: flex; gap: 2px; align-items: center; height: 10px"><span class="wv" style="width: 2px; height: 10px; background: #D63A5E"></span><span class="wv" style="width: 2px; height: 10px; background: #D63A5E; animation-delay: .15s"></span><span class="wv" style="width: 2px; height: 10px; background: #D63A5E; animation-delay: .3s"></span></span></span><span style="background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 4px 16px 16px 16px; padding: 8px 12px; font-size: 14px; font-weight: 700; line-height: 1.4">{{{bub}}}</span></span></div><div style="position: relative; height: 260px; border-radius: 22px; overflow: hidden; background: #FBF3F2; flex-shrink: 0"><div style="position: absolute; inset: 0; background: #FBF3F2"></div><svg width="358" height="200" style="position: absolute; left: 0; top: 30px" aria-hidden="true"><path d="M20 60 Q179 200 338 60" stroke="#8A5A36" stroke-width="2" fill="none"/>{{{beadSvg}}}</svg><span style="position: absolute; left: 0; right: 0; top: 220px; text-align: center; font-size: 12px; font-weight: 800; color: #7A5C66">{{beadCnt}}</span></div><div style="display: flex; gap: 8px; justify-content: center"><button onClick="{{b0}}" aria-label="Сувс 1" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #E4CBD0; background: #C8323C; cursor: pointer"></button><button onClick="{{b1}}" aria-label="Сувс 2" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #E4CBD0; background: #3F6FC9; cursor: pointer"></button><button onClick="{{b2}}" aria-label="Сувс 3" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #E4CBD0; background: #F2C14E; cursor: pointer"></button><button onClick="{{b3}}" aria-label="Сувс 4" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #E4CBD0; background: #2E8B6A; cursor: pointer"></button><button onClick="{{b4}}" aria-label="Сувс 5" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #E4CBD0; background: #FFFFFF; cursor: pointer"></button><button onClick="{{b5}}" aria-label="Сувс 6" style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid #E4CBD0; background: #E7A6C0; cursor: pointer"></button></div><span style="margin-top: auto; font-size: 12px; color: #7A5C66; text-align: center; line-height: 1.45">Шат ахих тусам төстэй өнгө, хэмжээ ялгаатай сувс нэмэгдэнэ.</span></div>
+<sc-if value="{{fin}}"><div style="position: absolute; inset: 0; background: rgba(43,26,34,.62); display: flex; align-items: center; justify-content: center; z-index: 60"><div class="pop" style="background: #FBF3F2; border-radius: 24px; padding: 24px 22px; text-align: center; width: 78%; display: flex; flex-direction: column; gap: 6px"><b style="font-size: 22px">{{finT}}</b><span style="font-size: 34px; font-weight: 900; color: #D63A5E">{{finScore}}</span><span style="font-size: 13px; color: #7A5C66; font-weight: 700">Бусад хосыг хүлээж байна…</span></div></div></sc-if></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Хэн нь илүү</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}.pl{animation:pulse 1.4s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shk{animation:shake .35s ease 2}
+@keyframes hb{0%{transform:translateY(10px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-60px) scale(1.2);opacity:0}}.hbx{animation:hb 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div class="up" role="dialog" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -6px 20px rgba(43,26,34,0.12)"><span style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #E4CBD0"></span><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 900; font-size: 18px">Хэн нь илүү…?</span><span style="font-size: 12px; color: #7A5C66">Нууцаар сонгоно. Хоёулаа нэг нэр сонговол санал нэг!</span></span><span style="font-size: 12px; font-weight: 900; color: #9E2244; background: #FDE3E8; border-radius: 999px; padding: 3px 10px">{{step}}</span><a href="Close.dc.html" aria-label="Хаах" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E4CBD0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a></div><sc-if value="{{playing}}"><div style="display: flex; gap: 5px; justify-content: center"><sc-for list="{{dots}}" as="d" key="k" hint-placeholder-count="5"><span style="width: 26px; height: 6px; border-radius: 999px; background: {{d.c}}"></span></sc-for></div><sc-if value="{{flex}}"><span style="align-self: center; font-size: 11px; font-weight: 900; background: #FFF6DA; color: #8A6300; border-radius: 999px; padding: 2px 10px">FLEX асуулт</span></sc-if><span class="pop" style="font-weight: 900; font-size: 20px; text-align: center; padding: 4px 0; line-height: 1.3">{{q}}</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"><button onClick="{{bMe}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 18px; border: 2px solid #D5E3FA; background: {{meBg}}; color: {{meC}}; cursor: pointer"><span style="width: 52px; height: 52px; border-radius: 50%; background: #D5E3FA; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #1D4BB0">Б</span><span style="font-weight: 900; font-size: 16px">Би</span></button><button onClick="{{bHer}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; border-radius: 18px; border: 2px solid #FAD4DC; background: {{herBg}}; color: {{herC}}; cursor: pointer"><span style="width: 52px; height: 52px; border-radius: 50%; background: #FAD4DC; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 20px; color: #9E2244">{{l}}</span><span style="font-weight: 900; font-size: 16px">{{nm}}</span></button></div><sc-if value="{{ans}}"><span class="pop" style="font-weight: 900; font-size: 15px; color: {{resC}}; text-align: center">{{res}}</span><span style="font-size: 13px; color: #4A3540; background: #FFFFFF; border: 1px solid #E4CBD0; border-radius: 12px; padding: 8px 10px"><b style="color: #9E2244">{{nm}} яагаад:</b> {{herWhy}}</span><div style="display: flex; gap: 6px"><input value="{{why}}" onInput="{{onWhy}}" placeholder="Та яагаад? (заавал биш)" aria-label="Яагаад" maxlength="50" style="flex: 1; min-width: 0; height: 42px; border-radius: 12px; border: 1px solid #E4CBD0; padding: 0 12px; font-size: 14px; box-sizing: border-box"><button onClick="{{sayWhy}}" style="height: 42px; padding: 0 12px; border-radius: 12px; border: 0; background: #2B1A22; color: #FFFFFF; font-weight: 900; cursor: pointer">Хэлэх</button></div><sc-if value="{{hasSaid}}"><span class="pop" style="font-size: 13px; color: #1D4BB0; font-weight: 800">Та: «{{said}}»</span></sc-if><button onClick="{{next}}" style="height: 46px; border-radius: 14px; border: 0; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 15px; cursor: pointer">{{nextT}}</button><sc-if value="{{same}}"><span class="hbx" style="position: absolute; left: 50%; top: 160px"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg></span></sc-if></sc-if></sc-if><sc-if value="{{end}}"><div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0 4px; text-align: center"><span style="font-size: 44px; font-weight: 900; color: #D63A5E; line-height: 1">{{score}}</span><span style="font-weight: 900; font-size: 16px">{{verdict}}</span><span style="width: 100%; height: 12px; border-radius: 999px; background: #EDD8DA; overflow: hidden"><span style="display: block; height: 100%; width: {{meter}}; background: linear-gradient(90deg, #FF8FAB, #D63A5E); border-radius: 999px; transition: width .8s"></span></span><span style="font-size: 12px; color: #7A5C66">Санал нийлээгүй асуултаа ярилцаарай: тэнд л хамгийн сонирхолтой түүх бий.</span><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%"><button onClick="{{again}}" style="height: 46px; border-radius: 14px; border: 1px solid #E4CBD0; background: #FFFFFF; font-weight: 900; cursor: pointer">Дахин</button><a href="Close.dc.html" style="height: 46px; border-radius: 14px; background: #2B1A22; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-weight: 900">Болзоо руу</a></div></div></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p);
+  this.Q = [['Хэн нь илүү их мөнгө олдог вэ?', 0, 'Би 2 ажил хийдэг', 'Flex'], ['Хэн нь илүү хоол сайн хийдэг вэ?', 1, 'Би 3 жил тогооч байсан', ''], ['Хэн нь илүү хоцордог вэ?', 0, 'Чи лав биш шүү', ''], ['Хэн нь илүү олон улс орсон бэ?', 1, 'Би 9 улс явсан', 'Flex'], ['Хэн нь түрүүлж «Хайртай» гэх вэ?', 0, 'Чи ичимхий юм шиг', '']];
+  this.state = { i: 0, me: -1, score: 0, why: '', said: '' }; }
+componentWillUnmount() { clearTimeout(this.t); }
+renderVals() {
+  const st = this.state, q = this.Q[Math.min(st.i, 4)], end = st.i >= 5, ans = st.me >= 0, same = ans && st.me === q[1];
+  const pick = (w) => () => { if (ans) return; this.setState({ me: w, score: st.score + (w === q[1] ? 1 : 0) }); };
+  const next = () => this.setState({ i: st.i + 1, me: -1, why: '', said: '' });
+  const N = ['Та', 'Сараа'];
+  return {
+    playing: !end, end: end, q: q[0], flex: q[3] === 'Flex', herWhy: '«' + q[2] + '»', why: st.why, onWhy: (e) => this.setState({ why: e.target.value }), sayWhy: () => this.setState({ said: st.why.trim() || '…' }), said: st.said, hasSaid: !!st.said, next: next, nextT: st.i >= 4 ? 'Дүн харах' : 'Дараагийн асуулт', step: Math.min(st.i + 1, 5) + '/5',
+    bMe: pick(0), bHer: pick(1),
+    meBg: st.me === 0 ? '#3F6FC9' : '#FFFFFF', meC: st.me === 0 ? '#FFFFFF' : '#1D4BB0',
+    herBg: st.me === 1 ? '#D63A5E' : '#FFFFFF', herC: st.me === 1 ? '#FFFFFF' : '#9E2244',
+    ans: ans, res: same ? 'Санал нэг! Хоёулаа «' + N[q[1]] + '» гэлээ' : 'Сараа «' + N[q[1]] + '» гэж сонгосон', resC: same ? '#2E7D5B' : '#B3263F', same: same, rk: 'r' + st.i,
+    dots: [0, 1, 2, 3, 4].map((d) => ({ k: 'd' + d, c: d < st.i ? '#D63A5E' : (d === st.i ? '#2B1A22' : '#E4CBD0') })),
+    score: st.score + '/5', verdict: st.score >= 4 ? 'Та хоёр бие биеэ гайхалтай ойлгож байна!' : (st.score >= 2 ? 'Сайхан эхлэл! Илүү ярилцаарай' : 'Та хоёрт танилцах зүйл их байна'),
+    meter: (st.score * 20) + '%', again: () => this.setState({ i: 0, me: -1, score: 0, why: '', said: '' }),
+  };
+}
+}
+</script>
+</body>
+</html>

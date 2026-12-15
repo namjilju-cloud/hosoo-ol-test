@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>2 үнэн, 1 худал</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Nunito',system-ui,sans-serif}
+a{color:#C42F55}a:hover{color:#9E2244}
+button,input,select,textarea{font-family:inherit}
+@keyframes up{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+.up{animation:up .35s cubic-bezier(.2,.9,.3,1) both}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
+.pop{animation:pop .55s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}.pl{animation:pulse 1.4s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shk{animation:shake .35s ease 2}
+@keyframes hb{0%{transform:translateY(10px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-60px) scale(1.2);opacity:0}}.hbx{animation:hb 1.2s ease-out both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: transparent; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
+  
+  <div class="up" role="dialog" style="position: absolute; left: 0; right: 0; bottom: 0; background: #FBF3F2; border-radius: 26px 26px 0 0; padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -6px 20px rgba(43,26,34,0.12)"><span style="align-self: center; width: 40px; height: 5px; border-radius: 999px; background: #E4CBD0"></span><sc-if value="{{guess}}"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 900; font-size: 18px">2 үнэн, 1 худал</span><span style="font-size: 12px; color: #7A5C66">{{nm}} өөрийнхөө тухай бичлээ</span></span><span style="font-size: 12px; font-weight: 900; color: #9E2244; background: #FDE3E8; border-radius: 999px; padding: 3px 10px">1/2</span><a href="Close.dc.html" aria-label="Хаах" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E4CBD0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a></div><span style="font-size: 14px; font-weight: 800">Аль нь худал вэ? Дарж таа.</span><sc-for list="{{cards}}" as="c" key="k" hint-placeholder-count="3"><button onClick="{{c.pick}}" class="{{c.cls}}" style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border-radius: 14px; border: {{c.b}}; background: {{c.bg}}; cursor: pointer; text-align: left; color: #2B1A22"><span style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: #F4E6E6; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 13px">{{c.n}}</span><span style="flex: 1; font-weight: 800; font-size: 15px">{{c.t}}</span><span style="font-size: 11px; font-weight: 900; color: {{c.tagC}}">{{c.tag}}</span></button></sc-for><sc-if value="{{done}}"><span class="pop" style="font-weight: 900; font-size: 15px; color: {{resC}}; text-align: center; line-height: 1.4">{{res}}</span><sc-if value="{{right}}"><span class="hbx" style="position: absolute; right: 60px; top: 40px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg></span></sc-if><button onClick="{{toWrite}}" style="height: 50px; border-radius: 16px; border: 0; background: #D63A5E; color: #FFFFFF; font-weight: 900; font-size: 16px; cursor: pointer">Одоо таны ээлж</button></sc-if><sc-if value="{{notDone}}"><span style="font-size: 12px; color: #7A5C66; text-align: center">Яриад асууж болно. {{nm}} хариултаа хэлэхгүй!</span></sc-if></sc-if><sc-if value="{{write}}"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 900; font-size: 18px">2 үнэн, 1 худал</span><span style="font-size: 12px; color: #7A5C66">Өөрийнхөө тухай 3 зүйл бич</span></span><span style="font-size: 12px; font-weight: 900; color: #9E2244; background: #FDE3E8; border-radius: 999px; padding: 3px 10px">2/2</span><a href="Close.dc.html" aria-label="Хаах" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid #E4CBD0; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a></div><div style="display: flex; gap: 6px; align-items: center"><input value="{{m0}}" onInput="{{on0}}" placeholder="Жишээ нь: Би өөрийн байртай" aria-label="1-р зүйл" maxlength="50" style="flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid #E4CBD0; padding: 0 12px; font-size: 14px; box-sizing: border-box"><button onClick="{{l0}}" style="height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid #E4CBD0; background: {{lb0}}; color: {{lc0}}; font-weight: 900; font-size: 12px; cursor: pointer">Худал</button></div><div style="display: flex; gap: 6px; align-items: center"><input value="{{m1}}" onInput="{{on1}}" placeholder="Би 3 улсад ажиллаж байсан" aria-label="2-р зүйл" maxlength="50" style="flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid #E4CBD0; padding: 0 12px; font-size: 14px; box-sizing: border-box"><button onClick="{{l1}}" style="height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid #E4CBD0; background: {{lb1}}; color: {{lc1}}; font-weight: 900; font-size: 12px; cursor: pointer">Худал</button></div><div style="display: flex; gap: 6px; align-items: center"><input value="{{m2}}" onInput="{{on2}}" placeholder="Би хоол маш сайн хийдэг" aria-label="3-р зүйл" maxlength="50" style="flex: 1; min-width: 0; height: 44px; border-radius: 12px; border: 1px solid #E4CBD0; padding: 0 12px; font-size: 14px; box-sizing: border-box"><button onClick="{{l2}}" style="height: 44px; padding: 0 10px; border-radius: 12px; border: 1px solid #E4CBD0; background: {{lb2}}; color: {{lc2}}; font-weight: 900; font-size: 12px; cursor: pointer">Худал</button></div><div style="display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px"><sc-for list="{{tpls}}" as="t" key="k" hint-placeholder-count="8"><button onClick="{{t.use}}" style="flex-shrink: 0; height: 32px; padding: 0 10px; border-radius: 999px; border: 0; background: #FFF6DA; color: #6B4E00; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap">{{t.t}}</button></sc-for></div><span style="font-size: 12px; color: #7A5C66">Загвар дарвал бөглөгдөнө. Нэгийг нь «Худал» гэж тэмдэглэ. Хаяг, дугаар бүү бич.</span><button onClick="{{send}}" style="height: 50px; border-radius: 16px; border: 0; background: {{sendBg}}; color: #FFFFFF; font-weight: 900; font-size: 16px; cursor: pointer">{{nm}}-д илгээх</button></sc-if><sc-if value="{{sent}}"><div class="pop" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 0; text-align: center"><svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.4 2.5C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z" fill="#D63A5E"/></svg><span style="font-weight: 900; font-size: 18px">Илгээлээ!</span><span style="font-size: 14px; color: #7A5C66">{{nm}} таамаглаж байна… Ярьсаар байгаарай.</span><a href="Close.dc.html" style="margin-top: 6px; height: 46px; padding: 0 22px; border-radius: 14px; background: #2B1A22; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; font-weight: 900">Болзоо руу буцах</a></div></sc-if></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.S = ['Би өөрийн кофе шоптой', 'Би 4 хэлээр ярьдаг', 'Би морь унаж чаддаггүй']; this.LIE = 1;
+  this.T = ["Би ___ -д ажилладаг", "Би өөрийн бизнестэй", "Би өөрийн байртай", "Би ___ машинтай", "Би ___ улсад очсон", "Би ___ хэлээр ярьдаг", "Би ___ тоглож чадна", "Би хоол маш сайн хийдэг"]; this.state = { pick: -1, mine: ['', '', ''], lie: -1, phase: 'guess' }; }
+renderVals() {
+  const st = this.state, done = st.pick >= 0, right = st.pick === this.LIE;
+  return {
+    guess: st.phase === 'guess', write: st.phase === 'write', sent: st.phase === 'sent',
+    cards: this.S.map((t, i) => {
+      const isLie = i === this.LIE, mine = st.pick === i;
+      return { k: 'c' + i, t: t, n: String(i + 1), pick: () => { if (!done) this.setState({ pick: i }); },
+        bg: !done ? '#FFFFFF' : (isLie ? '#FDE3E8' : '#E3F3EA'), b: mine ? '2px solid #2B1A22' : '1px solid #E4CBD0',
+        tag: !done ? '' : (isLie ? 'ХУДАЛ' : 'Үнэн'), tagC: isLie ? '#B3263F' : '#2E7D5B', cls: done && mine && !right ? 'shk' : (done && isLie ? 'pop' : '') };
+    }),
+    done: done, notDone: !done,
+    res: right ? 'Зөв таалаа! Та Сараад сайн танигдаж эхэлжээ' : 'Хуурууллаа! Сараа 2 хэл мэддэг. Кофе шоптой нь үнэн, асууж үзээрэй!',
+    resC: right ? '#2E7D5B' : '#B3263F', right: right,
+    toWrite: () => this.setState({ phase: 'write' }),
+    m0: st.mine[0], m1: st.mine[1], m2: st.mine[2],
+    on0: (e) => { const m = st.mine.slice(); m[0] = e.target.value; this.setState({ mine: m }); },
+    on1: (e) => { const m = st.mine.slice(); m[1] = e.target.value; this.setState({ mine: m }); },
+    on2: (e) => { const m = st.mine.slice(); m[2] = e.target.value; this.setState({ mine: m }); },
+    lb0: st.lie === 0 ? '#2B1A22' : '#FFFFFF', lc0: st.lie === 0 ? '#FFFFFF' : '#7A5C66', l0: () => this.setState({ lie: 0 }),
+    lb1: st.lie === 1 ? '#2B1A22' : '#FFFFFF', lc1: st.lie === 1 ? '#FFFFFF' : '#7A5C66', l1: () => this.setState({ lie: 1 }),
+    lb2: st.lie === 2 ? '#2B1A22' : '#FFFFFF', lc2: st.lie === 2 ? '#FFFFFF' : '#7A5C66', l2: () => this.setState({ lie: 2 }),
+    tpls: this.T.map((t, j) => ({ k: 't' + j, t: t, use: () => { const m = st.mine.slice(); const e = m.findIndex((x) => !x.trim()); m[e < 0 ? 2 : e] = t; this.setState({ mine: m }); } })),
+    ready: st.mine.every((x) => x.trim().length > 2) && st.lie >= 0,
+    sendBg: st.mine.every((x) => x.trim().length > 2) && st.lie >= 0 ? '#D63A5E' : '#E4CBD0',
+    send: () => { if (st.mine.every((x) => x.trim().length > 2) && st.lie >= 0) this.setState({ phase: 'sent' }); },
+  };
+}
+}
+</script>
+</body>
+</html>
