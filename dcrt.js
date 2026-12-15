@@ -58,8 +58,10 @@ const DC = (() => {
   }
 
   function morph(a, b) {
-    const ac = [...a.childNodes], bc = [...b.childNodes];
+    let ac = [...a.childNodes]; const bc = [...b.childNodes];
     for (let i = 0; i < bc.length; i++) {
+      const yk = bc[i].nodeType === 1 && bc[i].getAttribute('data-k');
+      if (yk && !(ac[i] && ac[i].nodeType === 1 && ac[i].getAttribute('data-k') === yk)) { const f = ac.find((n, j) => j > i && n.nodeType === 1 && n.getAttribute('data-k') === yk); if (f) { a.insertBefore(f, ac[i] || null); ac = [...a.childNodes]; } }
       const x = ac[i], y = bc[i];
       if (!x) { a.appendChild(y.cloneNode(true)); continue; }
       if (x.nodeType !== y.nodeType || (x.nodeType === 1 && x.tagName !== y.tagName)) { a.replaceChild(y.cloneNode(true), x); continue; }

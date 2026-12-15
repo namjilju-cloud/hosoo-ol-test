@@ -35,6 +35,7 @@ function connect() {
     { const un = (S.friends || []).reduce((n, f) => n + (f.unread || 0), 0); if (un > (ui.lastUn || 0)) notify('Шинэ мессеж', 'Найзаас тань мессеж ирлээ'); ui.lastUn = un; }
     if (S.room && S.room.phase === 'reveal' && S.room.match && ui.notMatch !== S.room.id) { maybeAskNotify(S.room.match.nm); ui.notMatch = S.room.id; notify('Match!', `${S.room.match.nm} та хоёр бие биеэ сонголоо`); }
     if (S.speed && S.speed.ph === 'match' && ui.notSp !== (S.speed.last || {}).t) { ui.notSp = (S.speed.last || {}).t; notify('Match!', `Хурдан танилцад ${(S.speed.last || {}).with} та хоёр зүрх дарлаа`); }
+    { const g = S.me && S.me.giftIn; if (g && g.id !== store.get('giftSeen') && !ui.gpOn) showGift(g); }
     ui.prevScene = S.scene;
     if (S.flash && S.flash.t !== ui.flashT) { ui.flashT = S.flash.t; toast(S.flash.m); }
     const m = S.me; if (m && m.nm) { const old = store.get('save') || {}; store.set('save', { ...old, nm: m.nm, g: m.g, hearts: m.hearts, keys: m.keys, freeDates: m.freeDates, stats: m.stats, lastDaily: m.lastDaily, profile: m.profile, keep: m.keep }); }
@@ -43,8 +44,27 @@ function connect() {
 }
 
 // ---------- scaling the 390×844 phone frame ----------
-function fit() { const w = document.body.classList.contains('wide'), k = w ? Math.min(window.innerWidth / 1280, window.innerHeight / 800) : Math.min(window.innerWidth / 390, window.innerHeight / 844); document.documentElement.style.setProperty('--k', Math.min(k, 1.4)); }
+let baseH = window.innerHeight;
+const typing = () => { const h = document.activeElement, e = h && h.shadowRoot ? h.shadowRoot.activeElement : h; return !!e && /^(INPUT|TEXTAREA)$/.test(e.tagName) && !['checkbox', 'radio', 'range'].includes(e.type) ? e : null; };
+function fit() {
+  const w = document.body.classList.contains('wide'), vv = window.visualViewport, kb = !w && typing();
+  if (!kb) baseH = window.innerHeight;
+  const H = kb ? baseH : window.innerHeight;
+  const k = Math.min(w ? Math.min(window.innerWidth / 1280, H / 800) : Math.min(window.innerWidth / 390, H / 844), 1.4);
+  let ty = 0;
+  if (kb) {
+    const visTop = vv ? vv.offsetTop : 0, visH = vv ? vv.height : window.innerHeight, st = document.getElementById('stage');
+    const cur = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ty')) || 0, r = kb.getBoundingClientRect(), base = st.getBoundingClientRect().top - cur;
+    const top = (r.top - st.getBoundingClientRect().top) / k * k, bot = top + r.height;
+    ty = Math.min(0, visTop + visH - 844 * k);
+    if (base + ty + top < visTop + 8) ty = Math.min(0, Math.max(visTop + visH - (base + bot) - 12, visTop + 8 - (base + top)));
+    window.scrollTo(0, 0);
+  }
+  document.documentElement.style.setProperty('--k', k); document.documentElement.style.setProperty('--ty', ty + 'px');
+}
 window.addEventListener('resize', fit); fit();
+if (window.visualViewport) { visualViewport.addEventListener('resize', fit); visualViewport.addEventListener('scroll', fit); }
+document.addEventListener('focusin', () => setTimeout(fit, 50)); document.addEventListener('focusout', () => setTimeout(fit, 120));
 
 // ---------- screens ----------
 const mount = new DC.Mount($('#screen'));
@@ -56,7 +76,7 @@ function chooseScreen() {
   if (S.maint) return { name: 'Maintenance', live: () => { const d = new Date(S.maint.until); return { at: String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'), left: (ms => `${Math.floor(ms / 3600000)}:${String(Math.floor(ms / 60000) % 60).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`)(Math.max(0, S.maint.until - srvNow())) }; } };
   if (S.full) return { name: 'ServerFull', live: () => ({ n: S.full, w: Math.max(5, 100 - S.full * 5) + '%', done: false, wait: true }) };
   if (ui.devBusy) return { name: 'LoginDevice', live: () => ui.devBusy };
-  if (location.hash === '#admin' && !ui.adminSeen && me.nm && !ui.flow) { ui.adminSeen = true; ui.page = 'Admin'; }
+  if (location.hash === '#admin' && !ui.adminSeen && me.nm && !ui.flow) { ui.adminSeen = true; ui.page = 'Admin'; if (ui.adminSimple == null) ui.adminSimple = window.innerWidth < 900; }
   if (ui.u18) return { name: 'Under18' };
   if (!me.nm || !me.g || ui.flow) {
     const f = ui.flow || 'welcome';
@@ -77,6 +97,7 @@ function chooseScreen() {
   if (ui.page === 'PrivateRoom') return { name: 'PrivateRoom', live: () => { const c = ui.pcode || ''; const v = { typed: (e, el) => { ui.pcode = el.value.replace(/\D/g, '').slice(0, 6); render(true); } }; for (let i = 0; i < 6; i++) v['d' + i] = c[i] || ''; return v; } };
   if (S.me.ageCheck && S.scene === 'home') { if (ui.page === 'VerifySelfie') return { name: 'VerifySelfie', live: selfieVals }; return { name: 'AgeCheck' }; }
   if (ui.page === 'Admin' && me.admin && !ui.adminSimple) { const tab = ui.adminTab || 'AdminDash'; return { name: tab, key: tab, logic: false, live: tab === 'AdminDash' ? admDashVals : tab === 'AdminReports' ? admRepVals : admUserVals }; }
+  if (ui.page === 'Blocked') return { legacy: 'Blocked' };
   if (ui.page === 'SkinShop') return { name: 'SkinShop', live: skinVals };
   if (ui.page === 'Prime') return { name: 'Prime' };
   if (ui.page === 'VerifyIntro') return { name: 'VerifyIntro' };
@@ -171,10 +192,10 @@ function queueVals() {
 const SHIRT = ['#2B63E0', '#8E7CC3', '#2E9E6B', '#D63A5E', '#E0A100', '#3F6FC9', '#C8323C', '#1F8A9E'];
 const hsh = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 function parkChar(p, me) {
-  const k = me ? 1.15 : 1, col = SHIRT[hsh(p.uid) % SHIRT.length], hair = p.g === 'f' ? ['#5A3A2E', '#7A4E35', '#3B2A44'][hsh(p.uid) % 3] : '#2B1A22';
+  const k = me ? 1.15 : 1, skc = me ? S.me.sc : p.sc, col = skc && skc.deel ? skc.deel : SHIRT[hsh(p.uid) % SHIRT.length], hair = p.g === 'f' ? ['#5A3A2E', '#7A4E35', '#3B2A44'][hsh(p.uid) % 3] : '#2B1A22';
   const ring = me ? `<ellipse class="gr" cx="0" cy="2" rx="${24 * k}" ry="${7 * k}" fill="none" stroke="${p.g === 'f' ? '#FF8FAD' : '#7DB2FF'}" stroke-width="3"/>` : '';
   const back = p.g === 'f' ? `<rect x="${-13 * k}" y="${-50 * k}" width="${26 * k}" height="${30 * k}" rx="${12 * k}" fill="${hair}"/>` : '';
-  return `<g style="transform: translate(${p.x}px, ${p.y}px); transition: transform .5s ease-out"><g class="bob">${ring}<ellipse cx="0" cy="2" rx="${18 * k}" ry="${5 * k}" fill="rgba(0,0,0,0.18)"/>${back}<rect x="${-7 * k}" y="${-18 * k}" width="${6 * k}" height="${18 * k}" rx="${3 * k}" fill="#3B2A44"/><rect x="${1 * k}" y="${-18 * k}" width="${6 * k}" height="${18 * k}" rx="${3 * k}" fill="#3B2A44"/><rect x="${-12 * k}" y="${-40 * k}" width="${24 * k}" height="${26 * k}" rx="${9 * k}" fill="${col}"/><circle cx="0" cy="${-50 * k}" r="${12 * k}" fill="#F5D0B5"/><path d="M${-12 * k} ${-52 * k} Q${-11 * k} ${-64 * k} 0 ${-64 * k} Q${11 * k} ${-64 * k} ${12 * k} ${-52 * k} Q${5 * k} ${-58 * k} 0 ${-57 * k} Q${-6 * k} ${-58 * k} ${-12 * k} ${-52 * k}Z" fill="${hair}"/></g></g>`;
+  return `<g data-k="${esc(p.uid)}" style="transform: translate(${p.x}px, ${p.y}px); transition: transform .5s ease-out"><g class="bob">${ring}<ellipse cx="0" cy="2" rx="${18 * k}" ry="${5 * k}" fill="rgba(0,0,0,0.18)"/>${back}<rect x="${-7 * k}" y="${-18 * k}" width="${6 * k}" height="${18 * k}" rx="${3 * k}" fill="#3B2A44"/><rect x="${1 * k}" y="${-18 * k}" width="${6 * k}" height="${18 * k}" rx="${3 * k}" fill="#3B2A44"/><rect x="${-12 * k}" y="${-40 * k}" width="${24 * k}" height="${26 * k}" rx="${9 * k}" fill="${col}"/><circle cx="0" cy="${-50 * k}" r="${12 * k}" fill="#F5D0B5"/><path d="M${-12 * k} ${-52 * k} Q${-11 * k} ${-64 * k} 0 ${-64 * k} Q${11 * k} ${-64 * k} ${12 * k} ${-52 * k} Q${5 * k} ${-58 * k} 0 ${-57 * k} Q${-6 * k} ${-58 * k} ${-12 * k} ${-52 * k}Z" fill="${hair}"/></g></g>`;
 }
 function walkTo(x, y) { post({ t: 'move', x: Math.round(x), y: Math.round(y) }); }
 function qLongVals(v, inst) {
@@ -203,7 +224,7 @@ function quizVals() {
   const opts = Q.a.map((t, k) => { const on = Q.mine === k, right = Q.rv && k === Q.c, wrong = Q.rv && on && k !== Q.c;
     return { text: t, letter: Lt[k], on: on ? 'true' : 'false', pick: () => !Q.rv && Q.mine === null && post({ t: 'quiz', v: k }), bg: right ? '#E3F3EA' : wrong ? '#FBE3E6' : on ? '#FFE3EA' : '#FFFFFF',
       border: right ? '2px solid #2E9E6B' : wrong ? '2px solid #B3263F' : on ? '2px solid #D63A5E' : '1px solid #E4CBD0', letterBg: right ? '#2E9E6B' : on ? '#D63A5E' : '#EDD8DA', letterColor: right || on ? '#FFFFFF' : '#9E2244', tag: right ? 'Зөв' : wrong ? 'Буруу' : '', tagColor: right ? '#2E7D5B' : '#B3263F' }; });
-  return { qn: '', secs: s, question: Q.q, pct: Q.rv ? 0 : Math.round(s / 30 * 100), opts, players: lgPlayers(Q.players, 'Хамгийн ухаантай'),
+  return { qn: '', secs: s, question: Q.q, pct: Q.rv ? 0 : Math.round(s / 8 * 100), opts, players: lgPlayers(Q.players, 'Хамгийн ухаантай'),
     status: Q.rv ? (Q.mine === Q.c ? 'Зөв! +1 оноо' : Q.mine === null ? 'Хариулж амжсангүй' : 'Дараагийн асуултад амжилт') : Q.mine === null ? `${Q.players.length} хүнээс ${Q.answered} нь хариулсан` : 'Хариулт илгээгдлээ · бусдыг хүлээж байна' };
 }
 function lprofVals() {
@@ -213,12 +234,12 @@ function lprofVals() {
     freq: () => !p.fr && !sent && post({ t: 'freq', to: p.uid, src: 'Хүлээлгийн өрөөнөөс' }) };
 }
 function hgiftVals() {
-  const p = (S.queue && (S.queue.people || []).find(x => x.uid === ui.hgift)) || (S.date && S.date.withId === ui.hgift ? { uid: ui.hgift, nm: S.date.with, g: S.date.wg } : { nm: '—' });
-  const [bg, fg] = GBG[p.g] || GBG.f, A = [100, 500, 1000, 5000], amt = ui.hgAmt || 1000, ok = amt <= S.me.hearts;
+  const cf = ui.hgChat && fr(ui.hgift), p = cf ? { uid: cf.uid, nm: cf.nm, g: cf.g } : (S.queue && (S.queue.people || []).find(x => x.uid === ui.hgift)) || (S.date && S.date.withId === ui.hgift ? { uid: ui.hgift, nm: S.date.with, g: S.date.wg } : { nm: '—' });
+  const [bg, fg] = GBG[p.g] || GBG.f, A = cf ? [100, 500, 1000] : [100, 500, 1000, 5000], amt = Math.min(ui.hgAmt || (cf ? 100 : 1000), cf ? 1000 : 5000), ok = amt <= S.me.hearts;
   return { l: ini(p.nm), fg, nm: p.nm, chips: A.map(x => ({ t: fmt(x), on: x === amt ? 'true' : 'false', bg: x === amt ? '#D63A5E' : '#FFFFFF', c: x === amt ? '#FFFFFF' : '#2B1A22', b: x === amt ? '0' : '1px solid #E4CBD0', pick: () => { ui.hgAmt = x; render(true); } })),
     amt: fmt(amt), fee: fmt(Math.round(amt * .2)), gets: fmt(Math.round(amt * .8)), bal: fmt(S.me.hearts), balCls: '', btn: ok ? fmt(amt) + ' зүрх илгээх' : 'Зүрх хүрэлцэхгүй', btnBg: ok ? '#D63A5E' : '#C9B3BA',
-    send: () => { if (!ok) return; post({ t: 'hgift', to: p.uid, amt }); ui.hgSent = { n: Math.round(amt * .8), t: Date.now() }; render(true); },
-    showSent: !!(ui.hgSent && Date.now() - ui.hgSent.t < 2500), sentT: `${p.nm}-д ${fmt(ui.hgSent ? ui.hgSent.n : 0)} зүрх очлоо!`, flyCls: 'fly1' };
+    send: () => { if (!ok) return; post({ t: cf ? 'cgift' : 'hgift', to: p.uid, amt }); ui.hgSent = { n: Math.round(amt * .8), t: Date.now() }; render(true); },
+    sub: cf ? 'Чатаар · найздаа' : S.date ? 'Болзооны үеэр' : 'Хүлээлгийн өрөөнд', showSent: !!(ui.hgSent && Date.now() - ui.hgSent.t < 2500), sentT: `${p.nm}-д ${fmt(ui.hgSent ? ui.hgSent.n : 0)} зүрх очлоо!`, flyCls: 'fly1' };
 }
 function emotesVals() {
   const me = S.me, own = me.emotesOwned || [], v = { me: me.nm, active: ui.emoteAt && Date.now() - ui.emoteAt < 3000 };
@@ -234,13 +255,19 @@ function lobbyVals() {
   const need = !needM && !needF ? 'Бүрдлээ! Эхэлж байна…' : [needM ? needM + ' эр' : '', needF ? needF + ' эм' : ''].filter(Boolean).join(', ') + ' ирэхэд эхэлнэ';
   return { people: ppl.map(p => parkChar(p, p.uid === S.me.uid)).join(''),
     tags: ppl.map(p => ({ go: () => { if (p.uid !== S.me.uid) { ui.lprof = p.uid; render(true); } }, x: p.x, y: p.y + 8, nm: p.uid === S.me.uid ? p.nm + ' (Та)' : p.nm, bg: p.uid === S.me.uid ? 'rgba(214,58,94,0.92)' : 'rgba(0,0,0,0.38)', dot: p.g === 'f' ? '#FF8FAD' : '#7DB2FF' })),
-    bubbles: ppl.filter(p => p.bubble || p.emote >= 0).map(p => ({ x: Math.min(250, Math.max(8, p.x - 20)), y: p.y - 112, m: p.emote >= 0 ? EMO[p.emote] : p.bubble })),
+    bubbles: ppl.filter(p => p.bubble || p.emote >= 0).map(p => ({ k: p.uid + ':' + (p.emote >= 0 ? 'e' + p.emote : p.bubble), x: Math.min(250, Math.max(8, p.x - 20)), y: p.y - 112, m: p.emote >= 0 ? EMO[p.emote] : p.bubble })),
     cnt: `${q.m + q.f}/${q.per * 2}`, m: q.m, f: q.f, c1: lead(q.lg && q.lg.luck.players, 'Азтай'), c2: lead(q.lg && q.lg.quiz.players, 'Ухаантай'),
     need: wait > 0 && (needM || needF) ? `${need} · бот ${Math.ceil(wait / 1000)}с` : need, rangeLabel: 'Газар дээр дарж алхаарай',
     ...(q.party ? { need: q.host ? (n2 >= 2 ? `Код ${q.code} · ${n2} хүн · Эхлүүлэх ›` : `Код ${q.code} · найзуудаа урь`) : `Код ${q.code} · ${n2} хүн · эзэн эхлүүлнэ`, cnt: `${n2}/10`, c1: lead(q.lg && q.lg.luck.players, 'Азтай'), c2: lead(q.lg && q.lg.quiz.players, 'Ухаантай') } : {}),
-    walk: (e, el) => { const r = el.getBoundingClientRect(); walkTo((e.clientX - r.left) / r.width * 390, (e.clientY - r.top) / r.height * 844); },
-    joy: (e, el) => { const r = el.getBoundingClientRect(); const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), l = Math.hypot(dx, dy) || 1;
-      ui.joy = [dx / l * 14, dy / l * 14]; setTimeout(() => { ui.joy = null; render(true); }, 300); walkTo(me.x + dx / l * 50, me.y + dy / l * 50); },
+    walk: (e, el) => { if (Date.now() - (ui.joyT || 0) < 1500 || ui.joy) return; const r = el.getBoundingClientRect(); walkTo((e.clientX - r.left) / r.width * 390, (e.clientY - r.top) / r.height * 844); },
+    joy: (e, el) => { ui.joyT = Date.now(); if (e.preventDefault) e.preventDefault(); const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dir = ev => { const dx = ev.clientX - cx, dy = ev.clientY - cy, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+      let d = dir(e), pos = [me.x, me.y]; ui.joy = [d[0] * 14, d[1] * 14]; render(true);
+      const step = () => { pos = [Math.max(20, Math.min(370, pos[0] + d[0] * 34)), Math.max(345, Math.min(600, pos[1] + d[1] * 34))]; walkTo(pos[0], pos[1]); };
+      step(); clearInterval(ui.joyIv); ui.joyIv = setInterval(step, 220);
+      const mv = ev => { d = dir(ev); ui.joy = [d[0] * 14, d[1] * 14]; };
+      const up = () => { clearInterval(ui.joyIv); ui.joyT = Date.now(); setTimeout(() => { ui.joy = null; render(true); }, 0); removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); render(true); };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up); },
     jx: ui.joy ? ui.joy[0] : 0, jy: ui.joy ? ui.joy[1] : 0, send: () => sendMsg() };
 }
 // ----- мини тоглоом (дизайн) -----
@@ -273,7 +300,7 @@ function tPairVals() {
   const opp = r.players.filter(x => x.g !== S.me.g), spinning = el < 2000;
   const nm = spinning ? (opp[Math.floor(el / 140) % opp.length] || {}).nm : p.partner;
   return { round: r.round, rounds: r.rounds, spin: spinning ? 'Сугалж байна…' : 'Таны хос', nm, done: !spinning, op: spinning ? 0.25 : 1, hop: spinning ? 'ch a-idle' : 'ch a-hearts',
-    lsvg: mySvg(), rsvg: charSvg(p.pg || (S.me.g === 'm' ? 'f' : 'm')), gname: gm.name, gdesc: (gm.both ? 'Хамтдаа · ' : '') + Math.round(gm.dur / 1000) + ' сек · ' + gm.sub,
+    lsvg: mySvg(), rsvg: svgOf(r.players.find(x => x.uid === p.partnerId) || { g: p.pg || (S.me.g === 'm' ? 'f' : 'm') }), gname: gm.name, gdesc: (gm.both ? 'Хамтдаа · ' : '') + Math.round(gm.dur / 1000) + ' сек · ' + gm.sub,
     others: (r.game.board || []).filter(b => b.mid !== S.me.uid && b.fid !== S.me.uid).map(b => ({ m: b.m, f: b.f })), cd: secs(r.end) };
 }
 function tLists(r) {
@@ -287,14 +314,14 @@ function tBetweenVals() {
   const say = m => post({ t: 'chat', m });
   const said = (r.chat || []).filter(c => c.uid === S.me.uid || c.uid === pid).slice(-3).map(c => ({ nm: c.me ? 'Та' : c.nm, m: c.m, col: c.me ? '#1D4BB0' : '#C42F55' }));
   const last = r.round >= r.rounds;
-  return { round: r.round, rounds: r.rounds, title: (my.pct || 0) >= 100 ? 'Сайн тогллоо!' : 'Раунд дууслаа', msvg: mySvg(), psvg: charSvg(pp.g || (S.me.g === 'm' ? 'f' : 'm')),
+  return { round: r.round, rounds: r.rounds, title: (my.pct || 0) >= 100 ? 'Сайн тогллоо!' : 'Раунд дууслаа', msvg: mySvg(), psvg: svgOf(pp.uid ? pp : { g: S.me.g === 'm' ? 'f' : 'm' }),
     who: `Та + ${pnm || '—'} · ${h.gname}`, pts: '+' + fmt(my.score || 0), det: (my.pct || 0) >= 100 ? `100% · ${((my.left || 0) / 1000).toFixed(1)} сек үлдсэн` : `${my.pct || 0}% · хугацаа дууссан`,
     talk: `${pnm || 'Хостойгоо'} ярилцах · ${mmss(r.end - srvNow())}`, q0: () => say('Хаха, сайн байлаа'), q1: () => say('Чи их хурдан юм'), q2: () => say('Дахиад тоглоё'), said,
     ...tLists(r), next: last ? `Эцсийн дүн · ${mmss(r.end - srvNow())}` : `Раунд ${r.round + 1} · шинэ хос сугална ${mmss(r.end - srvNow())}`, foot: last ? 'Дараа нь таалагдсан хүнээ нууцаар сонгоно' : `${r.rounds}-р раундын дараа эцсийн дүн гарна` };
 }
 function tFinalVals() {
   const r = R(), all = r.players.slice().sort((a, b) => b.sc - a.sc), nmOf = p => p ? (p.uid === S.me.uid ? 'Та' : p.nm) : '';
-  return { ...tLists(r), p1: nmOf(all[0]), p2: nmOf(all[1]), p3: nmOf(all[2]), p1svg: all[0] ? charSvg(all[0].g) : '', p2svg: all[1] ? charSvg(all[1].g) : '', p3svg: all[2] ? charSvg(all[2].g) : '', cd: secs(r.end) };
+  return { ...tLists(r), p1: nmOf(all[0]), p2: nmOf(all[1]), p3: nmOf(all[2]), p1svg: svgOf(all[0]), p2svg: svgOf(all[1]), p3svg: svgOf(all[2]), cd: secs(r.end) };
 }
 // ----- room -----
 const R = () => S.room;
@@ -493,7 +520,7 @@ function profileVals() {
     bio: p.bio || 'Өөрийнхөө тухай бичээгүй байна. «Засах» дарж нэмээрэй.', tags: p.interests || [], games: me.stats.games, dates: me.stats.dates, gifts: me.stats.gifts,
     phone: me.registered ? 'Утас холбогдсон · ' + me.phone : 'Утас холбоогүй', copy: () => { try { navigator.clipboard.writeText('#' + me.sid); toast('ID хуулагдлаа'); } catch { toast('#' + me.sid); } },
     edit: () => { ui.sheet = null; ui.editing = true; ui.preset = false; ui.reg = { g: me.g, nm: me.nm, mbti: p.mbti || '', interests: p.interests || [] }; ui.flow = 'reg2'; render(true); },
-    skin: () => soon(), logout: () => logout() };
+    skin: () => { ui.sheet = null; ui.page = 'SkinShop'; render(true); }, logout: () => logout() };
 }
 function logout() { store.set('save', null); store.set('uid', null); store.set('akey', null); location.reload(); }
 function heartsVals() {
@@ -610,7 +637,7 @@ function chatVals() {
   const send = () => { const el = mount.root.querySelector('#cmsg'); const m = (el && el.value || '').trim(); if (!m) return; post({ t: 'dm', to: f.uid, m }); el.value = ''; };
   return { l: ini(f.nm), nm: f.nm, st, sc, bg, fg, prof: () => openProf(f.uid), warn: !store.get('noWarn'), hideWarn: () => { store.set('noWarn', 1); render(true); },
     msgs, noMsg: !msgs.length, hello: `${f.nm}-тэй чатлаж эхлээрэй 👋`, inv: !!inv, invT: inv ? `${f.nm} таныг болзоонд урьсан` : '', invS: inv ? `${hhmm(inv.at)} · ${left24(inv.at)}` : '',
-    accept: () => inv && post({ t: 'dacc', id: inv.id }), heart: () => post({ t: 'dm', to: f.uid, m: '❤️' }), gift: () => toast('Бэлгийг болзооны үеэр өгнө'), send };
+    accept: () => inv && post({ t: 'dacc', id: inv.id }), heart: () => post({ t: 'dm', to: f.uid, m: '❤️' }), gift: () => { ui.hgift = f.uid; ui.hgChat = true; ui.hgSent = null; ui.hgAmt = 100; render(true); }, send };
 }
 function dateHubVals() {
   const me = S.me, ins = (S.invIn || []).filter(i => !(ui.hiddenInv || {})[i.id]), outs = (S.invOut || []);
@@ -630,13 +657,15 @@ function chooseOverlay() {
   if (S && ui.offSince && Date.now() - ui.offSince > 2500) return { name: 'Offline', live: () => ({ t: mmss(Date.now() - ui.offSince) }) };
   if (!S || !S.me || !S.me.nm || ui.flow) return null;
   if (ui.ad) return { name: 'AdReward', live: () => { const t = Math.max(0, 15 - Math.floor((Date.now() - ui.ad) / 1000)); if (!t && !ui.adSent) { ui.adSent = true; setTimeout(() => post({ t: 'adDone' }), 300); } return { n: (S.me.ads || 0) + (t ? 1 : 0), done: !t, tt: t + ' сек', w: ((15 - t) / 15 * 100) + '%' }; } };
+  if (ui.hgChat && ui.hgift && S.scene === 'home') return { name: 'HeartGift', live: hgiftVals };
   if (ui.askNotify) return { name: 'NotifyAsk', live: () => ({ nm: ui.askNotify }) };
   if (S.scene === 'home' && !S.lastDate && ui.page === 'Main' && !ui.sheet && wantInstall()) return { name: 'InstallPrompt' };
   const home = S.scene === 'home' && !S.lastDate;
   if (ui.board) return { name: 'CrownBoard', logicOn: true, live: boardVals };
   if (S.scene === 'queue' && S.queue && (ui.lobby || S.queue.party)) {
     if (ui.lobbyLeave) { const q = S.queue, n = q.m + q.f; return { name: 'LobbyLeave', live: () => ({ a: `${n}/${q.per * 2}`, b: `${n - 1}/${q.per * 2}` }) }; }
-    if (S.queue.idleAt && srvNow() > S.queue.idleAt) return { name: 'LobbyIdle', live: () => ({ secs: String(Math.max(0, 15 - Math.floor((srvNow() - S.queue.idleAt) / 1000))).padStart(2, '0') }) };
+    if (ui.lpanel && S.queue.idleAt && srvNow() > S.queue.idleAt - 30000 && Date.now() - (ui.hereAt || 0) > 20000) { ui.hereAt = Date.now(); post({ t: 'here' }); }
+    if (!ui.lpanel && S.queue.idleAt && srvNow() > S.queue.idleAt) return { name: 'LobbyIdle', live: () => ({ secs: String(Math.max(0, 15 - Math.floor((srvNow() - S.queue.idleAt) / 1000))).padStart(2, '0') }) };
     if (!store.get('lobbyHint')) return { name: 'LobbyHint', logicOn: true };
     if (ui.hgift) return { name: 'HeartGift', live: hgiftVals };
     if (ui.lprof && (S.queue.people || []).some(p => p.uid === ui.lprof)) return { name: 'LobbyProfile', live: lprofVals };
@@ -717,7 +746,7 @@ function navOv(t) {
   else if (sc === 'LobbyIdle') post({ t: 'here' });
   else if (sc === 'LobbyHint') store.set('lobbyHint', 1);
   else if (sc === 'LobbyProfile') { const id = ui.lprof; if (t === 'Close') ui.lprof = null; else if (t === 'Wave') { post({ t: 'emote', v: 0 }); ui.lprof = null; } else if (t === 'Gift') { ui.hgift = id; ui.hgSent = null; } else if (t === 'Report') { ui.report = id; ui.repWhy = null; ui.repBlock = false; ui.reportDone = null; ui.lprof = null; } }
-  else if (sc === 'HeartGift') { ui.hgift = null; }
+  else if (sc === 'HeartGift') { ui.hgift = null; ui.hgChat = false; }
   else if (sc === 'LobbyLuck' || sc === 'LobbyQuiz' || sc === 'LobbyEmotes') { ui.lpanel = null; }
   else if (sc === 'DateExtend') { ui.dpanel = null; if (t === 'Extend') { if (S.me.hearts >= 500) post({ t: 'extend' }); else ui.dpanel = 'TopUp'; } }
   else if (sc === 'DateTopUp') { if (t === 'Pay') toast('QPay тестийн дараа холбогдоно'); ui.dpanel = null; }
@@ -745,9 +774,19 @@ function renderOv() {
 // Утасны «буцах» товч: тоглолтын үеэр гарах эсэхийг асууна
 let histArmed = false;
 function armBack() { if (S && S.scene === 'room' && !histArmed) { history.pushState({ g: 1 }, ''); histArmed = true; } if (S && S.scene !== 'room') histArmed = false; }
-addEventListener('popstate', () => { if (S && S.scene === 'room') { histArmed = false; ui.leaveAsk = true; render(true); } });
+addEventListener('popstate', () => { if (S && S.scene === 'room') { histArmed = false; if (S.room && /^p\d/.test(S.room.mode)) { if (confirm('Хаалттай өрөөнөөс гарах уу? Торгууль байхгүй, гэхдээ таны оноо 0 болно.')) { post({ t: 'leave', force: true }); ui.page = 'Main'; } render(true); return; } ui.leaveAsk = true; render(true); } });
+function svgOf(p) { if (!p) return ''; const c = (p.uid === S.me.uid ? S.me.sc : p.skc) || {}; return charSvg(p.g, c.deel, c.trim); }
 function mySvg() { const c = S.me.sc || {}; return charSvg(S.me.g, c.deel, c.trim); }
-function selfieVals() { const v = S.me.verified || 0; return { cam: !v, sent: v === 1, ok: v === 2, shoot: () => post({ t: 'verifySend' }) }; }
+function takeSelfie() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.setAttribute('capture', 'user');
+  inp.onchange = () => { const f = inp.files && inp.files[0]; if (!f) return; const img = new Image(), url = URL.createObjectURL(f);
+    img.onload = () => { const W = 360, k = W / img.width, c = document.createElement('canvas'); c.width = W; c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      let q = 0.75, d = c.toDataURL('image/jpeg', q); while (d.length > 140000 && q > 0.3) { q -= 0.15; d = c.toDataURL('image/jpeg', q); }
+      toast('Илгээж байна…'); fetch('/selfie?id=' + uid, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ img: d }) }).then(r => r.json()).then(r => toast(r.ok ? 'Илгээлээ. Админ шалгаад баталгаажуулна' : 'Илгээж чадсангүй, дахин оролдоно уу')).catch(() => toast('Сүлжээний алдаа')); };
+    img.onerror = () => toast('Зургийг уншиж чадсангүй'); img.src = url; };
+  inp.click();
+}
+function selfieVals() { const v = S.me.verified || 0; return { cam: !v, sent: v === 1, ok: v === 2, shoot: takeSelfie }; }
 function skinVals(v, inst) {
   if (!inst) return {}; const sk = S.me.skin || { owned: {}, eq: {} }, st = inst.state;
   st.bal = S.me.hearts; st.owned = { ...sk.owned }; st.eq = { ...st.eq, ...sk.eq }; if (!inst.__init) { inst.__init = 1; st.sel = { ...st.sel, ...sk.eq }; }
@@ -819,9 +858,21 @@ function admUserVals() {
     apply: () => { if (!ok) return; admOp('give', u.uid, amt, { why: ui.admWhy }); ui.admAmt = ''; ui.admWhy = ''; render(true); }, log: [], hasLog: false,
     vT: u.verified === 1 ? 'Баталгаажуулах ✓' : u.verified === 2 ? 'Баталгаажуулалт цуцлах' : 'Нас шалгуулах',
     tx: (A.txOf || []).map(x => ({ d: dmy(x.t), r: x.l, a: (x.a > 0 ? '+' : '−') + fmt(Math.abs(x.a)), c: x.a > 0 ? '#2E9E6B' : '#B3263F' })),
-    acts: (A.actsOf || []).map(x => ({ d: dmy(x.t), t: x.m })), next: u.banned ? 'Хориг тавигдсан · «Хориг тавих» дахин дарвал цуцална' : 'Хориг тавих = 24 цаг' };
+    img: A.selfieOf || '', acts: (A.actsOf || []).map(x => ({ d: dmy(x.t), t: x.m })), next: u.banned ? 'Хориг тавигдсан · «Хориг тавих» дахин дарвал цуцална' : 'Хориг тавих = 24 цаг' };
 }
 setInterval(() => { if (S && ui.offSince && Date.now() - ui.offSince > 2500) renderOv(); else if (S && !ui.offSince && ov.name === 'Offline') renderOv(); }, 1000);
+function showGift(g) {
+  const el = $('#gpop'); ui.gpOn = true; store.set('giftSeen', g.id);
+  el.querySelector('.gi').textContent = g.kind === 'Цэцэг' ? '🌹' : g.kind === 'Хадаг' ? '🎗️' : g.kind === 'Алмаз' ? '💎' : '💝';
+  el.querySelector('.t').textContent = `${g.from} танд бэлэг илгээлээ!`;
+  el.querySelector('.s').textContent = g.kind ? g.kind + ' бэлэг' : 'Зүрхний бэлэг';
+  el.querySelector('.n').textContent = '+' + fmt(g.n) + ' ♥';
+  el.querySelectorAll('i').forEach(x => x.remove());
+  const C = ['#D63A5E', '#F2C14E', '#3F6FC9', '#2E9E6B', '#FF8FAD', '#9B59D0'];
+  for (let i = 0; i < 46; i++) { const c = document.createElement('i'); c.style.left = Math.random() * 100 + '%'; c.style.background = C[i % C.length]; c.style.animationDuration = (1.6 + Math.random() * 1.8) + 's'; c.style.animationDelay = (Math.random() * .6) + 's'; el.appendChild(c); }
+  el.classList.add('on'); try { navigator.vibrate && navigator.vibrate(60); } catch {}
+  el.querySelector('button').onclick = () => { el.classList.remove('on'); ui.gpOn = false; };
+}
 function wantInstall() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone, mobile = /iPhone|iPad|Android/.test(navigator.userAgent);
   return mobile && !standalone && (S.me.stats.games || 0) >= 1 && Date.now() > (store.get('installAt') || 0);
@@ -836,7 +887,9 @@ function nav(t) {
   if (sc === 'LoginDevice') { if (t === 'Here') { ui.devBusy = null; doLogin(true); return; } ui.devBusy = null; if (t === 'NotMe') { ui.flow = 'welcome'; toast('PIN-ээ солихын тулд админд хандана уу'); } else ui.flow = 'pin'; return render(true); }
   if (sc === 'LoginOTP') { if (t === 'Back') { ui.flow = 'phone'; return render(true); } if (t === 'Go') doLogin(); return; }
   if (sc === 'Register1') { if (t !== 'Register2') return; const nm = (mount.inst && mount.inst.state.name || '').trim(); if (!ui.reg.g) return toast('Хүйсээ сонгоно уу');
-    const q = s => mount.root.querySelector(s); const y = +q('#by').value, mo = +q('#bm').value, d = +q('#bd').value; ui.reg = { ...ui.reg, nm, y, mo, d }; ui.flow = 'reg2'; return render(true); }
+    const q = s => mount.root.querySelector(s); const y = +q('#by').value, mo = +q('#bm').value, d = +q('#bd').value; ui.reg = { ...ui.reg, nm, y, mo, d };
+    if (!nm) return toast('Нэрээ оруулна уу');
+    fetch('/name?id=' + uid + '&n=' + encodeURIComponent(nm)).then(r => r.json()).then(r => { if (!r.ok) { toast(`«${nm}» нэрийг өөр хүн авсан байна. Өөр нэр сонгоно уу`); return; } ui.flow = 'reg2'; render(true); }).catch(() => { ui.flow = 'reg2'; render(true); }); return; }
   if (sc === 'Register2') { if (t === 'Register1') { if (ui.editing) { ui.flow = null; ui.editing = false; ui.sheet = 'Profile'; } else ui.flow = 'reg1'; return render(true); } const on = (mount.inst && mount.inst.state.on) || []; if (on.length < 2) return toast('Дор хаяж 2 сонгоно уу'); ui.reg.interests = on; ui.flow = 'reg3'; return render(true); }
   if (sc === 'Register3') { if (t === 'Register2') { ui.flow = 'reg2'; return render(true); } const q = s => mount.root.querySelector(s); const R0 = ui.reg;
     if (ui.editing) { post({ t: 'profile', interests: R0.interests || [], mbti: R0.mbti || '', job: q('#job') ? q('#job').value : '', bio: q('#bio') ? q('#bio').value : '' }); ui.flow = null; ui.editing = false; ui.page = 'Main'; ui.sheet = 'Profile'; toast('Профайл хадгалагдлаа'); return render(true); }
@@ -859,7 +912,7 @@ function nav(t) {
     else if (t === 'Claim') { if (S.me.daily) post({ t: 'daily' }); else toast('Өнөөдрийн бэлгээ авсан. Маргааш дахин ирээрэй'); }
     return render(true); }
   if (sc === 'Settings') { if (t === 'Back') { ui.page = 'Main'; ui.sheet = 'Profile'; } else if (t === 'TxHistory') { ui.page = 'TxHistory'; ui.backTo = 'Settings'; } else if (t === 'Legal' || t === 'DeleteAccount' || t === 'Prime' || t === 'VerifyIntro') ui.page = t;
-    else if (t === 'Logout') logout(); else if (t === 'Blocked') toast(S.me.blockedN ? `${S.me.blockedN} хүн блоклосон байна` : 'Блоклосон хүн алга'); else soon(); return render(true); }
+    else if (t === 'Logout') logout(); else if (t === 'Blocked') { if ((S.me.blockedL || []).length) ui.page = 'Blocked'; else toast('Блоклосон хүн алга'); } else soon(); return render(true); }
   if (sc === 'Legal') { ui.page = 'Settings'; return render(true); }
   if (sc === 'DeleteAccount') { if (t === 'Back') { ui.page = 'Settings'; return render(true); } if (t === 'Welcome') { post({ t: 'deleteMe' }).then(() => logout()); } return; }
   if (sc === 'DateAccepted') { if (t === 'Go') ui.accSeen = S.date.start; return render(true); }
@@ -876,7 +929,7 @@ function nav(t) {
   if (sc === 'FinalResult' || sc === 'FinalMatchNoKey') { if (t === 'Home') { post({ t: 'leave' }); ui.page = 'Main'; } else if (t === 'Go' && sc === 'FinalMatchNoKey') toast('Тестэд зүрх худалдаж авах боломжгүй'); return; }
   if (sc === 'FinalNoMatch') { post({ t: 'leave' }); ui.page = t === 'Again' ? 'PlayModes' : 'Main'; return render(true); }
   if (sc === 'DateRoom') { if (t === 'Leave') post({ t: 'leave' }); else if (t === 'ExtendAsk' || t === 'Extend') { ui.dpanel = 'Extend'; render(true); } else if (t === 'Gifts' || t === 'Gift') { ui.dpanel = 'Gifts'; render(true); } else if (t === 'Games') { ui.dpanel = 'Games'; render(true); } else if (t === 'Emotes') { ui.dpanel = 'Emotes'; render(true); } else soon(); return; }
-  if (sc === 'DateEnded') { if (t === 'Home') { post({ t: 'clearLast' }); ui.page = 'Main'; } else soon(); return; }
+  if (sc === 'DateEnded') { if (t === 'Home') { post({ t: 'clearLast' }); ui.page = 'Main'; } else { const L = S.lastDate || {}; if (L.withId && fr(L.withId)) { post({ t: 'clearLast' }); openChat(L.withId, 'Main'); } else if (L.withId) { post({ t: 'friend', uid: L.withId }); toast('Найзын хүсэлт илгээлээ. Зөвшөөрвөл чатлах боломжтой'); } } return render(true); }
   if (t === 'CrownBoard') { ui.board = true; return render(true); }
   if (t === 'Nop') return;
   soon();
@@ -887,6 +940,7 @@ mount.onNav = nav;
 const av = (nm, g, extra = '') => `<span class="av" style="background:${g === 'f' ? '#C8323C' : '#3F6FC9'};${extra}">${esc(ini(nm))}</span>`;
 function vPanel(which) {
   const m = S.me, back = `<button class="btn" data-l="home" style="height:44px">← Нүүр</button>`;
+  if (which === 'Blocked') { const L = m.blockedL || []; return `<button class="btn" data-l="Settings" style="height:44px">← Тохиргоо</button><div class="card"><b>Блоклосон хүмүүс</b><div class="note">Блокоо гаргавал тэр хүн тантай дахин тоглолтод таарч, хүсэлт илгээх боломжтой болно.</div></div>` + (L.length ? L.map(x => `<div class="pp" style="cursor:default"><span style="flex:1"><b>${esc(x.nm)}</b></span><button class="btn" data-unb="${esc(x.uid)}" style="height:38px;padding:0 14px">Блок гаргах</button></div>`).join('') : '<div class="card note">Блоклосон хүн алга</div>'); }
   const tabs = `<div class="tabs">${[['Hearts', 'Зүрх'], ['Profile', 'Профайл'], ...(m.admin ? [['Admin', 'Админ']] : [])].map(([k, t]) => `<button class="tb ${ui.page === k ? 'on' : ''}" data-l="${k}">${t}</button>`).join('')}</div>`;
   if (which === 'Hearts') { const row = (a, b) => `<div class="pp" style="cursor:default"><span style="flex:1">${a}</span><b>${b}</b></div>`;
     return back + tabs + `<div class="card" style="text-align:center;display:flex;flex-direction:column;gap:8px"><div class="lbl">Таны зүрх</div><div class="big" style="color:var(--acc)">♡ ${fmt(m.hearts)}</div><div class="note">Түлхүүр: ${m.keys} · Үнэгүй болзоо: ${m.freeDates}</div><button class="btn p" data-l="daily" ${m.daily ? '' : 'disabled'}>${m.daily ? 'Өдрийн бэлэг авах +100' : 'Өнөөдрийн бэлгээ авсан'}</button><button class="btn" disabled>Зүрх авах (QPay удахгүй)</button></div>
@@ -952,7 +1006,8 @@ document.addEventListener('click', e => {
   const l = t.dataset.l;
   if (l === 'home') ui.page = 'Main';
   else if (l === 'admDesign') { ui.adminSimple = false; ui.page = 'Admin'; }
-  else if (l === 'Hearts' || l === 'Profile' || l === 'Admin') ui.page = l;
+  else if (l === 'Hearts' || l === 'Profile' || l === 'Admin' || l === 'Settings') ui.page = l;
+  else if (t.dataset.unb) { if (confirm('Блокийг гаргах уу?')) post({ t: 'unblock', uid: t.dataset.unb }); }
   else if (l === 'daily') post({ t: 'daily' });
   else if (l === 'register') { ui.flow = 'phone'; }
   else if (l === 'akey') { store.set('akey', ($('#akey').value || '').trim()); hello(); toast('Шалгаж байна…'); }

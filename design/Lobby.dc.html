@@ -28,7 +28,7 @@ button,input,select,textarea{font-family:inherit}
 .wv{transform-box:fill-box;transform-origin:left center;animation:wv 1s ease-out infinite}.wv2{animation-delay:.5s}
 @keyframes glowring{0%,100%{opacity:.5}50%{opacity:1}}
 .gr{animation:glowring 1.2s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #F4E6E6; color: #2B1A22; font-family: 'Nunito', system-ui, sans-serif">
@@ -45,7 +45,7 @@ button,input,select,textarea{font-family:inherit}
     <rect x="194" y="606" width="12" height="30" rx="3" fill="#E6E0D6"/><ellipse class="water" cx="200" cy="604" rx="14" ry="6" fill="#B9E1F2"/>
     <g transform="translate(300 680)"><rect x="-34" y="-6" width="68" height="8" rx="3" fill="#A0704E"/><rect x="-30" y="2" width="5" height="14" fill="#7A4E35"/><rect x="25" y="2" width="5" height="14" fill="#7A4E35"/></g>
 {{{people}}}</svg><sc-for list="{{tags}}" as="t"><div onClick="{{t.go}}" style="position: absolute; left: {{t.x}}px; top: {{t.y}}px; transform: translateX(-50%); background: {{t.bg}}; color: #FFFFFF; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 4px 9px; white-space: nowrap; display: flex; align-items: center; gap: 4px; cursor: pointer; transition: left .5s, top .5s"><span style="width: 6px; height: 6px; border-radius: 50%; background: {{t.dot}}"></span>{{t.nm}}</div></sc-for>
-  <sc-for list="{{bubbles}}" as="b"><div style="position: absolute; left: {{b.x}}px; top: {{b.y}}px; max-width: 140px; background: #FFFFFF; color: #2B1A22; border-radius: 14px 14px 14px 4px; padding: 7px 10px; font-size: 13px; font-weight: 700; line-height: 1.3; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.12)">{{b.m}}</div></sc-for>
+  <sc-for list="{{bubbles}}" as="b"><div data-k="{{b.k}}" class="pop" style="position: absolute; left: {{b.x}}px; top: {{b.y}}px; max-width: 140px; background: #FFFFFF; color: #2B1A22; border-radius: 14px 14px 14px 4px; padding: 7px 10px; font-size: 13px; font-weight: 700; line-height: 1.3; pointer-events: none; box-shadow: 0 2px 8px rgba(0,0,0,.12)">{{b.m}}</div></sc-for>
   <div style="position: absolute; left: 16px; right: 16px; top: 16px; display: flex; align-items: center; gap: 8px">
     <a href="Leave.dc.html" aria-label="Гарах" style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
     <div style="flex: 1; height: 44px; border-radius: 999px; background: rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; font-size: 15px">Хүлээлгийн өрөө · {{cnt}} <span style="color: #1D4BB0">♂{{m}}</span><span style="color: #C42F55">♀{{f}}</span></div>
@@ -56,7 +56,7 @@ button,input,select,textarea{font-family:inherit}
   </div>
   <a href="Nop.dc.html" style="position: absolute; left: 50%; top: 112px; transform: translateX(-50%); background: #2B1A22; color: #FFD98A; border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap">{{need}}</a>
   <div style="position: absolute; left: 14px; top: 572px; background: rgba(255,255,255,0.85); color: #2B1A22; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; display: flex; align-items: center; gap: 5px"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#2B1A22" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/></svg>{{rangeLabel}}</div>
-  <div style="position: absolute; left: 22px; bottom: 96px; width: 112px; height: 112px; border-radius: 50%; background: rgba(255,255,255,0.35); border: 2px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center" aria-label="Джойстик" role="button" onClick="{{joy}}">
+  <div style="position: absolute; left: 22px; bottom: 96px; width: 112px; height: 112px; border-radius: 50%; background: rgba(255,255,255,0.35); border: 2px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center" aria-label="Джойстик" role="button" onPointerDown="{{joy}}">
     <span style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.9); box-shadow: 0 2px 6px rgba(0,0,0,0.15); transform: translate({{jx}}px, {{jy}}px); transition: transform .2s; pointer-events: none"></span>
   </div>
   <div style="position: absolute; right: 16px; bottom: 96px; display: flex; flex-direction: column; gap: 10px">

@@ -133,7 +133,7 @@ function restoreKeep(u, k) {
   if (k.wk && k.wk.k === weekKey()) u.wk = { k: k.wk.k, wins: k.wk.wins | 0, sc: k.wk.sc | 0 };
   if (Array.isArray(k.friends)) for (const f of k.friends.slice(0, 200)) {
     if (!f || !valid(f.uid) || f.uid === u.uid || u.blocked.includes(f.uid)) continue;
-    const o = user(f.uid); if (!o.nm && typeof f.nm === 'string') { o.nm = clean(f.nm, 20); o.g = f.g === 'f' ? 'f' : 'm'; }
+    const o = user(f.uid); if (!o.nm && typeof f.nm === 'string') { o.nm = clean(f.nm, 20); o.g = f.g === 'f' ? 'f' : 'm'; o.ghost = true; }
     addFriend(u.uid, f.uid);
   }
 }
@@ -150,13 +150,13 @@ function meView(u) {
   return { uid: u.uid, sid: sid(u.uid), nm: u.nm, g: u.g, hearts: u.hearts, keys: u.keys, freeDates: u.freeDates, stats: u.stats, daily: u.lastDaily !== ubDay(),
     lastDaily: u.lastDaily, admin: !!u.admin, profile: u.profile, phone: u.phone ? u.phone.slice(0, 4) + '••••' : '', registered: !!u.phone,
     streak: u.streak, tx: u.tx.slice(0, 40), set: u.set, keep: keepOf(u), ach: ACH.map(a => ({ k: a.k, n: a.n, d: a.d, r: a.r, goal: a.goal, v: Math.min(a.goal, a.v(u)), got: !!u.ach[a.k] })),
-    refs: u.refs, skin: skinOf(u), sc: skinColors(u), verified: u.verified || 0, ageCheck: u.ageCheck || 0, banWhy: u.banWhy || '', ads: (u.adDay && u.adDay.d === ubDay()) ? u.adDay.n : 0, emotesOwned: u.emotesOwned || [], demOwned: u.demOwned || [], blockedN: u.blocked.length, set: u.set, banUntil: u.banUntil > now() ? u.banUntil : 0, leaves: u.leaves || 0 };
+    giftIn: u.giftIn && now() - u.giftIn.t < 60000 ? u.giftIn : null, refs: u.refs, blockedL: u.blocked.map(id => ({ uid: id, nm: (users.get(id) || {}).nm || 'Хэрэглэгч' })), skin: skinOf(u), sc: skinColors(u), verified: u.verified || 0, ageCheck: u.ageCheck || 0, banWhy: u.banWhy || '', ads: (u.adDay && u.adDay.d === ubDay()) ? u.adDay.n : 0, emotesOwned: u.emotesOwned || [], demOwned: u.demOwned || [], blockedN: u.blocked.length, set: u.set, banUntil: u.banUntil > now() ? u.banUntil : 0, leaves: u.leaves || 0 };
 }
 function viewFor(u) {
   const v = { now: now(), me: meView(u), scene: u.scene, online: online(), rooms: rooms.size, tbWait: queues.turbo.length,
     friends: u.friends.map(id => { const f = users.get(id); if (!f) return null; const th = dms.get(pairKey(u.uid, id)) || []; const l = th[th.length - 1];
       return { uid: id, nm: f.nm, g: f.g, on: shownOnline(f), scene: shownOnline(f) ? f.scene : 'off', seen: f.lastOn, unread: u.unread[id] || 0, last: l ? { m: l.m, t: l.t, me: l.f === u.uid } : null, p: f.profile, games: f.stats.games, dates: f.stats.dates,
-        cool: (invites.find(i => i.from === u.uid && i.to === id && i.st === 'wait' && now() - i.at < DAY) || {}).at || 0 }; }).filter(Boolean),
+        cool: (invites.find(i => i.from === u.uid && i.to === id && i.st === 'wait' && now() - i.at < DAY) || {}).at || 0, gh: !!f.ghost }; }).filter(Boolean).filter((f, i, L) => !(f.gh && L.some((o, j) => o !== f && nkey(o.nm) === nkey(f.nm) && (!o.gh || j < i)))).filter((f, i, L) => L.findIndex(o => o.uid === f.uid) === i),
     reqIn: u.reqIn.map(r => { const o = users.get(r.uid); return o ? { uid: r.uid, nm: o.nm, g: o.g, src: r.src, t: r.t } : null; }).filter(Boolean), reqOut: u.reqOut,
     invIn: invites.filter(i => i.to === u.uid && i.st === 'wait' && now() - i.at < DAY).map(i => ({ id: i.id, uid: i.from, nm: nm(i.from), g: (users.get(i.from) || {}).g, at: i.at, pop: now() - i.at < 30000 && !u.dismiss[i.id] })),
     invOut: invites.filter(i => i.from === u.uid && now() - i.at < DAY && i.st !== 'acc').map(i => ({ id: i.id, uid: i.to, nm: nm(i.to), g: (users.get(i.to) || {}).g, at: i.at, st: i.st })),
@@ -195,7 +195,7 @@ function boardView(u) {
 function roomView(r, u) {
   const M = MODES[r.mode];
   const v = { id: r.id, mode: r.mode, name: M.name, phase: r.phase, end: r.end, round: r.round, rounds: r.rounds, plan: r.mode === 'main' ? PLAN[r.round - 1] : 'rand',
-    players: r.players.map(id => { const p = users.get(id); return { uid: id, nm: p.nm, g: p.g, bot: !!p.bot, sc: r.scores[id] || 0, gone: !r.live.has(id) }; }),
+    players: r.players.map(id => { const p = users.get(id); return { uid: id, nm: p.nm, g: p.g, bot: !!p.bot, sc: r.scores[id] || 0, gone: !r.live.has(id), skc: p.bot ? null : skinColors(p) }; }),
     chat: r.chat.slice(-30).map(c => ({ ...c, me: c.uid === u.uid })), history: r.history.map(h => ({ game: h.game, gname: G[h.game].name, pairs: h.pairs })) };
   if (r.pick) v.pick = { side: r.pick.side, order: r.pick.order.map(id => ({ uid: id, nm: nm(id), choice: r.pick.chosen[id] || null, cnm: r.pick.chosen[id] ? nm(r.pick.chosen[id]) : '' })), turn: r.pick.turn, turnEnd: r.pick.turnEnd, done: r.pick.turn >= r.pick.order.length };
   if (r.game) {
@@ -423,8 +423,20 @@ const LQ = [['Монголын хамгийн өндөр оргил аль нь 
   ['Хөвсгөл нуур аль аймагт байдаг вэ?', ['Завхан', 'Архангай', 'Хөвсгөл'], 2], ['Нэг жилд хэдэн долоо хоног байдаг вэ?', ['48', '50', '52'], 2], ['Аль гариг нарнаас хамгийн ойр вэ?', ['Буд', 'Сугар', 'Ангараг'], 0],
   ['Чингис хааны төрсөн нутаг аль нь вэ?', ['Дэлүүн болдог', 'Хархорум', 'Улиастай'], 0], ['Морин хуур хэдэн утастай вэ?', ['1', '2', '3'], 1], ['Улаанбаатар хотыг дайран урсдаг гол?', ['Туул', 'Орхон', 'Сэлэнгэ'], 0],
   ['Цагаан сар ихэвчлэн аль улиралд болдог вэ?', ['Өвөл/хаврын заагт', 'Зун', 'Намар'], 0], ['Монголын үндэсний баяр наадам хэдэн сард болдог вэ?', ['6', '7', '8'], 1],
-  ['Говийн хамгийн том амьтан аль нь вэ?', ['Хавтгай', 'Мазаалай', 'Хулан'], 0], ['Хүний биед хэдэн шүд байдаг вэ (насанд хүрсэн)?', ['28', '32', '36'], 1]];
-const mkLG = () => ({ luck: { ph: 'guess', end: now() + 10000, g: {}, res: null, face: 0, sc: {} }, quiz: { i: rnd(0, LQ.length - 1), end: now() + 30000, rv: false, p: {}, sc: {} } });
+  ['Говийн хамгийн том амьтан аль нь вэ?', ['Хавтгай', 'Мазаалай', 'Хулан'], 0], ['Хүний биед хэдэн шүд байдаг вэ (насанд хүрсэн)?', ['28', '32', '36'], 1],
+  ['Монгол Улсын нийслэл аль нь вэ?', ['Дархан', 'Улаанбаатар', 'Эрдэнэт'], 1], ['Нэг цагт хэдэн минут байдаг вэ?', ['60', '100', '30'], 0],
+  ['Монгол бичгийг хэрхэн бичдэг вэ?', ['Дээрээс доош', 'Зүүнээс баруун', 'Баруунаас зүүн'], 0], ['Таван хошуу малд аль нь ордоггүй вэ?', ['Тэмээ', 'Гахай', 'Ямаа'], 1],
+  ['Наадмын эрийн гурван наадамд аль нь ордоггүй вэ?', ['Бөх', 'Сур харваа', 'Шатар'], 2], ['Долоо хоногт хэдэн өдөр байдаг вэ?', ['5', '7', '10'], 1],
+  ['Нар аль зүгээс мандадаг вэ?', ['Баруун', 'Зүүн', 'Хойд'], 1], ['Ус хэдэн градуст буцалдаг вэ (далайн түвшинд)?', ['50°C', '100°C', '80°C'], 1],
+  ['Аалз хэдэн хөлтэй вэ?', ['6', '8', '10'], 1], ['Дэлхийн хамгийн том далай аль нь вэ?', ['Атлантын', 'Номхон', 'Энэтхэгийн'], 1],
+  ['Улаан, шар хоёрыг холивол ямар өнгө гарах вэ?', ['Улбар шар', 'Ногоон', 'Ягаан'], 0], ['Монголын төгрөгийн тэмдэг аль нь вэ?', ['$', '₮', '€'], 1],
+  ['Шагайн дөрвөн талд аль нь ордоггүй вэ?', ['Морь', 'Хонь', 'Үнээ'], 2], ['Нэг жилд хэдэн сар байдаг вэ?', ['10', '12', '13'], 1],
+  ['Хамгийн хурдан хуурай газрын амьтан аль нь вэ?', ['Ирвэс (гепард)', 'Морь', 'Буга'], 0], ['Зөгий юу үйлдвэрлэдэг вэ?', ['Сүү', 'Зөгийн бал', 'Ноос'], 1],
+  ['Цагаан сарын гол хоол аль нь вэ?', ['Бууз', 'Пицца', 'Суши'], 0], ['Солонгос улсын нийслэл аль нь вэ?', ['Сөүл', 'Токио', 'Бээжин'], 0],
+  ['Монгол гэрийн дээд талын дугуй хэсгийг юу гэдэг вэ?', ['Тооно', 'Хана', 'Унь'], 0], ['Дэлхий нарыг тойрох хугацаа хэд вэ?', ['1 сар', '1 жил', '1 өдөр'], 1],
+  ['Шатрын хөлөг хэдэн нүдтэй вэ?', ['64', '100', '49'], 0], ['Айраг юунаас гаргадаг вэ?', ['Гүүний сүү', 'Үхрийн сүү', 'Ямааны сүү'], 0],
+  ['Хамгийн жижиг гариг аль нь вэ?', ['Буд', 'Ангараг', 'Дэлхий'], 0], ['Хүн хэдэн мэдрэхүйтэй гэж ярьдаг вэ?', ['3', '5', '7'], 1]];
+const mkLG = () => ({ luck: { ph: 'guess', end: now() + 5000, g: {}, res: null, face: 0, sc: {} }, quiz: { i: rnd(0, LQ.length - 1), end: now() + 8000, rv: false, p: {}, sc: {} } });
 const lobbyG = { main: mkLG(), turbo: mkLG() };
 setInterval(() => {
   const t = now();
@@ -434,9 +446,9 @@ setInterval(() => {
     const L = lobbyG[mode].luck, Q = lobbyG[mode].quiz; let ch = false;
     if (L.ph === 'guess' && t > L.end) { L.ph = 'roll'; L.end = t + 1300; ch = true; }
     else if (L.ph === 'roll' && t > L.end) { L.res = rnd(0, 3); for (const [id, k] of Object.entries(L.g)) if (k === L.res) L.sc[id] = (L.sc[id] || 0) + 1; L.ph = 'result'; L.end = t + 3000; ch = true; }
-    else if (L.ph === 'result' && t > L.end) { L.ph = 'guess'; L.g = {}; L.res = null; L.end = t + 10000; ch = true; }
-    if (!Q.rv && t > Q.end) { for (const [id, k] of Object.entries(Q.p)) if (k === LQ[Q.i][2]) Q.sc[id] = (Q.sc[id] || 0) + 1; Q.rv = true; Q.end = t + 4000; ch = true; }
-    else if (Q.rv && t > Q.end) { Q.rv = false; Q.p = {}; Q.i = (Q.i + 1 + rnd(0, 3)) % LQ.length; Q.end = t + 30000; ch = true; }
+    else if (L.ph === 'result' && t > L.end) { L.ph = 'guess'; L.g = {}; L.res = null; L.end = t + 5000; ch = true; }
+    if (!Q.rv && t > Q.end) { for (const [id, k] of Object.entries(Q.p)) if (k === LQ[Q.i][2]) Q.sc[id] = (Q.sc[id] || 0) + 1; Q.rv = true; Q.end = t + 3000; ch = true; }
+    else if (Q.rv && t > Q.end) { Q.rv = false; Q.p = {}; Q.i = (Q.i + 1 + rnd(0, 3)) % LQ.length; Q.end = t + 8000; ch = true; }
     if (ch) touch(q);
   }
 }, 250);
@@ -550,7 +562,7 @@ function act(u, x) {
       if (x.ref && !u.refBy && !u.stats.games) { const ref = bySid(x.ref); if (ref && ref.uid !== u.uid && !ref.refs.some(r => r.uid === u.uid) && ref.refs.length < 30) { u.refBy = ref.uid; ref.refs.unshift({ uid: u.uid, nm: u.nm || 'Шинэ хүн', st: 'reg', t: now() }); touch(ref.uid); } }
       if (typeof x.dev === 'string') u.dev = clean(x.dev, 40);
       u.loaded = true; if (x.key && ADMIN_KEY && x.key === ADMIN_KEY) u.admin = true; break;
-    case 'register': { const fresh = !u.nm; u.nm = clean(x.nm, 20) || u.nm; if (x.g === 'm' || x.g === 'f') u.g = x.g; setProfile(u, x); if (fresh && !u.tx.length) tx(u, START_HEARTS, 'Бүртгэлийн бэлэг');
+    case 'register': { const fresh = !u.nm, wn = clean(x.nm, 20); if (wn && nkey(wn) !== nkey(u.nm) && nameTaken(wn, u)) { u.nameErr = now(); toastU(u, `«${wn}» нэр аль хэдийн бүртгэлтэй байна. Өөр нэр сонгоно уу`); touch(u.uid); return; } u.nm = wn || u.nm; if (x.g === 'm' || x.g === 'f') u.g = x.g; setProfile(u, x); if (fresh && !u.tx.length) tx(u, START_HEARTS, 'Бүртгэлийн бэлэг');
       if (u.refBy) { const ref = users.get(u.refBy), e = ref && ref.refs.find(r => r.uid === u.uid); if (e) { e.nm = u.nm; touch(ref.uid); } } break; }
     case 'profile': setProfile(u, x); break;
     case 'daily': if (u.lastDaily !== ubDay()) {
@@ -621,7 +633,7 @@ function act(u, x) {
       const here = (r && r.players.includes(to.uid)) || (d && [d.a, d.b].includes(to.uid)) || (u.scene === 'queue' && queues[u.mode].includes(to.uid));
       const kind = amt === 100 ? 'Цэцэг' : amt === 1000 ? 'Хадаг' : 'Алмаз';
       if (!here || !spend(u, amt, `Бэлэг · ${kind} → ${to.nm}`)) { touch(u.uid); return; }
-      gain(to, amt, `Бэлэг авсан · ${kind} ← ${u.nm}`); to.stats.gifts++;
+      gain(to, amt, `Бэлэг авсан · ${kind} ← ${u.nm}`); to.stats.gifts++; to.giftIn = { from: u.nm, n: amt, kind, t: now(), id: now() + '' + Math.random() };
       const line = `${u.nm} → ${to.nm}: ${kind} бэлэглэлээ`;
       if (d) { d.given = d.given || {}; d.given[to.uid] = d.given[to.uid] || { r: 0, d: 0 }; d.given[to.uid][amt >= 5000 ? 'd' : 'r']++; d.gifts[to.uid][amt >= 5000 ? 'diamonds' : 'roses']++; d.chat.push({ uid: '', nm: 'Гэр', m: line, t: now() }); touch(d.a, d.b); }
       else if (r) { r.chat.push({ uid: '', nm: '', m: line, t: now() }); touch(r.players); }
@@ -661,9 +673,9 @@ function act(u, x) {
       if (!shared) return; friendReq(u, o, r ? (r.mode === 'turbo' ? 'Турбо тоглолтоос' : 'Өнөөдрийн тоглолтоос') : 'Болзооны гэрээс'); touch(u.uid); return;
     }
     case 'leave':
-      if (r && r.live.has(u.uid) && !['reveal'].includes(r.phase) && x.force) {
+      if (r && r.live.has(u.uid) && !['reveal'].includes(r.phase) && x.force && !(MODES[r.mode] && MODES[r.mode].party)) {
         u.leaves = (u.leaves || 0) + 1; const h = [24, 48, 72][Math.min(2, u.leaves - 1)];
-        u.banUntil = now() + h * 3600000; u.banWhy = ""; u.hearts = Math.max(0, u.hearts - 500); tx(u, -500, 'Тоглолтоос гарсан'); r.scores[u.uid] = 0;
+        u.banUntil = now() + h * 3600000; u.banWhy = ""; const fine = Math.min(500, u.hearts); u.hearts -= fine; if (fine) tx(u, -fine, 'Тоглолтоос гарсан'); r.scores[u.uid] = 0;
         r.goneAt = r.goneAt || {}; r.goneAt[u.uid] = now();
       }
       if (r) { r.live.delete(u.uid); u.room = null; touch(r.players); }
@@ -671,15 +683,18 @@ function act(u, x) {
       if (u.scene === 'queue') return act(u, { t: 'unqueue' });
       if (u.scene === 'speed') return act(u, { t: 'spLeave' });
       u.scene = 'home'; break;
-    case 'luck': { const L = u.scene === 'queue' && lobbyG[u.mode].luck; if (L && L.ph === 'guess' && x.v >= 0 && x.v < 4) { L.g[u.uid] = x.v | 0; touch(queues[u.mode]); } return; }
-    case 'quiz': { const Q = u.scene === 'queue' && lobbyG[u.mode].quiz; if (Q && !Q.rv && Q.p[u.uid] === undefined && x.v >= 0 && x.v < 3) { Q.p[u.uid] = x.v | 0; touch(queues[u.mode]); } return; }
+    case 'luck': { if (u.scene === 'queue') u.qAct = now(); const L = u.scene === 'queue' && lobbyG[u.mode].luck; if (L && L.ph === 'guess' && x.v >= 0 && x.v < 4) { L.g[u.uid] = x.v | 0; touch(queues[u.mode]); } return; }
+    case 'quiz': { if (u.scene === 'queue') u.qAct = now(); const Q = u.scene === 'queue' && lobbyG[u.mode].quiz; if (Q && !Q.rv && Q.p[u.uid] === undefined && x.v >= 0 && x.v < 3) { Q.p[u.uid] = x.v | 0; touch(queues[u.mode]); } return; }
     case 'emote': { const i = x.v | 0; if (i < 0 || i > 7) return; u.emotesOwned = u.emotesOwned || [];
       if (EMOTE_COST[i] && !u.emotesOwned.includes(i)) { if (!spend(u, EMOTE_COST[i], 'Хөдөлгөөн худалдаж авсан')) return toastU(u, 'Зүрх хүрэлцэхгүй'); u.emotesOwned.push(i); }
       u.emote = { i, t: now() }; if (u.scene === 'queue') touch(queues[u.mode]); else touch(u.uid); return; }
+    case 'cgift': { const amt = [100, 500, 1000].includes(x.amt) ? x.amt : 0, to = users.get(String(x.to)); if (!amt || !to || to === u || !u.friends.includes(to.uid) || isBlocked(u, to)) return;
+      if (!spend(u, amt, `Чатаар зүрх бэлэглэсэн → ${to.nm}`)) return toastU(u, 'Зүрх хүрэлцэхгүй'); const got = Math.round(amt * .8); gain(to, got, `Зүрх бэлэг ← ${u.nm}`); to.stats.gifts++;
+      act(u, { t: 'dm', to: to.uid, m: `🎁 ${got} зүрх бэлэглэлээ` }); to.giftIn = { from: u.nm, n: got, t: now(), id: now() + '' + Math.random() }; toastU(u, `${to.nm}-д ${got} зүрх очлоо`); touch(u.uid, to.uid); return; }
     case 'hgift': { const amt = [100, 500, 1000, 5000].includes(x.amt) ? x.amt : 0, to = users.get(String(x.to)); if (!amt || !to || to === u || to.bot) return;
       const here = (u.scene === 'queue' && queues[u.mode].includes(to.uid)) || (u.scene === 'date' && dates.get(u.date) && [dates.get(u.date).a, dates.get(u.date).b].includes(to.uid));
       if (!here) return; if (!spend(u, amt, `Зүрх бэлэглэсэн → ${to.nm}`)) return toastU(u, 'Зүрх хүрэлцэхгүй'); gain(to, Math.round(amt * .8), `Зүрх бэлэг ← ${u.nm}`); to.stats.gifts++;
-      toastU(to, `${u.nm} танд ${Math.round(amt * .8)} зүрх бэлэглэлээ`); touch(u.uid, to.uid); return; }
+      to.giftIn = { from: u.nm, n: Math.round(amt * .8), t: now(), id: now() + '' + Math.random() }; touch(u.uid, to.uid); return; }
     case 'spGo': { if (u.scene !== 'home' && u.scene !== 'speed') return; if (u.ageCheck) return; if (u.banUntil > now()) return toastU(u, 'Та хориглогдсон байна'); const sp = spDay(u);
       if (x.buy) { if (!spend(u, 500, 'Хурдан танилц · нэмэлт давхилт')) return toastU(u, 'Зүрх хүрэлцэхгүй'); sp.extra++; }
       if (!sp.cur || sp.cur.n >= 3 || x.fresh) { if (!spStartRide(u)) { u.scene = 'speed'; u.spPh = 'limit'; touch(u.uid); return; } }
@@ -708,12 +723,14 @@ function act(u, x) {
     case 'adDone': { const d = ubDay(); if (!u.adDay || u.adDay.d !== d) u.adDay = { d, n: 0 }; if (u.adDay.n >= 5) return toastU(u, 'Өнөөдрийн 5 зар дууссан'); if (now() - (u.adAt || 0) < 14000) return; u.adDay.n++; gain(u, 20, 'Зар үзсэн'); touch(u.uid); return; }
     case 'adStart': u.adAt = now(); return;
     case 'under18': { u.ageCheck = 0; u.under18 = 1; if (u.phone) phones.delete(u.phone); u.phone = ''; u.nm = ''; u.g = ''; u.hearts = 0; touch(u.uid); return; }
-    case 'verifySend': { if (u.verified) return; u.verified = 1; u.verifyAt = now(); verifyQ.push({ uid: u.uid, nm: u.nm, t: now() }); touch(u.uid); return; }
+    case 'verifySendOld': { if (u.verified) return; u.verified = 1; u.verifyAt = now(); verifyQ.push({ uid: u.uid, nm: u.nm, t: now() }); touch(u.uid); return; }
     case 'unban': { if (!(u.banUntil > now())) return; const cost = [5000, 10000, 20000][Math.min(2, (u.leaves || 1) - 1)]; if (!spend(u, cost, 'Хориг гаргасан')) return toastU(u, 'Зүрх хүрэлцэхгүй'); u.banUntil = 0; break; }
     case 'admin': if (u.admin) adminAct(u, x); return;
   }
   touch(u.uid);
 }
+const nkey = n => String(n || '').trim().toLowerCase().replace(/\s+/g, ' ');
+function nameTaken(n, self) { const k = nkey(n); if (!k) return false; for (const o of users.values()) if (o !== self && !o.bot && o.nm && nkey(o.nm) === k && (o.phone || o.online)) return true; return false; }
 function setProfile(u, x) {
   const p = u.profile;
   if (typeof x.birth === 'string') p.birth = x.birth.slice(0, 10);
@@ -728,7 +745,7 @@ function adminView(x) {
   return {
     users: [...users.values()].filter(x => !x.bot && x.nm).map(x => ({ uid: x.uid, nm: x.nm, g: x.g, on: x.online, scene: x.scene, hearts: x.hearts, keys: x.keys, games: x.stats.games, admin: !!x.admin, phone: !!x.phone, banned: x.banUntil > now() ? x.banUntil : 0, verified: x.verified || 0, sid: sid(x.uid), hearts2: x.hearts, dates: x.stats.dates, matches: x.stats.matches, wins: x.stats.wins, reports: reports.filter(r => r.whoId === x.uid).length })).sort((a, b) => (b.on - a.on) || a.nm.localeCompare(b.nm)),
     rooms: [...rooms.values()].map(r => ({ id: r.id, mode: r.mode, phase: r.phase, round: r.round, rounds: r.rounds, game: r.game ? G[r.game].name : '', players: r.players.map(id => nm(id) + (isBot(id) ? '*' : '')).join(', ') })),
-    dates: dates.size, queues: { main: queues.main.length, turbo: queues.turbo.length }, botWait: BOT_WAIT, maint: maint ? maint.until : 0, verifyQ, day: dayTick(), hours: hours.h, speeds: speeds.size, txOf: x.adminTx ? (users.get(x.adminTx) || { tx: [] }).tx.slice(0, 12) : [], actsOf: x.adminTx ? ((users.get(x.adminTx) || {}).acts || []) : [], reports: reports.slice(0, 50)
+    dates: dates.size, queues: { main: queues.main.length, turbo: queues.turbo.length }, botWait: BOT_WAIT, maint: maint ? maint.until : 0, verifyQ, day: dayTick(), hours: hours.h, speeds: speeds.size, txOf: x.adminTx ? (users.get(x.adminTx) || { tx: [] }).tx.slice(0, 12) : [], actsOf: x.adminTx ? ((users.get(x.adminTx) || {}).acts || []) : [], selfieOf: x.adminTx ? ((users.get(x.adminTx) || {}).selfie || '') : '', reports: reports.slice(0, 50)
   };
 }
 function adminAct(a, x) {
@@ -741,8 +758,8 @@ function adminAct(a, x) {
   if (x.op === 'give' && t && Number.isFinite(x.amt)) { x.amt = x.amt | 0;  const a = Math.max(-1e6, Math.min(1e6, x.amt | 0)); t.hearts = Math.max(0, t.hearts + a); tx(t, a, 'Админ' + (x.why ? ' · ' + clean(x.why, 40) : '')); }
   if (x.op === 'key' && t) t.keys = 1;
   if (x.op === 'age' && t) { t.ageCheck = 1; if (t.verified === 2) t.verified = 0; if (t.scene === 'queue') act(t, { t: 'leave' }); touch(t.uid); }
-  if (x.op === 'verify' && t) { t.ageCheck = 0; t.verified = 2; if (!t.vRew) { t.vRew = 1; gain(t, 500, 'Баталгаажуулалт'); } toastU(t, 'Баталгаажлаа!'); const i = verifyQ.findIndex(v => v.uid === t.uid); if (i >= 0) verifyQ.splice(i, 1); }
-  if (x.op === 'unverify' && t) { t.verified = 0; const i = verifyQ.findIndex(v => v.uid === t.uid); if (i >= 0) verifyQ.splice(i, 1); toastU(t, 'Баталгаажуулалт амжилтгүй. Дахин оролдоно уу'); }
+  if (x.op === 'verify' && t) { t.ageCheck = 0; t.verified = 2; t.selfie = ''; if (!t.vRew) { t.vRew = 1; gain(t, 500, 'Баталгаажуулалт'); } toastU(t, 'Баталгаажлаа!'); const i = verifyQ.findIndex(v => v.uid === t.uid); if (i >= 0) verifyQ.splice(i, 1); }
+  if (x.op === 'unverify' && t) { t.verified = 0; t.selfie = ''; const i = verifyQ.findIndex(v => v.uid === t.uid); if (i >= 0) verifyQ.splice(i, 1); toastU(t, 'Баталгаажуулалт амжилтгүй. Дахин оролдоно уу'); }
   if (x.op === 'ban' && t) { t.banWhy = 'Админы шийдвэр' + (x.why ? ': ' + clean(x.why, 60) : ''); t.banUntil = now() + (x.amt | 0 || 24) * 3600000; t.leaves = Math.max(1, t.leaves || 0); act(t, { t: 'leave' }); }
   if (x.op === 'unban' && t) t.banUntil = 0;
   if (x.op === 'maint') { if (x.amt > 0) maint = { until: now() + Math.min(600, x.amt | 0) * 60000, seen: new Set() }; else if (maint) { for (const id of maint.seen) { const m = users.get(id); if (m) { gain(m, 100, 'Засварын дараах бэлэг'); toastU(m, 'Хүлээсний төлөө +100 зүрх'); } } maint = null; } for (const m of users.values()) if (m.online) touch(m.uid); }
@@ -778,7 +795,7 @@ http.createServer((req, res) => {
     if (!valid(id)) { res.writeHead(400); return res.end(); }
     const u = user(id); if (u.res) u.res.end();
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
-    res.write('retry: 1500\n\n'); if (!u.online) u.onAt = now(); u.kicked = 0; u.res = res; u.online = true; u.lastOn = now(); touch(u.uid);
+    res.write('retry: 1500\n\n'); if (!u.online) u.onAt = now(); u.kicked = 0; u.ghost = false; u.res = res; u.online = true; u.lastOn = now(); touch(u.uid);
     { const rr = u.room && rooms.get(u.room); if (rr && rr.away && rr.away[u.uid]) { delete rr.away[u.uid]; touch(rr.players); } const dd = u.date && dates.get(u.date); if (dd && dd.away && dd.away[u.uid]) { dd.end += now() - dd.away[u.uid]; delete dd.away[u.uid]; touch(dd.a, dd.b); } }
     const ka = setInterval(() => res.write(': ka\n\n'), 20000);
     req.on('close', () => { clearInterval(ka); if (u.res === res) { u.res = null; u.online = false; u.lastOn = now(); const rr = u.scene === 'room' && rooms.get(u.room); if (rr && rr.live.has(u.uid) && rr.phase !== 'reveal') { rr.away = rr.away || {}; rr.away[u.uid] = now(); touch(rr.players); } const dd = u.scene === 'date' && dates.get(u.date); if (dd) { dd.away = dd.away || {}; dd.away[u.uid] = now(); touch(dd.a, dd.b); } } });
@@ -789,6 +806,16 @@ http.createServer((req, res) => {
     return body(req, x => { if (x && typeof x.t === 'string') act(user(id), x); res.writeHead(204); res.end(); });
   }
   // phone + PIN login (test: no SMS)
+  if (req.method === 'GET' && url.pathname === '/name') { const n = clean(url.searchParams.get('n'), 20), me = users.get(url.searchParams.get('id') || ''); res.writeHead(200, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: !!n && !nameTaken(n, me) })); }
+  if (req.method === 'POST' && url.pathname === '/selfie') {
+    const u = users.get(url.searchParams.get('id') || ''); let b = '';
+    req.on('data', c => { b += c; if (b.length > 160000) req.destroy(); });
+    req.on('end', () => { let x; try { x = JSON.parse(b); } catch { x = null; }
+      const ok = u && u.nm && x && typeof x.img === 'string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.img) && x.img.length < 150000;
+      if (ok && u.verified !== 2) { u.selfie = x.img; u.verified = 1; u.verifyAt = now(); const i = verifyQ.findIndex(v => v.uid === u.uid); if (i >= 0) verifyQ.splice(i, 1); verifyQ.push({ uid: u.uid, nm: u.nm, t: now() }); touch(u.uid); for (const a of users.values()) if (a.admin) touch(a.uid); }
+      res.writeHead(ok ? 200 : 400, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ ok: !!ok })); });
+    return;
+  }
   if (req.method === 'POST' && url.pathname === '/login') {
     if (!valid(id)) { res.writeHead(400); return res.end(); }
     return body(req, x => {

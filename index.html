@@ -24,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito',system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 
 
 .wrap{max-width:520px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:100vh}
@@ -84,11 +84,23 @@ h1{font-size:34px;line-height:1.05;margin:6px 0 0;font-weight:900;text-wrap:bala
 
 html,body{height:100%}
 body{margin:0;background:#E9D3D6;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
-#stage{width:390px;height:844px;transform:scale(var(--k,1));transform-origin:top center;position:relative;background:#F4E6E6;overflow:hidden;flex:none;margin-top:0;box-shadow:0 10px 40px rgba(43,26,34,.18)}
+#stage{width:390px;height:844px;transform:translateY(var(--ty,0px)) scale(var(--k,1));transform-origin:top center;position:relative;background:#F4E6E6;overflow:hidden;flex:none;margin-top:0;box-shadow:0 10px 40px rgba(43,26,34,.18)}
 body.wide #stage{width:1280px;height:800px}
 #screen{position:absolute;inset:0}
 #ov{position:absolute;inset:0;z-index:5;pointer-events:none}
 #panel{position:absolute;inset:0;overflow-y:auto;display:none;flex-direction:column;gap:12px;padding:16px;box-sizing:border-box;background:#F4E6E6}
+#gpop{position:absolute;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(43,26,34,.45);overflow:hidden}
+#gpop.on{display:flex}
+#gpop .card{position:relative;z-index:2;width:290px;background:#FFF7F4;border-radius:26px;padding:26px 22px 20px;text-align:center;box-shadow:0 20px 50px rgba(43,26,34,.35);animation:gpIn .45s cubic-bezier(.2,1.4,.4,1)}
+#gpop .gi{font-size:60px;line-height:1;animation:gpBob 1.2s ease-in-out infinite}
+#gpop .t{font-weight:900;font-size:20px;color:#2B1A22;margin-top:10px}
+#gpop .s{font-size:14px;color:#7A5C66;margin-top:4px}
+#gpop .n{font-weight:900;font-size:34px;color:#D63A5E;margin-top:10px}
+#gpop button{margin-top:16px;width:100%;height:52px;border:0;border-radius:16px;background:#D63A5E;color:#fff;font:inherit;font-weight:900;font-size:17px;cursor:pointer}
+#gpop i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;z-index:1;animation:gpFall linear forwards}
+@keyframes gpIn{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes gpBob{50%{transform:translateY(-6px) rotate(-6deg)}}
+@keyframes gpFall{to{transform:translateY(900px) rotate(720deg);opacity:.9}}
 #toast{position:absolute;left:50%;bottom:28px;transform:translate(-50%,20px);background:#2B1A22;color:#fff;font-weight:800;font-size:14px;padding:10px 16px;border-radius:14px;opacity:0;transition:.25s;pointer-events:none;max-width:320px;text-align:center;z-index:10}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:5px}.tb{height:40px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-weight:900}.tb.on{background:#2B1A22;color:#fff}
@@ -97,7 +109,7 @@ body.wide #stage{width:1280px;height:800px}
 </style>
 </head>
 <body>
-<div id="stage"><div id="screen"></div><div id="ov"></div><div id="panel"></div><div id="toast"></div></div>
+<div id="stage"><div id="screen"></div><div id="ov"></div><div id="panel"></div><div id="gpop"><div class="card"><div class="gi"></div><div class="t"></div><div class="s"></div><div class="n"></div><button>Авах</button></div></div><div id="toast"></div></div>
 <script src="games.js"></script>
 <script src="charkit.js"></script>
 <script src="mg.js"></script>
